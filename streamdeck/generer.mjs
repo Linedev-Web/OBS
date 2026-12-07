@@ -74,8 +74,8 @@ function pageEnfant() {
 }
 // Script PowerShell de ce dossier, sans fenêtre (conhost --headless : ni console ni Terminal qui clignote).
 // L'action « Ouvrir » prend le programme entre guillemets, puis ses arguments.
-const commande = (m, id, texte, p, script) => action('com.elgato.streamdeck.system.open', null, null,
-  { path: `"${CONHOST}" --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${path.join(ICI, script)}"` }, [icone(id, { m, t: texte, f: 'losange', p })]);
+const commande = (m, id, texte, p, script, args = '') => action('com.elgato.streamdeck.system.open', null, null,
+  { path: `"${CONHOST}" --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${path.join(ICI, script)}"${args ? ' ' + args : ''}` }, [icone(id, { m, t: texte, f: 'losange', p })]);
 // Raccourci affiché sous le nom (F1…F8 des lives) ; les scènes du Plateau n'en ont pas.
 const scene = (m, sc) => { const p = (sc.touche ?? '').replace('Ctrl+Alt+', ''); return action('com.elgato.obsstudio.scene', 'Scene', OBS, { scene: sc.nom, target: 'program' },
   [icone(`scene-${m}-${sc.id}-${sc.nom}-on`, { m, t: sc.nom, e: 'actif', p }), icone(`scene-${m}-${sc.id}-${sc.nom}`, { m, t: sc.nom, p })], 1); };
@@ -190,6 +190,11 @@ const { dir, accueil } = trouverProfil();
 chargerModeles(dir);
 const pages = construire();
 const entree = dossier('latshow', 'entree-live', 'Live', PAGES.racine, 'Gaming · Dev');
+// Outils hors live, à côté de la touche Live sur la page d'accueil (2026-12-07) : ouverts une seule fois (lancer-outil.ps1).
+const outilsAccueil = {
+  '1,0': commande('linedev', 'outil-transfert', 'Envoi\niPhone', 'les rushs', 'lancer-outil.ps1', '-Outil transfert'),
+  '2,0': commande('linedev', 'outil-apprentissage', 'Mon\nlivre', 'apprentissage', 'lancer-outil.ps1', '-Outil apprentissage'),
+};
 rendreIcones();
 for (const [uuid, touches] of Object.entries(pages)) console.log(uuid.slice(0, 8), Object.keys(touches).length, 'touches :', Object.values(touches).map((a) => a._images[a._images.length - 1]).join(', '));
 if (!ECRIRE) { console.log('[simulation] rien n’est écrit dans le Stream Deck (ajoute --ecrire)'); process.exit(0); }
@@ -198,6 +203,10 @@ const accueilMan = path.join(dir, 'Profiles', accueil, 'manifest.json');
 const am = JSON.parse(fs.readFileSync(accueilMan, 'utf8'));
 const case00 = am.Controllers[0].Actions['0,0'];
 if (case00 && case00.Settings?.ProfileUUID !== PAGES.racine.toLowerCase()) throw new Error('La case en haut à gauche de la page d’accueil est prise : je ne l’écrase pas');
+for (const [pos, a] of Object.entries(outilsAccueil)) {
+  const prise = am.Controllers[0].Actions[pos];
+  if (prise && !(prise.UUID === a.UUID && String(prise.Settings?.path ?? '').includes('lancer-outil.ps1'))) throw new Error(`La case ${pos} de la page d’accueil est prise : je ne l’écrase pas`);
+}
 
 // Le logiciel se réduit près de l'horloge au lieu de quitter : arrêt forcé (il enregistre chaque modification au fil de l'eau).
 if (enCours()) { execFileSync('taskkill', ['/F', '/IM', 'StreamDeck.exe'], { stdio: 'ignore' }); for (let i = 0; i < 20 && enCours(); i++) pause(500); pause(3000); }
@@ -231,7 +240,8 @@ for (const [uuid, touches] of Object.entries(pages)) {
   fs.writeFileSync(path.join(pdir, 'manifest.json'), JSON.stringify({ Controllers: [{ Actions: actions, Type: 'Keypad' }], Icon: '', Name: '' }));
 }
 am.Controllers[0].Actions['0,0'] = poserImages(path.join(dir, 'Profiles', accueil), entree);
+for (const [pos, a] of Object.entries(outilsAccueil)) am.Controllers[0].Actions[pos] = poserImages(path.join(dir, 'Profiles', accueil), a);
 fs.writeFileSync(accueilMan, JSON.stringify(am));
-console.log('pages écrites ; touche Live posée en haut à gauche de la page d’accueil');
+console.log('pages écrites ; touche Live posée en haut à gauche de la page d’accueil, Envoi iPhone et Mon livre à côté');
 spawn(LOGICIEL, [], { detached: true, stdio: 'ignore' }).unref();
 console.log('logiciel Stream Deck relancé');
