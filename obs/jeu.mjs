@@ -42,6 +42,7 @@ export const JEUX = [
   { id: 'euro-truck', nom: 'Euro Truck Simulator 2', motif: /euro\s*truck|ets\s*2/i },
   { id: 'arc-raiders', nom: 'Arc Raiders', motif: /arc\s*raider/i },
   { id: 'rob-run', nom: 'Rob Run', motif: /rob\s*-?\s*run/i },
+  { id: 'skull-and-bones', nom: 'Skull and Bones', motif: /skull\s*(and|&|n)?\s*bones/i },
 ];
 
 /** Le jeu reconnu dans un titre du cockpit, ou null (bannière générique au nom du titre). */

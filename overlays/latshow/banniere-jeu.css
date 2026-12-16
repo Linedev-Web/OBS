@@ -91,3 +91,5 @@
   --j-police:'Chakra Petch';--j-graisse:700;--j-espace:.1em;--j-chiffres:'Chakra Petch';--j-graisse-chiffres:700}
 [data-jeu="rob-run"]{--j-fond:#0B0C10;--j-fond-2:#1A1D26;--j-accent:#E8282E;--j-moi:#F4C430;--j-adv:#2F7BFF;--j-texte:#F5F5F0;
   --j-police:'Anton';--j-graisse:400;--j-espace:.08em;--j-chiffres:'Anton';--j-graisse-chiffres:400}
+[data-jeu="skull-and-bones"]{--j-fond:#0A1418;--j-fond-2:#1C2A2E;--j-accent:#C9A55A;--j-moi:#E3C77A;--j-adv:#B8322A;--j-texte:#EFE6D2;
+  --j-police:'Barlow Condensed';--j-graisse:700;--j-espace:.12em;--j-chiffres:'Barlow Condensed';--j-graisse-chiffres:700}
