@@ -37,7 +37,7 @@
     {
       "prev_ver": 537001986,
       "name": "Caméra",
-      "uuid": "3bde1fe8-4702-46dd-b4e6-98fbdccfbe04",
+      "uuid": "ca613612-faaf-4aca-a9dc-477d0b2a1b24",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -72,7 +72,7 @@
         {
           "prev_ver": 537001986,
           "name": "Couleurs",
-          "uuid": "60eb7357-dd57-48de-96f8-6791caba21cf",
+          "uuid": "a0b6a767-216a-40ea-945c-c4b860add666",
           "id": "color_filter",
           "versioned_id": "color_filter_v2",
           "settings": {
@@ -102,7 +102,7 @@
         {
           "prev_ver": 537001986,
           "name": "Enregistrement caméra",
-          "uuid": "a0b018e9-5b54-4980-a075-715d7e23c6ed",
+          "uuid": "52887882-ac60-4456-b871-893ae25f55e0",
           "id": "source_record_filter",
           "versioned_id": "source_record_filter",
           "settings": {
@@ -116,7 +116,8 @@
             "path": "D:/Stream/Rush/_webcam",
             "cqp": 16,
             "rate_control": "CQP",
-            "preset": "p7"
+            "preset": "p7",
+            "encoder": "nvenc"
           },
           "mixers": 0,
           "sync": 0,
@@ -140,11 +141,11 @@
     {
       "prev_ver": 537001986,
       "name": "Micro",
-      "uuid": "980dda13-995f-4138-8a00-d8fa3075c2f1",
+      "uuid": "c973ece6-488e-4d8d-8f59-199d00bd7395",
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "settings": {
-        "device_id": "{0.0.1.00000000}.{eeebce3a-8b81-4620-8fed-7493673669d2}",
+        "device_id": "{0.0.1.00000000}.{cb8228a2-354e-461d-b0ff-61366319e61e}",
         "use_device_timing": false
       },
       "mixers": 3,
@@ -172,7 +173,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "6cdc9b52-b52e-40c5-9046-fd4e32669cec",
+          "uuid": "5c475897-8ae2-4b97-95a8-aec6f28c6570",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -201,7 +202,7 @@
     {
       "prev_ver": 537001986,
       "name": "Capture de l’écran",
-      "uuid": "4e169acb-dfa4-4744-af25-4150921ddefb",
+      "uuid": "db154d78-c00e-4627-8b49-1433ad7e34fa",
       "id": "monitor_capture",
       "versioned_id": "monitor_capture",
       "settings": {
@@ -227,7 +228,7 @@
     {
       "prev_ver": 537001986,
       "name": "Son du PC",
-      "uuid": "840a1f9d-f975-40e8-8018-1db894f61a0d",
+      "uuid": "2a7c910d-3e17-423f-a732-d4afb04c34b5",
       "id": "wasapi_output_capture",
       "versioned_id": "wasapi_output_capture",
       "settings": {
@@ -258,7 +259,7 @@
     {
       "prev_ver": 537001986,
       "name": "Page web",
-      "uuid": "4977e893-4d33-4e71-b2cd-7d693f216ecc",
+      "uuid": "1a67c902-4d21-4022-be22-c99bb49b40cc",
       "id": "window_capture",
       "versioned_id": "window_capture",
       "settings": {
@@ -289,7 +290,7 @@
     {
       "prev_ver": 537001986,
       "name": "Code",
-      "uuid": "01576d1f-d19f-4867-b1bd-3d780bfdaf11",
+      "uuid": "19317593-f966-41bd-83f3-c0c7a22a8bef",
       "id": "window_capture",
       "versioned_id": "window_capture",
       "settings": {
@@ -320,7 +321,7 @@
     {
       "prev_ver": 537001986,
       "name": "Plateau",
-      "uuid": "c79cd25d-10bb-4396-907d-08e58b7c0a7e",
+      "uuid": "db37d2fd-2721-4c05-9d9c-5a340f318c4a",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -329,7 +330,7 @@
         "items": [
           {
             "name": "Caméra",
-            "source_uuid": "3bde1fe8-4702-46dd-b4e6-98fbdccfbe04",
+            "source_uuid": "ca613612-faaf-4aca-a9dc-477d0b2a1b24",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -384,7 +385,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "980dda13-995f-4138-8a00-d8fa3075c2f1",
+            "source_uuid": "c973ece6-488e-4d8d-8f59-199d00bd7395",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -466,7 +467,7 @@
     {
       "prev_ver": 537001986,
       "name": "Écran",
-      "uuid": "f748afd5-928c-4b5f-9f0a-ccbfda3e3022",
+      "uuid": "19127458-435f-4bac-9cf1-3bb975ac5e35",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -475,7 +476,7 @@
         "items": [
           {
             "name": "Capture de l’écran",
-            "source_uuid": "4e169acb-dfa4-4744-af25-4150921ddefb",
+            "source_uuid": "db154d78-c00e-4627-8b49-1433ad7e34fa",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -530,7 +531,7 @@
           },
           {
             "name": "Son du PC",
-            "source_uuid": "840a1f9d-f975-40e8-8018-1db894f61a0d",
+            "source_uuid": "2a7c910d-3e17-423f-a732-d4afb04c34b5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -612,7 +613,7 @@
     {
       "prev_ver": 537001986,
       "name": "Page web et caméra",
-      "uuid": "1b475fbd-32ca-43ba-a2c8-13c13979f9bb",
+      "uuid": "d2009c90-2463-4671-bdd6-595f77c9cc19",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -621,7 +622,7 @@
         "items": [
           {
             "name": "Page web",
-            "source_uuid": "4977e893-4d33-4e71-b2cd-7d693f216ecc",
+            "source_uuid": "1a67c902-4d21-4022-be22-c99bb49b40cc",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -676,7 +677,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "3bde1fe8-4702-46dd-b4e6-98fbdccfbe04",
+            "source_uuid": "ca613612-faaf-4aca-a9dc-477d0b2a1b24",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -731,7 +732,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "980dda13-995f-4138-8a00-d8fa3075c2f1",
+            "source_uuid": "c973ece6-488e-4d8d-8f59-199d00bd7395",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -815,7 +816,7 @@
     {
       "prev_ver": 537001986,
       "name": "Code et caméra",
-      "uuid": "f1d3f2a5-d223-4d50-82b5-d31a78f1ce25",
+      "uuid": "29aed0bb-2397-4cdf-a8a9-126272110c3c",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -824,7 +825,7 @@
         "items": [
           {
             "name": "Code",
-            "source_uuid": "01576d1f-d19f-4867-b1bd-3d780bfdaf11",
+            "source_uuid": "19317593-f966-41bd-83f3-c0c7a22a8bef",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -879,7 +880,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "3bde1fe8-4702-46dd-b4e6-98fbdccfbe04",
+            "source_uuid": "ca613612-faaf-4aca-a9dc-477d0b2a1b24",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -934,7 +935,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "980dda13-995f-4138-8a00-d8fa3075c2f1",
+            "source_uuid": "c973ece6-488e-4d8d-8f59-199d00bd7395",
             "visible": true,
             "locked": true,
             "rot": 0,

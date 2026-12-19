@@ -1,8 +1,13 @@
 {
+  "reset_hotkey": [],
   "showOutputMeter": true,
+  "showOutputSlider": false,
+  "showOnlyActive": false,
+  "showSliderNames": false,
   "outputs": [
     {
-      "enabled": false
+      "devices": [],
+      "enabled": true
     },
     {
       "enabled": false
@@ -28,9 +33,5 @@
       ],
       "enabled": true
     }
-  ],
-  "reset_hotkey": [],
-  "showOutputSlider": false,
-  "showOnlyActive": false,
-  "showSliderNames": false
+  ]
 }

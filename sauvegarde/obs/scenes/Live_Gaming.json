@@ -39,14 +39,14 @@
       }
     }
   ],
-  "current_transition": "Tuiles 3D",
+  "current_transition": "Coup de moustache",
   "transition_duration": 300,
   "transitions": [
     {
-      "name": "Tuiles 3D",
+      "name": "Coup de moustache",
       "id": "obs_stinger_transition",
       "settings": {
-        "path": "D:/Stream/OBS/transitions/transition_latshow.webm",
+        "path": "D:/Stream/OBS/transitions/transition_gaming_papa.webm",
         "tp_type": 0,
         "transition_point": 620,
         "audio_monitoring": 2,
@@ -80,7 +80,7 @@
     {
       "prev_ver": 537001986,
       "name": "Caméra",
-      "uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+      "uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -115,7 +115,7 @@
         {
           "prev_ver": 537001986,
           "name": "Couleurs",
-          "uuid": "cfd6a2b5-6472-4582-b118-b88ee486d412",
+          "uuid": "ad4e7d09-8d4a-4b6e-9321-39979f5dab3b",
           "id": "color_filter",
           "versioned_id": "color_filter_v2",
           "settings": {
@@ -145,7 +145,7 @@
         {
           "prev_ver": 537001986,
           "name": "Enregistrement caméra",
-          "uuid": "a580e950-56f2-40dd-8850-3cbc29dbcb89",
+          "uuid": "5efd7425-2a7b-412d-b8e6-f7d3748eabb8",
           "id": "source_record_filter",
           "versioned_id": "source_record_filter",
           "settings": {
@@ -157,9 +157,13 @@
             "width": 1920,
             "height": 1080,
             "path": "D:/Stream/Rush/_webcam",
-            "cqp": 22,
+            "cqp": 23,
             "rate_control": "CQP",
-            "preset": "p6"
+            "preset": "p5",
+            "encoder": "nvenc_hevc",
+            "preset2": "p5",
+            "keyint_sec": 2,
+            "frame_rate_divisor": 2
           },
           "mixers": 0,
           "sync": 0,
@@ -183,11 +187,11 @@
     {
       "prev_ver": 537001986,
       "name": "Micro",
-      "uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+      "uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "settings": {
-        "device_id": "{0.0.1.00000000}.{eeebce3a-8b81-4620-8fed-7493673669d2}",
+        "device_id": "{0.0.1.00000000}.{cb8228a2-354e-461d-b0ff-61366319e61e}",
         "use_device_timing": false
       },
       "mixers": 35,
@@ -231,7 +235,7 @@
         {
           "prev_ver": 537001986,
           "name": "Réduction du bruit",
-          "uuid": "98cd0264-1147-4a79-b741-c9ab71945496",
+          "uuid": "e2c025f6-9e6f-4afa-99eb-9cb491be53ed",
           "id": "noise_suppress_filter",
           "versioned_id": "noise_suppress_filter_v2",
           "settings": {
@@ -257,7 +261,7 @@
         {
           "prev_ver": 537001986,
           "name": "Expandeur",
-          "uuid": "5e508b7f-f5b8-44f9-9097-f14e1e658196",
+          "uuid": "1f89ac5a-af1e-4960-9ae9-4c5a3e825e0a",
           "id": "expander_filter",
           "versioned_id": "expander_filter",
           "settings": {
@@ -289,7 +293,7 @@
         {
           "prev_ver": 537001986,
           "name": "Égaliseur",
-          "uuid": "7d061225-3cc8-459b-88c6-39ebdc75c36f",
+          "uuid": "d8ebf01b-c185-4d1b-8c2f-0e190ff4769c",
           "id": "basic_eq_filter",
           "versioned_id": "basic_eq_filter",
           "settings": {
@@ -317,7 +321,7 @@
         {
           "prev_ver": 537001986,
           "name": "Compresseur",
-          "uuid": "3cb681b9-9c4f-466a-8fe9-ce3b55edf2ed",
+          "uuid": "5db8ba37-cc67-40d9-914f-e183408b8ee3",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -347,7 +351,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "e508a6d0-340a-4487-9d85-f00426dc2d48",
+          "uuid": "9a6be8d4-c191-43c3-b3b0-2854182c8546",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -376,7 +380,7 @@
     {
       "prev_ver": 537001986,
       "name": "Capture du jeu",
-      "uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+      "uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
       "id": "game_capture",
       "versioned_id": "game_capture",
       "settings": {
@@ -411,7 +415,7 @@
         {
           "prev_ver": 537001986,
           "name": "Baisse quand tu parles",
-          "uuid": "86577ff4-ea34-422b-9143-120fd96cea9c",
+          "uuid": "56f39f44-f0a2-4340-bfa0-701fe0ab9ab3",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -442,7 +446,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "6eaa78b4-f462-4935-b86e-ca5b29ed1786",
+          "uuid": "4fdcbb5f-d973-418c-8476-cf820d4dc27f",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -471,7 +475,7 @@
     {
       "prev_ver": 537001986,
       "name": "Discord",
-      "uuid": "60d74036-079f-4309-a3ab-9abb8989db25",
+      "uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
       "id": "wasapi_process_output_capture",
       "versioned_id": "wasapi_process_output_capture",
       "settings": {
@@ -503,7 +507,7 @@
         {
           "prev_ver": 537001986,
           "name": "Compresseur",
-          "uuid": "72b4953b-38d4-473f-af89-dee5a3059c79",
+          "uuid": "e2490e00-b6c2-464f-a903-f996b242cba0",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -533,7 +537,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "86e78d25-9384-42d4-bc94-4903b21f9056",
+          "uuid": "2c5dd3ce-c811-453c-b151-7b2c15a7e481",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -562,7 +566,7 @@
     {
       "prev_ver": 537001986,
       "name": "Alertes",
-      "uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+      "uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -598,7 +602,7 @@
     {
       "prev_ver": 537001986,
       "name": "Alertes YouTube",
-      "uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+      "uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -634,7 +638,7 @@
     {
       "prev_ver": 537001986,
       "name": "Alertes TikTok",
-      "uuid": "64884159-975d-4fbb-9168-b850c567818a",
+      "uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -674,7 +678,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Démarrage",
-      "uuid": "8673d5b1-99c0-4a0d-a028-2f5a7c9af78f",
+      "uuid": "98042ed1-6102-416f-9ef7-b0cb8f0a110a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -715,14 +719,14 @@
     {
       "prev_ver": 537001986,
       "name": "Chat",
-      "uuid": "137a0198-5e1c-452c-bf8e-a7215651f6e5",
+      "uuid": "57faf91f-878f-44e8-884d-70f5f3cf74e8",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
         "url": "",
         "width": 587,
         "height": 1120,
-        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par obs/generer.mjs).\n   Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », moins gros (14 px depuis le 2026-10-09). Inter, pseudo cyan, texte clair,\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre (pas d'étirement). */\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 12px 10px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.35 'Inter',sans-serif!important;color:#E9E6FF!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.9}\n.hl-name{display:inline!important;font:700 14px/1.35 'Inter',sans-serif!important;color:#22D3EE!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.35 'Inter',sans-serif!important;color:#E9E6FF!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n",
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow, gaming et montage (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « papa »\n   (2026-11-08) : Bricolage Grotesque, pseudo ambre, texte crème, sur le panneau brun que dessine la page de la scène ;\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre. */\n@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14,400;14,700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#F4A33A!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n",
         "fps_custom": true,
         "fps": 30
       },
@@ -752,7 +756,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — latshow demarrage",
-      "uuid": "532044f5-c68d-4290-8efb-cda8e9d1e12d",
+      "uuid": "266b56ce-afbf-4d55-bd97-2f7f154f3a43",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -798,7 +802,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Jeu",
-      "uuid": "604ae0f2-34b8-43c5-a128-171ae1fad561",
+      "uuid": "f901978c-d16c-448e-b064-dbefae8aada9",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -839,7 +843,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Discussion",
-      "uuid": "0280e5bf-9e8f-4771-953a-565e98423832",
+      "uuid": "f9d6299b-2d2d-4b41-a1c4-d19e2b233ed7",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -880,14 +884,14 @@
     {
       "prev_ver": 537001986,
       "name": "Chat — Discussion",
-      "uuid": "04241a67-84fb-4fef-bd62-2c0fb65e0cc9",
+      "uuid": "f645c4c1-ba4c-4cd8-bb4c-e9f44eb49d90",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
         "url": "",
         "width": 640,
         "height": 960,
-        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par obs/generer.mjs).\n   Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », moins gros (14 px depuis le 2026-10-09). Inter, pseudo cyan, texte clair,\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre (pas d'étirement). */\n@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 12px 10px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.35 'Inter',sans-serif!important;color:#E9E6FF!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.9}\n.hl-name{display:inline!important;font:700 14px/1.35 'Inter',sans-serif!important;color:#22D3EE!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.35 'Inter',sans-serif!important;color:#E9E6FF!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n",
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow, gaming et montage (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « papa »\n   (2026-11-08) : Bricolage Grotesque, pseudo ambre, texte crème, sur le panneau brun que dessine la page de la scène ;\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre. */\n@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14,400;14,700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#F4A33A!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n",
         "fps_custom": true,
         "fps": 30
       },
@@ -917,7 +921,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Pause",
-      "uuid": "8f75c1b7-0ca5-489f-9e2c-86b0563f7494",
+      "uuid": "cebb7a36-c2b7-4103-a558-e6faf256c3cc",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -958,7 +962,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — latshow pause",
-      "uuid": "d881ee75-afbb-488c-a52d-526f4ffef996",
+      "uuid": "391ad9be-e68e-4d8e-9955-6b89027eb413",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -1004,7 +1008,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Pause bébé",
-      "uuid": "622b4167-ed57-4be7-a717-fa79d8dcbeb1",
+      "uuid": "485e8775-dcb0-4a73-ad29-c2b8301a467c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1045,7 +1049,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — latshow bebe",
-      "uuid": "c127de3e-b5af-49ae-91cf-494cae3ee3f0",
+      "uuid": "9d47a49f-982a-43de-b059-a77a5642d919",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -1091,7 +1095,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Souci technique",
-      "uuid": "aea63b4b-dcad-40b6-8565-9d8f868d4640",
+      "uuid": "2710af4c-7044-4c74-ab25-0ebee16287b5",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1132,7 +1136,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Fin",
-      "uuid": "c9c23662-4b6e-4d1a-88b8-50eac7b7c42b",
+      "uuid": "5860ef92-ab60-4747-ab6d-8a2f6855c9b5",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1173,7 +1177,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — latshow fin",
-      "uuid": "e40350c1-ea11-41a1-8fe9-a678ea6ff255",
+      "uuid": "742d7b3d-3c25-45cd-806f-f606db7c1a85",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -1219,7 +1223,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Démarrage",
-      "uuid": "951267ba-2ac9-4e71-879f-21d7b0352344",
+      "uuid": "f810979c-a61e-4bef-a7d4-d82d504afcc5",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1260,7 +1264,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Jeu",
-      "uuid": "fabc78a5-4f90-45ed-9c82-ce300ee13a56",
+      "uuid": "a5f247ef-04d2-44a8-b03e-f1705e7990b6",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1301,7 +1305,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Jeu sans caméra",
-      "uuid": "92ac2ed6-99ba-47fa-a26d-067c58987f95",
+      "uuid": "770e72b6-0895-4cee-aadd-57fdd5bb9362",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1342,7 +1346,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Discussion",
-      "uuid": "27bc5915-26aa-4322-a876-cf9510718156",
+      "uuid": "b4a0b3a2-7df9-4a3a-bf27-f5a35aa5136a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1383,7 +1387,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Pause",
-      "uuid": "529bd360-9f0b-4eb1-9e3f-813b50b6a4c1",
+      "uuid": "2a04ee00-3fad-493c-af56-c1fd315ccdd3",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1424,7 +1428,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Pause bébé",
-      "uuid": "42565207-c2b3-45be-ba36-6a1d0cbec333",
+      "uuid": "1d4bae01-570f-421b-a51b-ce443f8ea988",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1465,7 +1469,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Souci technique",
-      "uuid": "bc341caf-235d-4842-a35f-aafdbdf5a927",
+      "uuid": "ca8a2d23-2328-4415-aede-20f64ab08964",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1506,7 +1510,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Fin",
-      "uuid": "f4b01790-7c73-4c31-bedc-c380f3995847",
+      "uuid": "beb4d2fc-93e3-4fa1-b5d3-9d4fc059729c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1547,7 +1551,7 @@
     {
       "prev_ver": 537001986,
       "name": "Démarrage",
-      "uuid": "fb6f979e-24df-4399-b3aa-f62ab879e687",
+      "uuid": "f79ae62a-f299-4757-954d-0f6468ef2701",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1556,7 +1560,7 @@
         "items": [
           {
             "name": "Habillage — Démarrage",
-            "source_uuid": "8673d5b1-99c0-4a0d-a028-2f5a7c9af78f",
+            "source_uuid": "98042ed1-6102-416f-9ef7-b0cb8f0a110a",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1611,7 +1615,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "137a0198-5e1c-452c-bf8e-a7215651f6e5",
+            "source_uuid": "57faf91f-878f-44e8-884d-70f5f3cf74e8",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1666,7 +1670,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1721,7 +1725,7 @@
           },
           {
             "name": "Musique — latshow demarrage",
-            "source_uuid": "532044f5-c68d-4290-8efb-cda8e9d1e12d",
+            "source_uuid": "266b56ce-afbf-4d55-bd97-2f7f154f3a43",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1776,7 +1780,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1831,7 +1835,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1936,7 +1940,7 @@
     {
       "prev_ver": 537001986,
       "name": "Jeu",
-      "uuid": "2e0ced8d-0443-4c7c-be25-de185b955684",
+      "uuid": "0191392f-47c3-4970-807b-0de38c1e191f",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1945,7 +1949,7 @@
         "items": [
           {
             "name": "Capture du jeu",
-            "source_uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2000,7 +2004,7 @@
           },
           {
             "name": "Habillage — Jeu",
-            "source_uuid": "604ae0f2-34b8-43c5-a128-171ae1fad561",
+            "source_uuid": "f901978c-d16c-448e-b064-dbefae8aada9",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2055,7 +2059,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2110,7 +2114,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2165,7 +2169,7 @@
           },
           {
             "name": "Discord",
-            "source_uuid": "60d74036-079f-4309-a3ab-9abb8989db25",
+            "source_uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2220,7 +2224,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2275,7 +2279,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2382,7 +2386,7 @@
     {
       "prev_ver": 537001986,
       "name": "Jeu sans caméra",
-      "uuid": "f936a3f6-3bf5-4672-9cd1-ac37c0c4e902",
+      "uuid": "29f226f6-1d81-44e1-83da-67d4a147fac4",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2391,7 +2395,7 @@
         "items": [
           {
             "name": "Capture du jeu",
-            "source_uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2446,7 +2450,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2501,7 +2505,7 @@
           },
           {
             "name": "Discord",
-            "source_uuid": "60d74036-079f-4309-a3ab-9abb8989db25",
+            "source_uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2556,7 +2560,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2611,7 +2615,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2714,7 +2718,7 @@
     {
       "prev_ver": 537001986,
       "name": "Discussion",
-      "uuid": "a08b1984-df90-4f8f-830c-9cf2f29c9741",
+      "uuid": "9e34d7e3-81a0-4af7-bb67-60501514fdc9",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2723,7 +2727,7 @@
         "items": [
           {
             "name": "Habillage — Discussion",
-            "source_uuid": "0280e5bf-9e8f-4771-953a-565e98423832",
+            "source_uuid": "f9d6299b-2d2d-4b41-a1c4-d19e2b233ed7",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2778,7 +2782,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2833,7 +2837,7 @@
           },
           {
             "name": "Chat — Discussion",
-            "source_uuid": "04241a67-84fb-4fef-bd62-2c0fb65e0cc9",
+            "source_uuid": "f645c4c1-ba4c-4cd8-bb4c-e9f44eb49d90",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2888,7 +2892,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2943,7 +2947,7 @@
           },
           {
             "name": "Discord",
-            "source_uuid": "60d74036-079f-4309-a3ab-9abb8989db25",
+            "source_uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2998,7 +3002,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3053,7 +3057,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3160,7 +3164,7 @@
     {
       "prev_ver": 537001986,
       "name": "Pause",
-      "uuid": "ba649fbf-bcd3-4a18-92dd-f2c8dac5ee02",
+      "uuid": "ea6c57c4-f054-4cca-a07c-8437978ec499",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3169,7 +3173,7 @@
         "items": [
           {
             "name": "Habillage — Pause",
-            "source_uuid": "8f75c1b7-0ca5-489f-9e2c-86b0563f7494",
+            "source_uuid": "cebb7a36-c2b7-4103-a558-e6faf256c3cc",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3224,7 +3228,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "137a0198-5e1c-452c-bf8e-a7215651f6e5",
+            "source_uuid": "57faf91f-878f-44e8-884d-70f5f3cf74e8",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3279,7 +3283,7 @@
           },
           {
             "name": "Musique — latshow pause",
-            "source_uuid": "d881ee75-afbb-488c-a52d-526f4ffef996",
+            "source_uuid": "391ad9be-e68e-4d8e-9955-6b89027eb413",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3334,7 +3338,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3389,7 +3393,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3492,7 +3496,7 @@
     {
       "prev_ver": 537001986,
       "name": "Pause bébé",
-      "uuid": "c51206ae-a7f8-4e0f-b611-70b681563abd",
+      "uuid": "cb18ea1c-b52a-418e-81c0-8e2943dd6783",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3501,7 +3505,7 @@
         "items": [
           {
             "name": "Habillage — Pause bébé",
-            "source_uuid": "622b4167-ed57-4be7-a717-fa79d8dcbeb1",
+            "source_uuid": "485e8775-dcb0-4a73-ad29-c2b8301a467c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3556,7 +3560,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "137a0198-5e1c-452c-bf8e-a7215651f6e5",
+            "source_uuid": "57faf91f-878f-44e8-884d-70f5f3cf74e8",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3611,7 +3615,7 @@
           },
           {
             "name": "Musique — latshow bebe",
-            "source_uuid": "c127de3e-b5af-49ae-91cf-494cae3ee3f0",
+            "source_uuid": "9d47a49f-982a-43de-b059-a77a5642d919",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3666,7 +3670,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3721,7 +3725,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3824,7 +3828,7 @@
     {
       "prev_ver": 537001986,
       "name": "Souci technique",
-      "uuid": "c6b98289-e492-4a39-aa4f-2072e8c61e4e",
+      "uuid": "6813956f-d489-40e9-ad53-dd8a034f1972",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3833,7 +3837,7 @@
         "items": [
           {
             "name": "Habillage — Souci technique",
-            "source_uuid": "aea63b4b-dcad-40b6-8565-9d8f868d4640",
+            "source_uuid": "2710af4c-7044-4c74-ab25-0ebee16287b5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3888,7 +3892,7 @@
           },
           {
             "name": "Musique — latshow pause",
-            "source_uuid": "d881ee75-afbb-488c-a52d-526f4ffef996",
+            "source_uuid": "391ad9be-e68e-4d8e-9955-6b89027eb413",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3943,7 +3947,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3998,7 +4002,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4099,7 +4103,7 @@
     {
       "prev_ver": 537001986,
       "name": "Fin",
-      "uuid": "08f0dbee-9933-4661-b732-292c2dfbd797",
+      "uuid": "32cdabc3-2211-451b-9e29-ba6a9cdf8c20",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4108,7 +4112,7 @@
         "items": [
           {
             "name": "Habillage — Fin",
-            "source_uuid": "c9c23662-4b6e-4d1a-88b8-50eac7b7c42b",
+            "source_uuid": "5860ef92-ab60-4747-ab6d-8a2f6855c9b5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4163,7 +4167,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4218,7 +4222,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "de86ab9c-a0cf-4d42-a237-721d0d616c2f",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4273,7 +4277,7 @@
           },
           {
             "name": "Discord",
-            "source_uuid": "60d74036-079f-4309-a3ab-9abb8989db25",
+            "source_uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4328,7 +4332,7 @@
           },
           {
             "name": "Musique — latshow fin",
-            "source_uuid": "e40350c1-ea11-41a1-8fe9-a678ea6ff255",
+            "source_uuid": "742d7b3d-3c25-45cd-806f-f606db7c1a85",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4383,7 +4387,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "dadbcde7-6525-4f72-8094-450d9a56928d",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4438,7 +4442,7 @@
           },
           {
             "name": "Alertes YouTube",
-            "source_uuid": "67bce7a0-dbdf-4e76-bcb0-e060aa04bc27",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4545,7 +4549,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Démarrage",
-      "uuid": "1e927d3d-4dd6-4bf8-8138-8b5be9186f50",
+      "uuid": "c0895428-200c-4aa9-97ff-a8d80f607a03",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4554,7 +4558,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Démarrage",
-            "source_uuid": "951267ba-2ac9-4e71-879f-21d7b0352344",
+            "source_uuid": "f810979c-a61e-4bef-a7d4-d82d504afcc5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4609,7 +4613,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4694,7 +4698,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Jeu",
-      "uuid": "b8b7231e-60f6-4b6d-886f-78d41b5dda8b",
+      "uuid": "96c89353-1fa6-4ae6-a3c0-e161ad4d6f4b",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4703,7 +4707,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Jeu",
-            "source_uuid": "fabc78a5-4f90-45ed-9c82-ce300ee13a56",
+            "source_uuid": "a5f247ef-04d2-44a8-b03e-f1705e7990b6",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4758,7 +4762,7 @@
           },
           {
             "name": "TikTok — Reflet du jeu",
-            "source_uuid": "5bbc5ee7-370d-48e3-af2c-e9d8041e1aea",
+            "source_uuid": "2361219a-2189-4765-96ea-38b102625d2d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4813,7 +4817,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4868,7 +4872,7 @@
           },
           {
             "name": "Capture du jeu",
-            "source_uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4923,7 +4927,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5014,7 +5018,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Jeu sans caméra",
-      "uuid": "476aa841-33b3-48d5-9009-0540e4814f1d",
+      "uuid": "5081f5f7-ac8f-4271-b9f0-a947c49bb063",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5023,7 +5027,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Jeu sans caméra",
-            "source_uuid": "92ac2ed6-99ba-47fa-a26d-067c58987f95",
+            "source_uuid": "770e72b6-0895-4cee-aadd-57fdd5bb9362",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5078,7 +5082,7 @@
           },
           {
             "name": "Capture du jeu",
-            "source_uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5133,7 +5137,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5220,7 +5224,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Discussion",
-      "uuid": "ee283b32-41c1-4752-a47d-303956bea355",
+      "uuid": "66369e34-342b-4102-87c2-889c34f88a1a",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5229,7 +5233,7 @@
         "items": [
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5284,7 +5288,7 @@
           },
           {
             "name": "Habillage TikTok — Discussion",
-            "source_uuid": "27bc5915-26aa-4322-a876-cf9510718156",
+            "source_uuid": "b4a0b3a2-7df9-4a3a-bf27-f5a35aa5136a",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5339,7 +5343,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5426,7 +5430,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Pause",
-      "uuid": "403f5f87-fd6f-4c31-b750-237c01ca1c84",
+      "uuid": "77a7895b-93d6-4990-82fb-aec9b77eca71",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5435,7 +5439,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Pause",
-            "source_uuid": "529bd360-9f0b-4eb1-9e3f-813b50b6a4c1",
+            "source_uuid": "2a04ee00-3fad-493c-af56-c1fd315ccdd3",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5490,7 +5494,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5575,7 +5579,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Pause bébé",
-      "uuid": "25945b3f-19f2-46ee-a742-3006b6b5cfd8",
+      "uuid": "1b3b700e-ee23-4a1d-b8ee-35a55bb06527",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5584,7 +5588,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Pause bébé",
-            "source_uuid": "42565207-c2b3-45be-ba36-6a1d0cbec333",
+            "source_uuid": "1d4bae01-570f-421b-a51b-ce443f8ea988",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5639,7 +5643,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5724,7 +5728,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Souci technique",
-      "uuid": "01a01ff9-b73f-4258-a192-42b6c487d7f7",
+      "uuid": "29d5b662-3e69-41ab-854e-eef80f0ca1d3",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5733,7 +5737,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Souci technique",
-            "source_uuid": "bc341caf-235d-4842-a35f-aafdbdf5a927",
+            "source_uuid": "ca8a2d23-2328-4415-aede-20f64ab08964",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5788,7 +5792,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5873,7 +5877,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Fin",
-      "uuid": "30550b5b-f937-497c-a0fa-ce55d84b1ccb",
+      "uuid": "21787d06-89a3-4925-b366-5b664adda682",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5882,7 +5886,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Fin",
-            "source_uuid": "f4b01790-7c73-4c31-bedc-c380f3995847",
+            "source_uuid": "beb4d2fc-93e3-4fa1-b5d3-9d4fc059729c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5937,7 +5941,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "0766de4c-cc0e-44d5-9f54-90990ebef93c",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5992,7 +5996,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "64884159-975d-4fbb-9168-b850c567818a",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -6079,7 +6083,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Reflet du jeu",
-      "uuid": "5bbc5ee7-370d-48e3-af2c-e9d8041e1aea",
+      "uuid": "2361219a-2189-4765-96ea-38b102625d2d",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -6090,7 +6094,7 @@
         "items": [
           {
             "name": "Capture du jeu",
-            "source_uuid": "bf46ca62-9dca-40b5-8629-4f0dbceb447d",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -6171,7 +6175,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 1",
-          "uuid": "bf02c445-2e43-456e-a5f2-53969651a5fe",
+          "uuid": "b3811947-9608-47be-93d8-ee763d074864",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6199,7 +6203,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 2",
-          "uuid": "2591f6c6-7e6b-49e5-aaba-fdc030403eff",
+          "uuid": "b9175369-50ea-453a-8430-287db433f046",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6227,7 +6231,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 3",
-          "uuid": "758e3291-97a2-4c66-b1da-de27d5c9aa80",
+          "uuid": "f3094006-e972-4b76-9b49-9577880b4a2c",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6255,7 +6259,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 4",
-          "uuid": "b4829511-37fd-4827-be66-7f4e880b1d4a",
+          "uuid": "a3920c78-b1c6-48bc-94e3-4a22a59f079f",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6283,7 +6287,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 5",
-          "uuid": "35cc27b0-3891-474d-a1b6-cd2ef6c91f8e",
+          "uuid": "5ce9f2cf-2ef6-4dbe-831c-34ad19ef055c",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6311,7 +6315,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 6",
-          "uuid": "3daf7b17-d81b-4cec-a4fa-d10041cfc12b",
+          "uuid": "a870cf4a-05a8-4fb1-84f7-dcdcc1293313",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {
@@ -6339,7 +6343,7 @@
         {
           "prev_ver": 537001986,
           "name": "Flou 7",
-          "uuid": "6978cca8-570b-4dcd-bed8-899c276de75a",
+          "uuid": "25e506c5-96c4-4218-a8da-2cef5af28764",
           "id": "scale_filter",
           "versioned_id": "scale_filter",
           "settings": {

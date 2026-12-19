@@ -151,8 +151,15 @@ function sceneEcran(captures) {
   return { ...source(NOM_SCENE_ECRAN, 'scene', { id_counter: items.length, custom_size: false, items }, { mixers: 0, hotkeys: hk }), canvas_uuid: CANEVAS };
 }
 
+// Webcam des lives (2026-12-19, bloc enregistrement_webcam_live) : HEVC qualité constante, 30 i/s. « preset2 » est la clé
+// lue par l'encodeur NVENC d'OBS ; « preset » reste pour l'affichage du module Source Record.
+const WEBCAM_LIVE = conf.enregistrement_webcam_live;
+const ENREGISTREMENT_WEBCAM_LIVE = { encoder: WEBCAM_LIVE.encodeur, rate_control: 'CQP', cqp: WEBCAM_LIVE.cqp,
+  preset: WEBCAM_LIVE.preset, preset2: WEBCAM_LIVE.preset, keyint_sec: WEBCAM_LIVE.image_cle_s,
+  frame_rate_divisor: WEBCAM_LIVE.diviseur_images, path: WEBCAM_LIVE.dossier };
+
 function sourcesCommunes(seance) {
-  const camera = cameraReference();
+  const camera = cameraReference({}, ENREGISTREMENT_WEBCAM_LIVE);
   const { micRef, reglages: micReglages } = microReference();
   const micro = source('Micro', 'wasapi_input_capture', micReglages, {
     mixers: PISTES.micro, sync: micRef.sync, flags: micRef.flags,
@@ -439,8 +446,9 @@ function construirePlateau(plateau) {
   const [cw, ch] = plateau.camera.resolution.split('x').map(Number);
   const camera = cameraReference(
     { resolution: plateau.camera.resolution, last_resolution: plateau.camera.resolution, res_type: 1, frame_interval: Math.round(1e7 / plateau.camera.fps) },
+    // encoder : H.264 nommé (2026-12-19) ; sans lui, le module prendrait l'encodeur d'enregistrement du profil, passé en HEVC.
     { scale: false, resolution: plateau.camera.resolution, width: cw, height: ch, rate_control: 'CQP', cqp: plateau.enregistrement_webcam.cqp,
-      preset: plateau.enregistrement_webcam.preset, path: plateau.enregistrement_webcam.dossier },
+      preset: plateau.enregistrement_webcam.preset, path: plateau.enregistrement_webcam.dossier, encoder: 'nvenc' },
   );
   // Micro en direct (TOURNAGE.md du Plateau, 2026-09-30) : seul un limiteur évite la saturation, le nettoyage se fait au
   // montage. Décalé pour que voix et lèvres coïncident dans les fichiers d'OBS (mesuré avec la caméra en 4K).

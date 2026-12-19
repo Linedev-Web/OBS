@@ -80,7 +80,7 @@
     {
       "prev_ver": 537001986,
       "name": "Caméra",
-      "uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+      "uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
       "id": "dshow_input",
       "versioned_id": "dshow_input",
       "settings": {
@@ -115,7 +115,7 @@
         {
           "prev_ver": 537001986,
           "name": "Couleurs",
-          "uuid": "64014e05-c757-4faa-af96-57482d379656",
+          "uuid": "1d520c6a-3d7d-487c-bb71-812501c2c857",
           "id": "color_filter",
           "versioned_id": "color_filter_v2",
           "settings": {
@@ -145,7 +145,7 @@
         {
           "prev_ver": 537001986,
           "name": "Enregistrement caméra",
-          "uuid": "31c1a8b4-e04f-4194-af71-f40531ecbfa2",
+          "uuid": "f67c1375-9bec-4bbb-a3b8-66ccf7aa4764",
           "id": "source_record_filter",
           "versioned_id": "source_record_filter",
           "settings": {
@@ -157,9 +157,13 @@
             "width": 1920,
             "height": 1080,
             "path": "D:/Stream/Rush/_webcam",
-            "cqp": 22,
+            "cqp": 23,
             "rate_control": "CQP",
-            "preset": "p6"
+            "preset": "p5",
+            "encoder": "nvenc_hevc",
+            "preset2": "p5",
+            "keyint_sec": 2,
+            "frame_rate_divisor": 2
           },
           "mixers": 0,
           "sync": 0,
@@ -183,11 +187,11 @@
     {
       "prev_ver": 537001986,
       "name": "Micro",
-      "uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+      "uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
       "id": "wasapi_input_capture",
       "versioned_id": "wasapi_input_capture",
       "settings": {
-        "device_id": "{0.0.1.00000000}.{eeebce3a-8b81-4620-8fed-7493673669d2}",
+        "device_id": "{0.0.1.00000000}.{cb8228a2-354e-461d-b0ff-61366319e61e}",
         "use_device_timing": false
       },
       "mixers": 35,
@@ -231,7 +235,7 @@
         {
           "prev_ver": 537001986,
           "name": "Réduction du bruit",
-          "uuid": "3940f707-7e84-4de6-a25e-0ea00b569e8f",
+          "uuid": "6da1f2f2-699c-4ba4-bd08-59b324da0f7d",
           "id": "noise_suppress_filter",
           "versioned_id": "noise_suppress_filter_v2",
           "settings": {
@@ -257,7 +261,7 @@
         {
           "prev_ver": 537001986,
           "name": "Expandeur",
-          "uuid": "2d71108e-ffba-442d-a025-25ed0e55c01b",
+          "uuid": "f95bb259-29cf-4f6b-8300-a0636619c48d",
           "id": "expander_filter",
           "versioned_id": "expander_filter",
           "settings": {
@@ -289,7 +293,7 @@
         {
           "prev_ver": 537001986,
           "name": "Égaliseur",
-          "uuid": "4405a213-93a5-46c7-82c3-06830a174c96",
+          "uuid": "ac267cfd-a2c7-41a0-a3f5-2284d63b4e09",
           "id": "basic_eq_filter",
           "versioned_id": "basic_eq_filter",
           "settings": {
@@ -317,7 +321,7 @@
         {
           "prev_ver": 537001986,
           "name": "Compresseur",
-          "uuid": "3c713617-d331-482f-ae07-78c71d6ce548",
+          "uuid": "38327f0c-4a18-47e5-a114-8f79c949a477",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -347,7 +351,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "f62c5aa2-1ab8-48b1-8d7f-ce3bb602b9d9",
+          "uuid": "e790ae0a-94f1-4a7f-abbd-0b599a1db2c4",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -376,7 +380,7 @@
     {
       "prev_ver": 537001986,
       "name": "Fenêtre",
-      "uuid": "7447fa91-4ae4-4e24-9b80-61a18c2a8b64",
+      "uuid": "63e85ac6-7a27-46c7-9474-07f7ec06e8f1",
       "id": "window_capture",
       "versioned_id": "window_capture",
       "settings": {
@@ -406,7 +410,7 @@
         {
           "prev_ver": 537001986,
           "name": "Baisse quand tu parles",
-          "uuid": "fee6f928-715c-465c-b9c9-1820fcc30c48",
+          "uuid": "dd2ab872-1c06-4848-b29c-0c48ac6b16c8",
           "id": "compressor_filter",
           "versioned_id": "compressor_filter",
           "settings": {
@@ -437,7 +441,7 @@
         {
           "prev_ver": 537001986,
           "name": "Limiteur",
-          "uuid": "24e36db7-e078-4cc2-a56c-4129b5bed278",
+          "uuid": "5c4763ce-255b-4127-8a40-cc10f2ae86db",
           "id": "limiter_filter",
           "versioned_id": "limiter_filter",
           "settings": {
@@ -466,7 +470,7 @@
     {
       "prev_ver": 537001986,
       "name": "Alertes",
-      "uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+      "uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -502,7 +506,7 @@
     {
       "prev_ver": 537001986,
       "name": "Alertes TikTok",
-      "uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+      "uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -542,7 +546,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Démarrage",
-      "uuid": "ece14544-ee86-4e87-a262-a038c9cc5699",
+      "uuid": "a24f3fa0-5837-4d92-88f7-649d9d9ef20c",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -583,7 +587,7 @@
     {
       "prev_ver": 537001986,
       "name": "Chat",
-      "uuid": "0f366ef3-c04b-4656-8f71-ee828c312e3c",
+      "uuid": "c354886f-0d65-4258-9bcf-f998ce34828f",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -620,7 +624,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — linedev demarrage",
-      "uuid": "61c74958-72ac-4ab4-82b9-9182b171e216",
+      "uuid": "ff2a09f2-ee15-4a12-a7b7-d1221f61e1d1",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -666,7 +670,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Cours",
-      "uuid": "9941f9be-fe15-4645-b023-f591d2bb9abe",
+      "uuid": "ecb45120-f10a-412d-b6d7-c339793751be",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -707,7 +711,7 @@
     {
       "prev_ver": 537001986,
       "name": "Chat — Colonne",
-      "uuid": "d15f979f-2ac4-4aed-be91-48bdf6fe40f6",
+      "uuid": "4ac1eb41-2b53-49ad-bf71-a4f4da57c789",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -744,7 +748,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Face à face",
-      "uuid": "f62b5d4b-d33e-4c42-8aca-60b96c9c6ae7",
+      "uuid": "f8f9fe1e-55fd-4f45-8c98-b4ab72663291",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -785,7 +789,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Questions",
-      "uuid": "8056b5b8-76bc-4f1e-852d-7d401d8d4d62",
+      "uuid": "21081d8f-d000-4ae5-b3cb-bfac29801bdc",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -826,7 +830,7 @@
     {
       "prev_ver": 537001986,
       "name": "Chat — Discussion",
-      "uuid": "ed6e0678-b96c-4526-8165-cb5e61e897a5",
+      "uuid": "890a69b4-dc60-41af-94b3-2c46a22bc468",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -863,7 +867,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Pause",
-      "uuid": "aaf91b1f-509d-436e-87e9-de7dd96c1d01",
+      "uuid": "ed2657bd-4d84-4bc5-9cd0-4f10ad59af85",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -904,7 +908,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — linedev pause",
-      "uuid": "502cdf5e-594c-4606-8805-95513443f122",
+      "uuid": "36043ac0-d2cf-4e1d-aac7-a3900cfec2c9",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -950,7 +954,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Pause bébé",
-      "uuid": "b04b0913-3e7c-4ea6-ba73-1f9a72ec2191",
+      "uuid": "3300b01f-63b1-4431-b9dd-68709e7c666d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -991,7 +995,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — linedev bebe",
-      "uuid": "d2ac8f90-468a-4880-97bd-f5670df3a2bb",
+      "uuid": "ed6fe378-05e7-4ce1-8b50-aea8fedbcef5",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -1037,7 +1041,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Souci technique",
-      "uuid": "afd24a7b-3b96-44e5-a9fe-adeb686f0229",
+      "uuid": "e119c3cb-7ce2-4447-b169-2ef5c2ad64cc",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1078,7 +1082,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage — Fin",
-      "uuid": "b366080b-b213-4db7-a228-cbad04dac519",
+      "uuid": "fc463469-aa53-48bc-bd1e-f65b1f6a8720",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1119,7 +1123,7 @@
     {
       "prev_ver": 537001986,
       "name": "Musique — linedev fin",
-      "uuid": "2ebe6dcb-81c4-494d-919a-6e4570608e95",
+      "uuid": "8759d00d-9d08-4228-86ac-de79f4002f06",
       "id": "vlc_source",
       "versioned_id": "vlc_source",
       "settings": {
@@ -1165,7 +1169,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Démarrage",
-      "uuid": "4d9267d1-f7f0-4537-8d1e-66e8e21da3b6",
+      "uuid": "6cc52f7b-4eb8-4634-854a-945c207e689a",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1206,7 +1210,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Cours",
-      "uuid": "a7b69204-b934-4b20-ac70-55d00be9df48",
+      "uuid": "c8f5f7a2-1bb9-42f5-93be-cb613c56ae71",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1247,7 +1251,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Questions",
-      "uuid": "f78ff798-0bb8-41fe-a12b-1013ff5b102d",
+      "uuid": "1d190804-ca81-40a7-8257-cf85aff21a02",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1288,7 +1292,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Pause",
-      "uuid": "38019675-af32-46e6-a93a-7924b7db8ef6",
+      "uuid": "15a95f96-da34-4c87-8185-6dfd4c776426",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1329,7 +1333,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Pause bébé",
-      "uuid": "63348a45-a588-4383-87da-75dc5c6bd6a1",
+      "uuid": "73f18133-65bb-4174-9059-75154d76284d",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1370,7 +1374,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Souci technique",
-      "uuid": "95930eff-ef51-4a11-961f-fb749213bc8a",
+      "uuid": "17117bd4-b2bb-4bdd-846e-10d67419cf17",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1411,7 +1415,7 @@
     {
       "prev_ver": 537001986,
       "name": "Habillage TikTok — Fin",
-      "uuid": "4abb6ac2-5a80-47ef-9a7c-2a6a8b338769",
+      "uuid": "99695e0e-928a-44ab-844a-c92cdc3f588b",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -1452,7 +1456,7 @@
     {
       "prev_ver": 537001986,
       "name": "Démarrage",
-      "uuid": "39f6d6da-6243-43b0-b9dd-4e4f6438d9b9",
+      "uuid": "0be3ae01-dc22-46b7-8f8e-37ebeb11ef08",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1461,7 +1465,7 @@
         "items": [
           {
             "name": "Habillage — Démarrage",
-            "source_uuid": "ece14544-ee86-4e87-a262-a038c9cc5699",
+            "source_uuid": "a24f3fa0-5837-4d92-88f7-649d9d9ef20c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1516,7 +1520,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "0f366ef3-c04b-4656-8f71-ee828c312e3c",
+            "source_uuid": "c354886f-0d65-4258-9bcf-f998ce34828f",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1571,7 +1575,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+            "source_uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1626,7 +1630,7 @@
           },
           {
             "name": "Musique — linedev demarrage",
-            "source_uuid": "61c74958-72ac-4ab4-82b9-9182b171e216",
+            "source_uuid": "ff2a09f2-ee15-4a12-a7b7-d1221f61e1d1",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1681,7 +1685,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1784,7 +1788,7 @@
     {
       "prev_ver": 537001986,
       "name": "Cours",
-      "uuid": "80510a5f-eb26-4fc0-9cad-1e68cb420253",
+      "uuid": "3f915660-f7f9-4ccd-8318-42fc3ffa5b67",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -1793,7 +1797,7 @@
         "items": [
           {
             "name": "Habillage — Cours",
-            "source_uuid": "9941f9be-fe15-4645-b023-f591d2bb9abe",
+            "source_uuid": "ecb45120-f10a-412d-b6d7-c339793751be",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1848,7 +1852,7 @@
           },
           {
             "name": "Fenêtre",
-            "source_uuid": "7447fa91-4ae4-4e24-9b80-61a18c2a8b64",
+            "source_uuid": "63e85ac6-7a27-46c7-9474-07f7ec06e8f1",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1903,7 +1907,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -1958,7 +1962,7 @@
           },
           {
             "name": "Chat — Colonne",
-            "source_uuid": "d15f979f-2ac4-4aed-be91-48bdf6fe40f6",
+            "source_uuid": "4ac1eb41-2b53-49ad-bf71-a4f4da57c789",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2013,7 +2017,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+            "source_uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2068,7 +2072,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2173,7 +2177,7 @@
     {
       "prev_ver": 537001986,
       "name": "Face à face",
-      "uuid": "cb3df05e-6e82-4f47-8d5c-3f48537c9bc4",
+      "uuid": "8bbd36ed-57e9-4c80-a235-e756c286b3a0",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2182,7 +2186,7 @@
         "items": [
           {
             "name": "Habillage — Face à face",
-            "source_uuid": "f62b5d4b-d33e-4c42-8aca-60b96c9c6ae7",
+            "source_uuid": "f8f9fe1e-55fd-4f45-8c98-b4ab72663291",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2237,7 +2241,7 @@
           },
           {
             "name": "Fenêtre",
-            "source_uuid": "7447fa91-4ae4-4e24-9b80-61a18c2a8b64",
+            "source_uuid": "63e85ac6-7a27-46c7-9474-07f7ec06e8f1",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2292,7 +2296,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2347,7 +2351,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+            "source_uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2402,7 +2406,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2505,7 +2509,7 @@
     {
       "prev_ver": 537001986,
       "name": "Questions",
-      "uuid": "7c75b2ba-54ba-416f-9ad0-37bae0ec850a",
+      "uuid": "c111e6b8-d4a5-47a4-88bc-3272a2777a13",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2514,7 +2518,7 @@
         "items": [
           {
             "name": "Habillage — Questions",
-            "source_uuid": "8056b5b8-76bc-4f1e-852d-7d401d8d4d62",
+            "source_uuid": "21081d8f-d000-4ae5-b3cb-bfac29801bdc",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2569,7 +2573,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2624,7 +2628,7 @@
           },
           {
             "name": "Chat — Discussion",
-            "source_uuid": "ed6e0678-b96c-4526-8165-cb5e61e897a5",
+            "source_uuid": "890a69b4-dc60-41af-94b3-2c46a22bc468",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2679,7 +2683,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+            "source_uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2734,7 +2738,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2837,7 +2841,7 @@
     {
       "prev_ver": 537001986,
       "name": "Pause",
-      "uuid": "d246dc5a-09ef-4df0-8344-bf95b8f58c2d",
+      "uuid": "192d599b-a2b8-4bd2-8f84-a3b4b2a1222f",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -2846,7 +2850,7 @@
         "items": [
           {
             "name": "Habillage — Pause",
-            "source_uuid": "aaf91b1f-509d-436e-87e9-de7dd96c1d01",
+            "source_uuid": "ed2657bd-4d84-4bc5-9cd0-4f10ad59af85",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2901,7 +2905,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "0f366ef3-c04b-4656-8f71-ee828c312e3c",
+            "source_uuid": "c354886f-0d65-4258-9bcf-f998ce34828f",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -2956,7 +2960,7 @@
           },
           {
             "name": "Musique — linedev pause",
-            "source_uuid": "502cdf5e-594c-4606-8805-95513443f122",
+            "source_uuid": "36043ac0-d2cf-4e1d-aac7-a3900cfec2c9",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3011,7 +3015,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3112,7 +3116,7 @@
     {
       "prev_ver": 537001986,
       "name": "Pause bébé",
-      "uuid": "12359c38-e5e9-44a2-88d1-4fa906358fb1",
+      "uuid": "6e09988b-48ae-44ed-8946-9ac59f0210b4",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3121,7 +3125,7 @@
         "items": [
           {
             "name": "Habillage — Pause bébé",
-            "source_uuid": "b04b0913-3e7c-4ea6-ba73-1f9a72ec2191",
+            "source_uuid": "3300b01f-63b1-4431-b9dd-68709e7c666d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3176,7 +3180,7 @@
           },
           {
             "name": "Chat",
-            "source_uuid": "0f366ef3-c04b-4656-8f71-ee828c312e3c",
+            "source_uuid": "c354886f-0d65-4258-9bcf-f998ce34828f",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3231,7 +3235,7 @@
           },
           {
             "name": "Musique — linedev bebe",
-            "source_uuid": "d2ac8f90-468a-4880-97bd-f5670df3a2bb",
+            "source_uuid": "ed6fe378-05e7-4ce1-8b50-aea8fedbcef5",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3286,7 +3290,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3387,7 +3391,7 @@
     {
       "prev_ver": 537001986,
       "name": "Souci technique",
-      "uuid": "8c395b6e-88b0-41e2-b5d8-247fb5d2530c",
+      "uuid": "d0861e6d-a727-42e5-929a-6fddc6986275",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3396,7 +3400,7 @@
         "items": [
           {
             "name": "Habillage — Souci technique",
-            "source_uuid": "afd24a7b-3b96-44e5-a9fe-adeb686f0229",
+            "source_uuid": "e119c3cb-7ce2-4447-b169-2ef5c2ad64cc",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3451,7 +3455,7 @@
           },
           {
             "name": "Musique — linedev pause",
-            "source_uuid": "502cdf5e-594c-4606-8805-95513443f122",
+            "source_uuid": "36043ac0-d2cf-4e1d-aac7-a3900cfec2c9",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3506,7 +3510,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3605,7 +3609,7 @@
     {
       "prev_ver": 537001986,
       "name": "Fin",
-      "uuid": "df6f2e02-8ed3-4b49-af93-6f038c4226c4",
+      "uuid": "8d2262e4-d619-4d25-a30c-b8fbe40824e1",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3614,7 +3618,7 @@
         "items": [
           {
             "name": "Habillage — Fin",
-            "source_uuid": "b366080b-b213-4db7-a228-cbad04dac519",
+            "source_uuid": "fc463469-aa53-48bc-bd1e-f65b1f6a8720",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3669,7 +3673,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3724,7 +3728,7 @@
           },
           {
             "name": "Micro",
-            "source_uuid": "df28d691-71a7-4f24-b9f1-30c12825cfcf",
+            "source_uuid": "de32c00f-e430-4de6-8a98-49774b9b0854",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3779,7 +3783,7 @@
           },
           {
             "name": "Musique — linedev fin",
-            "source_uuid": "2ebe6dcb-81c4-494d-919a-6e4570608e95",
+            "source_uuid": "8759d00d-9d08-4228-86ac-de79f4002f06",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3834,7 +3838,7 @@
           },
           {
             "name": "Alertes",
-            "source_uuid": "c18f34a8-974f-4866-a368-a6f4f15c5f3e",
+            "source_uuid": "7c1df21e-6465-4a15-a073-c19a458cd58d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -3937,7 +3941,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Démarrage",
-      "uuid": "c3efd76e-411f-4cda-acd2-481101f78a3b",
+      "uuid": "ab218eb2-1662-4f9a-aa2a-093f397ef8a7",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -3946,7 +3950,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Démarrage",
-            "source_uuid": "4d9267d1-f7f0-4537-8d1e-66e8e21da3b6",
+            "source_uuid": "6cc52f7b-4eb8-4634-854a-945c207e689a",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4001,7 +4005,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4086,7 +4090,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Cours",
-      "uuid": "5785b7d0-28d6-4e50-aa44-a1c231d60885",
+      "uuid": "ec8c7584-e4e9-4751-bbec-05715ba6fb95",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4095,7 +4099,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Cours",
-            "source_uuid": "a7b69204-b934-4b20-ac70-55d00be9df48",
+            "source_uuid": "c8f5f7a2-1bb9-42f5-93be-cb613c56ae71",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4150,7 +4154,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4205,7 +4209,7 @@
           },
           {
             "name": "Fenêtre",
-            "source_uuid": "7447fa91-4ae4-4e24-9b80-61a18c2a8b64",
+            "source_uuid": "63e85ac6-7a27-46c7-9474-07f7ec06e8f1",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4260,7 +4264,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4349,7 +4353,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Questions",
-      "uuid": "a29bb4de-8cef-4a6a-a758-7d96f0d3e542",
+      "uuid": "f3fc5d2c-c931-49a3-9eb8-b4d23682ca72",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4358,7 +4362,7 @@
         "items": [
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4413,7 +4417,7 @@
           },
           {
             "name": "Habillage TikTok — Questions",
-            "source_uuid": "f78ff798-0bb8-41fe-a12b-1013ff5b102d",
+            "source_uuid": "1d190804-ca81-40a7-8257-cf85aff21a02",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4468,7 +4472,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4555,7 +4559,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Pause",
-      "uuid": "6e949101-a411-416d-884f-07692c3e5a3b",
+      "uuid": "ad8ba99e-bfb7-4f1e-8943-cf95bab43504",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4564,7 +4568,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Pause",
-            "source_uuid": "38019675-af32-46e6-a93a-7924b7db8ef6",
+            "source_uuid": "15a95f96-da34-4c87-8185-6dfd4c776426",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4619,7 +4623,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4704,7 +4708,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Pause bébé",
-      "uuid": "66e56601-a174-436b-85fe-4137334a8104",
+      "uuid": "c279b690-4575-4ea8-89d4-6be2bdd7a2c5",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4713,7 +4717,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Pause bébé",
-            "source_uuid": "63348a45-a588-4383-87da-75dc5c6bd6a1",
+            "source_uuid": "73f18133-65bb-4174-9059-75154d76284d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4768,7 +4772,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4853,7 +4857,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Souci technique",
-      "uuid": "88779eb8-d224-46da-9a7e-98525e27b522",
+      "uuid": "b64d226d-cede-4ad3-a77c-367cb20a7317",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -4862,7 +4866,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Souci technique",
-            "source_uuid": "95930eff-ef51-4a11-961f-fb749213bc8a",
+            "source_uuid": "17117bd4-b2bb-4bdd-846e-10d67419cf17",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -4917,7 +4921,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5002,7 +5006,7 @@
     {
       "prev_ver": 537001986,
       "name": "TikTok — Fin",
-      "uuid": "cea17af0-576a-49c2-9162-53af632b1a74",
+      "uuid": "ffab0210-a870-4a0d-8a03-122f3eb7c0a0",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -5011,7 +5015,7 @@
         "items": [
           {
             "name": "Habillage TikTok — Fin",
-            "source_uuid": "4abb6ac2-5a80-47ef-9a7c-2a6a8b338769",
+            "source_uuid": "99695e0e-928a-44ab-844a-c92cdc3f588b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5066,7 +5070,7 @@
           },
           {
             "name": "Caméra",
-            "source_uuid": "f1cdbd00-bf0a-401f-a51a-9013966e2ec5",
+            "source_uuid": "e1b1f69e-c20d-4679-9024-693b1ff0322b",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -5121,7 +5125,7 @@
           },
           {
             "name": "Alertes TikTok",
-            "source_uuid": "678450a8-956b-498f-9cfb-5a31346086b2",
+            "source_uuid": "e6289057-4ef8-4974-a506-5d677de73a3d",
             "visible": true,
             "locked": true,
             "rot": 0,

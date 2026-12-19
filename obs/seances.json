@@ -638,6 +638,15 @@
     },
     "_note_son": "Piste audio d’OBS réservée à TikTok (piste_son) : mix du live + alertes TikTok, sans les alertes Twitch / YouTube. Le module Audio Monitor l’envoie au câble VB-CABLE (« CABLE Input »), micro de TikTok LIVE Studio (« CABLE Output »). Réglé par node obs/regie.mjs son-tiktok, OBS fermé."
   },
+  "enregistrement_webcam_live": {
+    "_note": "Enregistrement séparé de la webcam pendant les lives (filtre Source Record « Enregistrement caméra » des quatre séances). Depuis le 2026-12-19 (plan du disque D validé par le client, réglages mesurés par la session Montage) : HEVC NVENC à qualité constante 23, 30 i/s (canevas à 60 divisé par 2), image clé toutes les 2 s, environ 5 Go par heure au lieu de 13 à 17. Le Plateau garde son propre réglage (bloc plateau).",
+    "dossier": "D:/Stream/Rush/_webcam",
+    "encodeur": "nvenc_hevc",
+    "cqp": 23,
+    "preset": "p5",
+    "diviseur_images": 2,
+    "image_cle_s": 2
+  },
   "plateau": {
     "_note": "Collection de tournage des vidéos face caméra montées ensuite (pas de live), demande du client du 2026-10-09 : « quand je fait du montage c’est la qualité maximale qui me faut ». Écrite par obs/generer.mjs (Plateau.json), hors de la liste des séances : la page Live, la régie et le Stream Deck ne la voient pas. L’image du montage est le fichier de la webcam (Source Record, à la taille réelle de la caméra) ; l’enregistrement d’OBS sert au son et aux plans d’écran.",
     "nom": "Plateau",
