@@ -14,5 +14,11 @@
       "PowerShell(Get-ChildItem \"C:\\\\Workspace\\\\Stream\\\\OBS\\\\Matt\\\\overlays\" | Select-Object Name, @{N='Ko';E={[math]::Round\\($_.Length/1KB,1\\)}} | Format-Table -AutoSize)",
       "PowerShell(Get-ChildItem \"C:\\\\Workspace\\\\Stream\\\\OBS\\\\Matt\\\\overlays\" | Select-Object Name, @{N='Ko';E={[math]::Round\\($_.Length/1KB,1\\)}}, LastWriteTime | Format-Table -AutoSize)"
     ]
-  }
+  },
+  "enabledPlugins": {
+    "ecc@ecc": false
+  },
+  "claudeMdExcludes": [
+    "**/.claude/rules/ecc/**"
+  ]
 }
