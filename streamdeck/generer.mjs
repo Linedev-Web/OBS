@@ -3,6 +3,7 @@
 //
 //   node streamdeck/generer.mjs            rend les icônes (streamdeck/icones/) et affiche les pages, n'écrit rien dans le Stream Deck
 //   node streamdeck/generer.mjs --ecrire   ferme le logiciel Stream Deck, sauvegarde le profil, écrit nos pages, relance le logiciel
+//   … --accueil                            ne touche qu'aux touches de la page d'accueil (Live, Envoi iPhone, Mon livre, Cockpit)
 //
 // Lit obs/seances.json (mêmes scènes, mêmes noms que les collections OBS). Les touches OBS passent par le module officiel
 // d'Elgato (com.elgato.obsstudio), déjà relié à OBS par obs-websocket : la scène affichée s'allume, le micro coupé aussi.
@@ -16,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..');
 const ECRIRE = process.argv.includes('--ecrire');
+const ACCUEIL_SEUL = process.argv.includes('--accueil');
 const SD = path.join(process.env.APPDATA, 'Elgato', 'StreamDeck');
 const LOGICIEL = 'C:\\Program Files\\Elgato\\StreamDeck\\StreamDeck.exe';
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
@@ -32,6 +34,7 @@ const aRendre = new Map();
 function icone(id, params) { aRendre.set(id, params); return id; }
 function rendreIcones() {
   fs.mkdirSync(ICONES, { recursive: true });
+  if (ACCUEIL_SEUL) { const utiles = new Set([entree, ...Object.values(outilsAccueil)].flatMap((a) => a._images)); for (const id of aRendre.keys()) if (!utiles.has(id)) aRendre.delete(id); }
   for (const [id, p] of aRendre) {
     const sortie = path.join(ICONES, id + '.png');
     const url = pathToFileURL(path.join(ICI, 'icone.html')).href + '?' + new URLSearchParams(p).toString();
@@ -188,12 +191,15 @@ function poserImages(pdir, a) {
 // ---------- Programme ----------
 const { dir, accueil } = trouverProfil();
 chargerModeles(dir);
-const pages = construire();
+const toutes = construire();
+const pages = ACCUEIL_SEUL ? {} : toutes;
 const entree = dossier('latshow', 'entree-live', 'Live', PAGES.racine, 'Gaming · Dev');
 // Outils hors live, à côté de la touche Live sur la page d'accueil (2026-12-07) : ouverts une seule fois (lancer-outil.ps1).
 const outilsAccueil = {
   '1,0': commande('linedev', 'outil-transfert', 'Envoi\niPhone', 'les rushs', 'lancer-outil.ps1', '-Outil transfert'),
   '2,0': commande('linedev', 'outil-apprentissage', 'Mon\nlivre', 'apprentissage', 'lancer-outil.ps1', '-Outil apprentissage'),
+  // Demande du client, 2026-12-23 : « un bouton pour lancer le cockpit directement ».
+  '3,0': commande('linedev', 'outil-cockpit', 'Cockpit', 'Pilotage', 'lancer-outil.ps1', '-Outil cockpit'),
 };
 rendreIcones();
 for (const [uuid, touches] of Object.entries(pages)) console.log(uuid.slice(0, 8), Object.keys(touches).length, 'touches :', Object.values(touches).map((a) => a._images[a._images.length - 1]).join(', '));
@@ -242,6 +248,8 @@ for (const [uuid, touches] of Object.entries(pages)) {
 am.Controllers[0].Actions['0,0'] = poserImages(path.join(dir, 'Profiles', accueil), entree);
 for (const [pos, a] of Object.entries(outilsAccueil)) am.Controllers[0].Actions[pos] = poserImages(path.join(dir, 'Profiles', accueil), a);
 fs.writeFileSync(accueilMan, JSON.stringify(am));
-console.log('pages écrites ; touche Live posée en haut à gauche de la page d’accueil, Envoi iPhone et Mon livre à côté');
-spawn(LOGICIEL, [], { detached: true, stdio: 'ignore' }).unref();
+console.log('pages écrites ; touche Live posée en haut à gauche de la page d’accueil, Envoi iPhone, Mon livre et Cockpit à côté');
+// Par l'Explorateur, comme un double-clic : lancé d'ici, le logiciel garderait les variables de la session de Claude et les
+// passerait à tout ce que ses touches ouvrent, cockpit compris (2026-12-23).
+spawn('explorer.exe', [LOGICIEL], { detached: true, stdio: 'ignore' }).unref();
 console.log('logiciel Stream Deck relancé');
