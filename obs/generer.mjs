@@ -541,6 +541,11 @@ function construirePlateau(plateau) {
   };
 }
 
+// OBS réécrit les places dans l'unité de sa toile, arrondies au demi-pixel : seules les places relatives se comparent, à deux
+// pixels près. Sinon chaque fermeture d'OBS ferait croire que les alertes ont bougé (vu le 2026-12-28).
+const ECART_PLACE = 2 / 540;
+const memePlace = (a, b) => a.bounds_type === b.bounds_type && ['pos_rel', 'bounds_rel'].every((c) => ['x', 'y'].every((k) => Math.abs(a[c]?.[k] - b[c]?.[k]) <= ECART_PLACE));
+
 // L'habillage d'une collection gardée : la transition, le style et la police du chat, et le micro retiré des scènes où il est
 // coupé. Rien d'autre ne bouge ; une collection déjà à jour ne donne rien à faire.
 const ALERTES_OBS = ['Alertes', 'Alertes YouTube', 'Alertes TikTok'];
@@ -569,12 +574,12 @@ function rhabiller(actuelle, neuve, seance) {
     const items = neuve.sources.find((x) => x.id === 'scene' && x.name === scene.name)?.settings.items ?? [];
     for (const it of scene.settings.items.filter((x) => ALERTES_OBS.includes(x.name))) {
       const voulu = items.find((x) => x.name === it.name);
-      if (!voulu || PLACE.every((c) => JSON.stringify(it[c]) === JSON.stringify(voulu[c]))) continue;
+      if (!voulu || memePlace(it, voulu)) continue;
       for (const c of PLACE) if (c in voulu) it[c] = structuredClone(voulu[c]);
       deplacees.add(scene.name);
     }
   }
-  if (deplacees.size) faits.push(`alertes posées sur la caméra (${deplacees.size} scènes)`);
+  if (deplacees.size) faits.push(`alertes reposées sur la caméra (${[...deplacees].join(', ')})`);
   for (const sc of (seance.scenes ?? []).filter((x) => x.micro_coupe)) {
     const scene = actuelle.sources.find((s) => s.id === 'scene' && s.name === sc.nom);
     const micro = scene?.settings.items.find((it) => it.name === 'Micro');
