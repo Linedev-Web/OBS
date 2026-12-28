@@ -23,31 +23,22 @@ function environnement() {
   };
   const elements = {};
   const element = (id) => elements[id] ??= {
-    id, textContent: '', hidden: true, offsetWidth: 0,
-    classes: new Set(), proprietes: {},
-    classList: {
-      add(...c) { c.forEach((x) => elements[id].classes.add(x)); },
-      remove(...c) { c.forEach((x) => elements[id].classes.delete(x)); },
-      toggle(c, v) { if (v) elements[id].classes.add(c); else elements[id].classes.delete(c); },
-      replace(a, b) { if (!elements[id].classes.delete(a)) return false; elements[id].classes.add(b); return true; },
-      [Symbol.iterator]() { return elements[id].classes.values(); },
-    },
-    style: { setProperty(k, v) { elements[id].proprietes[k] = v; } },
-    enfants: [],
-    appendChild(e) { elements[id].enfants.push(e); return e; },
+    id, textContent: '', hidden: true, offsetHeight: id === 'alerte' ? 400 : 56, clientWidth: 364,
+    get scrollWidth() { return elements[id].textContent.length * 17; }, // une lettre de Caprasimo à 29 px
+    style: {},
     set innerHTML(_) { throw new Error('innerHTML interdit'); },
   };
-  // v2 : lettres animées et gerbe de losanges créent des éléments (jamais d'innerHTML)
-  const creer = () => ({ className: '', textContent: '', style: { setProperty() {} } });
   const ecouteurs = {};
   const affichees = [];
   const soutiens = []; // ce que le widget envoie au service local des soutiens (obs/soutiens.mjs)
   const contexte = {
-    console, Intl, Promise, Number, String, Math, Boolean, Error, JSON, Array,
+    console, Intl, Promise, Number, String, Math, Boolean, Error, JSON, Array, Object,
+    performance: { now: () => maintenant },
+    requestAnimationFrame: (f) => { minuteurs.push({ t: maintenant + 33, f }); },
     fetch: (url, options) => { soutiens.push({ url, ...JSON.parse(options.body) }); return Promise.resolve(); },
     setTimeout: (f, ms = 0) => { minuteurs.push({ t: maintenant + ms, f }); return minuteurs.length; },
     clearTimeout: () => {},
-    document: { getElementById: element, documentElement: element('racine'), createElement: creer, querySelector: () => null },
+    document: { getElementById: element, querySelector: () => null },
     window: { addEventListener: (nom, f) => { ecouteurs[nom] = f; } },
     Audio: class { constructor(url) { this.url = url; } play() { return Promise.resolve(); } },
   };
@@ -60,7 +51,8 @@ function environnement() {
   assert.ok(ancienRemplir);
   const charger = (fieldData = {}, provider = 'twitch', session) => ecouteurs.onWidgetLoad({ detail: { fieldData, channel: { provider }, currency: { code: 'EUR' }, session } });
   const envoyer = (listener, event = {}) => ecouteurs.onEventReceived({ detail: { listener, event } });
-  return { avancer, charger, envoyer, affichees, element, soutiens };
+  const moteur = (code) => vm.runInContext(code, contexte);
+  return { avancer, charger, envoyer, affichees, element, soutiens, moteur };
 }
 
 const vider = async (env, ms) => { for (let i = 0; i < ms / 50; i++) { env.avancer(50); await new Promise((r) => setImmediate(r)); } };
@@ -79,13 +71,13 @@ const vider = async (env, ms) => { for (let i = 0; i < ms / 50; i++) { env.avanc
   env.envoyer('host-latest', { name: 'Ignoré', amount: 3 });
   await vider(env, 1000);
   assert.equal(env.affichees.length, 1, 'une seule alerte à la fois');
-  await vider(env, 40000);
+  await vider(env, 60000);
   assert.deepEqual(env.affichees, [
     'Follow|voituresballon|te suit|',
-    'Abonnement|Stifious|s’abonne · 3 mois · niveau 2|Trois mois',
+    'Abonnement|Stifious|s’abonne, 3 mois, niveau 2|Trois mois',
     'Abonnements offerts|FyzDesign|offre 5 abonnements|',
-    'Don|Fyz|: 5,00 €|<script>alert(1)</script>',
-    'Bits|Fan|: 500 bits|Bien joué',
+    'Don|Fyz|t’offre 5 €|<script>alert(1)</script>',
+    'Bits|Fan|t’offre 500 bits|Bien joué',
     'Raid|Rats|arrive avec 42 personnes|',
   ]);
   assert.equal(env.element('message').textContent, '', 'message vidé après une alerte sans message');
@@ -113,8 +105,8 @@ const vider = async (env, ms) => { for (let i = 0; i < ms / 50; i++) { env.avanc
   await vider(env, 20000);
   assert.deepEqual(env.affichees, [
     'Abonné|Marie|s’abonne à la chaîne|',
-    'Membre|Marie|devient membre · 2 mois|',
-    'Super Chat|Marie|: 10,00 €|Un message bien trop long pour tenir…',
+    'Membre|Marie|devient membre, 2 mois|',
+    'Super Chat|Marie|t’offre 10 €|Un message bien trop long pour tenir…',
   ]);
 }
 
@@ -176,30 +168,30 @@ const vider = async (env, ms) => { for (let i = 0; i < ms / 50; i++) { env.avanc
   assert.deepEqual(yt.soutiens.map((m) => `${m.plateforme}|${m.genre}|${m.nom}`), ['youtube|follow|Marie', 'youtube|abonnement|Paul']);
 }
 
-// 7. v3 « papa » : la bulle cite un pseudo court, jamais un pseudo trop long ni « Quelqu’un » (et jamais « {nom} ») ;
-//    le montant d'un don se lit « t’offre 5,00 € » sous le pseudo (l'alerte elle-même garde « : 5,00 € »).
+// 7. L'onde suit le morceau de chaque alerte, l'alerte tient jusqu'à la fin du morceau, et un long pseudo est réduit.
 {
   const env = environnement();
   env.charger({ duree: 3, entre: 0, filtrer: false }, 'twitch');
-  const bulle = async (listener, event) => {
-    env.envoyer(listener, event);
-    await vider(env, 200);
-    const texte = env.element('bulle').textContent;
-    await vider(env, 4000);
-    return texte;
-  };
-  env.envoyer('tip-latest', { name: 'Mika', amount: 5 });
-  await vider(env, 200);
-  assert.equal(env.element('detail').textContent.replace(/[  ]/g, ' '), 't’offre 5,00 €');
-  await vider(env, 4000);
-  for (let i = 0; i < 15; i++) {
-    const courte = await bulle('follower-latest', { name: 'Mika' });
-    const longue = await bulle('follower-latest', { name: 'UnPseudoVraimentTresTresLong' });
-    const anonyme = await bulle('raid-latest', { amount: 3 });
-    for (const b of [courte, longue, anonyme]) assert.ok(b && !b.includes('{nom}'), b);
-    assert.ok(!longue.includes('UnPseudo'), longue);
-    assert.ok(!anonyme.includes('Quelqu'), anonyme);
-  }
+  for (const [cle, son] of [['follow', 'follow'], ['tip', 'don'], ['raid', 'raid']]) assert.equal(env.moteur(`mesuresDe('${cle}') === ONDES.sons['${son}']`), true, cle);
+  assert.ok(env.moteur("dureeDe({ cle: 'raid' }) > ONDES.sons.raid.d"), 'le morceau du raid est joué en entier');
+  assert.ok(env.moteur(`dureeDe({ cle: 'tip', message: '${'a'.repeat(140)}' })`) > 10, 'un long message laisse le temps de lire');
+  assert.ok(env.moteur("Math.max(...energie('follow', 0.5)) > 0.3"), 'le début du morceau fait bouger l’onde');
+  assert.deepEqual([...env.moteur("energie('follow', 60)")], [0, 0, 0], 'plus rien après la fin');
+  assert.equal(env.moteur('tempsDuSon({ currentTime: 1.2 }, 9)'), 1.2, 'calé sur le son qui joue');
+  assert.equal(env.moteur('tempsDuSon(null, 1.35)'), 1, 'sans son, compté depuis le début');
+
+  env.envoyer('tip-latest', { name: 'Mika', amount: 4.5 });
+  await vider(env, 1200);
+  assert.equal(env.element('alerte').hidden, false);
+  assert.equal(env.element('detail').textContent.replace(/[\u00a0\u202f]/g, ' '), 't’offre 4,50 €');
+  assert.equal(env.element('pseudo').style.fontSize, '', 'pseudo court : taille normale');
+  assert.match(env.element('avant').style.clipPath, /^path\('M0 400L0.0 3\d\d/);
+  assert.equal(env.element('mots').style.opacity, '1');
+  await vider(env, 8000);
+  assert.equal(env.element('alerte').hidden, true, 'la bande est partie');
+  env.envoyer('follower-latest', { name: 'UnPseudoVraimentTresTresLong' });
+  await vider(env, 300);
+  assert.equal(env.element('pseudo').style.fontSize, '24px', 'pseudo long : réduit pour tenir');
 }
 
 console.log('widget.js : 7 scénarios OK');

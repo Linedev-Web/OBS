@@ -5,7 +5,7 @@
 //                                   dans %APPDATA%\obs-studio\basic\scenes\ (ancienne version sauvegardée à côté)
 //   … --ecrire --seulement roblox   seulement ces collections (identifiants séparés par des virgules)
 //   … --ecrire --ajouter            n'ajoute que les scènes et sources absentes, et remet au goût du jour l'habillage
-//                                   (transition, style du chat, micro absent des scènes « micro_coupe ») : tout ce que le
+//                                   (transition, style du chat, place des alertes, micro absent des scènes « micro_coupe ») : tout ce que le
 //                                   client a réglé ou ajouté lui-même dans OBS reste tel quel (2026-12-28)
 //
 // Les réglages des périphériques (caméra MX Brio et sa correction couleur, micro FIFINE, jeu, fenêtre, Discord, chat)
@@ -17,6 +17,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { collectionOuverte } from './obs-websocket.mjs';
+import { rectAlerte } from '../alertes/place.mjs';
 import { adresseChat, cssChat } from './chat.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
@@ -313,6 +314,17 @@ function sourceChat(seance, cle, [, , w, h]) {
     css: `${CSS_BASE} ${cssChat(seance.marque, seance.id)}`, fps_custom: true, fps: 30,
   }, { mixers: 0, hotkeys: { ...vide(), 'ObsBrowser.Refresh': [] } });
 }
+// L'alerte tombe sur la caméra (choix du client, 2026-12-28 : « sur ma caméra, c'est simple, efficace ») : au-dessus de son bord
+// haut quand il y a de la place (« dessus » : en jeu), sinon sur le bas de son image (« bas »). Un écran sans caméra donne
+// directement [x, largeur, bas]. Réglé par scène dans seances.json (alertes, vertical.alertes).
+function placeAlerte(page, cadres, cleCamera, place) {
+  if (Array.isArray(place)) return rectAlerte(page, place);
+  const cam = cadres[cleCamera];
+  if (!cam || !place) throw new Error(`Place de l'alerte inconnue pour ${cleCamera} : voir « alertes » dans seances.json`);
+  const [x, y, w, h] = cam;
+  // « dessus » : la largeur de la carte autour de la caméra, qui dépasse de 6 px de chaque côté (overlays, .pochette).
+  return rectAlerte(page, place === 'dessus' ? [x - 6, w + 12, y] : [x, Math.min(w, place.largeur), y + h]);
+}
 function rectCapture(cadres, scene) {
   if (scene.camera === 'colonne') return cadres['capture.cadree'];
   if (scene.camera === 'cote') return cadres['capture.cote'];
@@ -393,7 +405,7 @@ function construireVertical(seance, com, canevas) {
         ajouter(com.camera, cadres[`camera.${sc.camera}`], 'exterieur');
       }
     }
-    ajouter(com.alertesTikTok, plein, 'etirer');
+    ajouter(com.alertesTikTok, placeAlerte('vertical', cadres, `camera.${disposition === 'fin-jeu' ? 'pile' : disposition}`, VERT.alertes[vue]), 'etirer');
     const hk = { 'OBSBasic.SelectScene': [] };
     for (const it of items) { hk[`libobs.show_scene_item.${it.id}`] = []; hk[`libobs.hide_scene_item.${it.id}`] = []; }
     // Synchro voix / image sur TikTok : le son passe par Audio Monitor et le câble, l'image arrive directement par la
@@ -441,8 +453,9 @@ function construire(seance, canevasVertical) {
       if (!musiques.has(sc.musique)) { const m = musique(sc.musique); musiques.set(sc.musique, m); sources.push(m); }
       ajouter(musiques.get(sc.musique));
     }
-    ajouter(com.alertes, [0, 0, MW, MH], 'etirer');
-    if (com.alertesYoutube) ajouter(com.alertesYoutube, [0, 0, MW, MH], 'etirer');
+    const place = placeAlerte('large', cadres, `camera.${sc.camera}`, conf.alertes[sc.camera ?? (sc.capture ? 'jeu' : 'sans')]);
+    ajouter(com.alertes, place, 'etirer');
+    if (com.alertesYoutube) ajouter(com.alertesYoutube, place, 'etirer');
     const hk = { 'OBSBasic.SelectScene': [touche(sc.touche)] };
     for (const it of items) { hk[`libobs.show_scene_item.${it.id}`] = []; hk[`libobs.hide_scene_item.${it.id}`] = []; }
     scenes.push({ ...source(sc.nom, 'scene', { id_counter: n, custom_size: false, items, canvas: vertical.lien(sc) }, { mixers: 0, hotkeys: hk }), canvas_uuid: CANEVAS });
@@ -530,6 +543,8 @@ function construirePlateau(plateau) {
 
 // L'habillage d'une collection gardée : la transition, le style et la police du chat, et le micro retiré des scènes où il est
 // coupé. Rien d'autre ne bouge ; une collection déjà à jour ne donne rien à faire.
+const ALERTES_OBS = ['Alertes', 'Alertes YouTube', 'Alertes TikTok'];
+const PLACE = ['pos', 'pos_rel', 'scale', 'scale_rel', 'scale_ref', 'bounds', 'bounds_rel', 'bounds_type', 'bounds_align', 'bounds_crop', 'align', 'rot', 'crop_left', 'crop_top', 'crop_right', 'crop_bottom', 'scale_filter'];
 function rhabiller(actuelle, neuve, seance) {
   const faits = [];
   const reglages = {};
@@ -548,6 +563,18 @@ function rhabiller(actuelle, neuve, seance) {
     s.settings.url = adresseChat(s.settings.url, seance.marque);
     faits.push(`style de « ${s.name} »`);
   }
+  // Les alertes, posées sur la caméra de chaque scène (large et TikTok) : seule leur place change, le reste est à lui.
+  const deplacees = new Set();
+  for (const scene of actuelle.sources.filter((x) => x.id === 'scene')) {
+    const items = neuve.sources.find((x) => x.id === 'scene' && x.name === scene.name)?.settings.items ?? [];
+    for (const it of scene.settings.items.filter((x) => ALERTES_OBS.includes(x.name))) {
+      const voulu = items.find((x) => x.name === it.name);
+      if (!voulu || PLACE.every((c) => JSON.stringify(it[c]) === JSON.stringify(voulu[c]))) continue;
+      for (const c of PLACE) if (c in voulu) it[c] = structuredClone(voulu[c]);
+      deplacees.add(scene.name);
+    }
+  }
+  if (deplacees.size) faits.push(`alertes posées sur la caméra (${deplacees.size} scènes)`);
   for (const sc of (seance.scenes ?? []).filter((x) => x.micro_coupe)) {
     const scene = actuelle.sources.find((s) => s.id === 'scene' && s.name === sc.nom);
     const micro = scene?.settings.items.find((it) => it.name === 'Micro');

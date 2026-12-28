@@ -11,8 +11,9 @@ ne plus la proposer.** Retour en arrière possible : tag git `avant-vinyle`.
 
 - **Images** : de vraies vidéos de platines et une vieille radio, plein cadre, sans voile. Jamais d'image générée.
 - **Lettres** : Caprasimo (les grosses lettres rondes des pochettes des années 70) pour les titres, Libre Franklin pour le reste.
-- **Objets** : le chat est écrit à l'encre sur l'obi (la bande de papier des disques japonais), la caméra est une pochette dont
-  le disque dépasse, les soutiens sont écrits sur sa tranche, une alerte est une pochette d'où sort le disque.
+- **Objets** : le chat est écrit à l'encre sur l'obi (la bande de papier des disques japonais), en jeu la caméra
+  a une carte légère, on voit le jeu à travers (« ça fait quand même un gros bloc », 2026-12-28 : ni disque, ni carton plein),
+  les soutiens sont écrits dessus, et une alerte est une bande de papier posée sur la caméra. Pas de disque dans les pubs non plus.
 - **Mouvement** : le disque tourne à 33 tours. Rien ne rebondit.
 - **Le silence** : au démarrage et en pause, rien que la musique (ni micro, ni Discord).
 
@@ -25,8 +26,8 @@ ne plus la proposer.** Retour en arrière possible : tag git `avant-vinyle`.
 - **Langue** : des textes génériques en anglais (« Starting soon », « BRB »). Tout est en français, dans la voix du client, au tutoiement.
 - **Animations** : celles qui rebondissent ou tournent. Le mouvement est rare, lent et utile (fondu, glissement court).
   Deux exceptions :
-  - **les alertes** : la pochette se pose, le disque en sort et tourne, l'autocollant dit un mot drôle, un bout de lofi joue.
-    Ni gerbe de losanges, ni moustache ;
+  - **les alertes** : petites et simples (2026-12-28, le client et ses amis) ; le bord de la bande ondule avec le bout de lofi.
+    Rien d'autre ne bouge, et elle ne cache jamais son visage ;
   - **la transition de scène** : « Le disque », 1,5 s.
 - **Hiérarchie** : plus de deux tailles de titre par écran, ou plus d'une couleur d'accent par écran.
 - **Formes à côté du texte** : aucune forme décorative à côté, devant, après ou sous un texte. Ni trait (2026-10-07 : « ça

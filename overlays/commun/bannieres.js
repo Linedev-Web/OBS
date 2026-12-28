@@ -1,4 +1,4 @@
-/* Bannières des projets du client (2026-12-28) : une carte crème, comme le cadre de la caméra, qui glisse depuis le bord
+/* Bannières des projets du client (2026-12-28) : l'image du projet, son nom et son adresse, qui glissent depuis le bord
    droit de temps en temps. Textes et rythme : ../bannieres.js. La page donne la place : <div data-bannieres style="…">.
    - Le rythme tient d'une scène à l'autre : la page s'arrête quand sa scène est cachée (shutdown), l'heure de la dernière
      bannière est donc gardée dans le stockage local. Un live après plus de 3 h sans bannière repart de zéro.

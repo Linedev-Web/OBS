@@ -1,5 +1,5 @@
 """Monte la démo des alertes « onde » : images de filmer.mjs posées sur un vrai live du client (jeu seul, aucune voix), ses vrais
-sons d'alerte, un zoom sur la deuxième alerte de chaque proposition.
+sons d'alerte, un zoom sur la caméra au moment de la deuxième alerte.
 
     python alertes/onde/monter.py <dossier de filmer.mjs> <vidéo de sortie>
 """
@@ -16,14 +16,18 @@ RUSH = 'D:/Stream/Rush/2026-12-28 12-50-35.mkv'           # lu seulement ; piste
 LOFI = pathlib.Path(__file__).parent.parent / 'sons' / 'lofi'
 CARTE = 1.9
 # partie : (seconde du rush, son du jeu en dB, zoom (x, y, grossissement, début, fin))
-PARTIES = {'1': (3182.2, 9, (1696, 860, 2.1, 7.0, 13.2)), '2': (4043, 10, (960, 110, 1.75, 7.0, 13.2)), '3': (1190, 14, (960, 90, 1.75, 7.0, 13.2)), 'pubs': (2331.5, 12, None)}
+PARTIES = {'jeu': (3182.2, 9, (1696, 860, 2.1, 7.0, 13.2)), 'pubs': (2331.5, 12, None)}
 
 
 def monter(p):
     debut, gain, zoom = PARTIES[p]
     info = json.loads((FILM / 'sons.json').read_text(encoding='utf-8'))[p]
     d, sons = info['duree'], info['sons']
-    v = '[0:v]fps=30,delogo=x=1796:y=736:w=108:h=43,format=yuv420p[j];[j][1:v]overlay=0:0:format=auto[k]'
+    # L'ancien cadre du live (enregistré dans l'image) se verrait à travers la carte : on le recouvre avec le jeu d'à côté.
+    v = ('[0:v]fps=30,delogo=x=1796:y=736:w=108:h=43,format=yuv444p,split=5[j][h][l][r][b];'
+         '[h]crop=400:60:1496:718,vflip[h];[l]crop=9:226:1486:834[l];[r]crop=9:226:1895:834[r];[b]crop=400:9:1496:1060[b];'
+         '[j][h]overlay=1496:777[j];[j][l]overlay=1495:834[j];[j][r]overlay=1888:834[j];[j][b]overlay=1496:1052[j];'
+         '[j][1:v]overlay=0:0:format=auto,format=yuv420p[k]')
     if zoom:
         x, y, z, a, b = zoom
         s = lambda t0: f'(clip((on/30-{t0})/0.9,0,1)*clip((on/30-{t0})/0.9,0,1)*(3-2*clip((on/30-{t0})/0.9,0,1)))'

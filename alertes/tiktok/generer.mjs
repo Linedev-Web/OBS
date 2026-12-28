@@ -8,13 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gauche } from '../place.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const SE = path.join(ICI, '..', 'streamelements');
-// Où l'alerte arrive dans l'image verticale, réduite pour tenir dans 1080 px. Latshow : sous la caméra et son bandeau,
-// en haut du jeu. linedev : sur la caméra, pour ne jamais cacher le code (essai du 2026-10-08 : sur le code, la plaque
-// sombre se confondait avec l'éditeur).
-const VERTICAL = { latshow: { haut: 600, echelle: 0.84 }, linedev: { haut: 110, echelle: 0.84 } };
+// L'alerte est toujours dessinée au même endroit de la page ; chaque scène verticale d'OBS pose la page pour qu'elle tombe
+// sur la caméra (alertes/place.mjs, vertical.alertes de obs/seances.json).
 // Sons lofi (2026-12-28) par type d'alerte du moteur : table de ../sons/sons-alertes.json (bloc « tiktok »).
 const TABLE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'sons', 'sons-alertes.json'), 'utf8'));
 // Polices en local (charte : un live ne dépend pas d'un CDN). Déclarées après widget.css, elles passent avant celles de
@@ -25,7 +24,7 @@ const faces = [['Caprasimo', '400', 'caprasimo'], ['Libre Franklin', '100 900', 
 for (const marque of ['latshow', 'linedev']) {
   const champs = JSON.parse(fs.readFileSync(path.join(SE, marque, 'fields.json'), 'utf8'));
   const reglages = Object.fromEntries(Object.entries(champs).filter(([cle, c]) => c.value !== undefined && !cle.startsWith('son')).map(([cle, c]) => [cle, c.value]));
-  Object.assign(reglages, { haut: VERTICAL[marque].haut, filtrer: false });
+  reglages.filtrer = false;
   for (const [cle, son] of Object.entries(TABLE.tiktok[marque])) {
     const fichier = path.join(ICI, '..', 'sons', TABLE.dossier, `${son}.mp3`);
     if (!fs.existsSync(fichier)) throw new Error(`son introuvable : ${fichier} (alertes/sons/composer_sons_lofi.py ${son})`);
@@ -40,11 +39,11 @@ for (const marque of ['latshow', 'linedev']) {
 <style>
 ${faces}
   html, body { width: 1080px; height: 1920px; }
-  :root { --echelle: ${VERTICAL[marque].echelle}; }
+  :root { --x: ${gauche('vertical')}px; }
 </style>
 </head><body>
 ${balisage}
-<script>window.REGLAGES_TIKTOK = ${JSON.stringify(reglages)};</script>
+<script>window.REGLAGES_TIKTOK = ${JSON.stringify(reglages)}; window.MORCEAUX_TIKTOK = ${JSON.stringify(TABLE.tiktok[marque])};</script>
 <script src="../streamelements/latshow/widget.js"></script>
 <script src="tiktok.js"></script>
 </body></html>

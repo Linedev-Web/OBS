@@ -1,24 +1,30 @@
 # Alertes StreamElements — Latshow et linedev
 
-Deux « Custom widgets » StreamElements, un par marque, selon `docs\CHARTE_LIVE.md` : en haut au centre de l'écran (loin
-de la caméra en bas à droite et du centre du jeu), une alerte à la fois, dans l'ordre d'arrivée, aucune perdue, tout en
-français.
+Deux « Custom widgets » StreamElements, un par marque, selon `docs\CHARTE_LIVE.md` : une alerte à la fois, dans l'ordre
+d'arrivée, aucune perdue, tout en français.
 
-**« Vinyle » (en ligne depuis le 2026-12-28)** : une pochette de carton se pose (titre en Caprasimo, pseudo en couleur, ce qui se
-passe, message), le disque en sort et tourne à 33 tours, un autocollant de travers dit un mot dans la voix du client. Les
-grands moments (cadeau, Super Chat, raid) changent de carton. Le son part à 0,35 s : le diamant se pose, puis une ou deux
-mesures de lofi. Ni moustache, ni néon, ni particule, ni forme décorative à côté d'un texte.
+**« Sur ma caméra » (en ligne depuis le 2026-12-28 au soir, choix du client et de ses amis)** : une bande de papier se pose sur
+sa caméra, « Mika te suit », et son bord ondule avec le bout de lofi de l'alerte. Deux papiers, un nom en Caprasimo, une ligne,
+le message s'il y en a un (trois lignes au plus). Ni titre, ni disque, ni autocollant, ni photo : la pochette du matin même
+était « trop grosse ».
+
+**Sa place** : un widget ne sait pas dans quelle scène il est. Il dessine toujours la bande au même endroit de sa page
+(`..\place.mjs` : centrée, bas à 1000 px, deux fois sa taille pour rester nette) et **chaque scène d'OBS pose et réduit la
+page** pour que la bande tombe sur la caméra : `alertes` et `vertical.alertes` de `obs\seances.json`, puis
+`node obs/generer.mjs --ecrire --ajouter`, OBS fermé. Elle ne cache pas son visage (un long message peut mordre sur le menton dans Création de jeu) : au-dessus de la caméra en jeu, sur le bas
+de l'image ailleurs, sous les petites caméras, sur la bande du chat sans caméra.
+
+**L'onde** : l'énergie de chaque son est mesurée d'avance (`..\onde\enveloppes.py`) et écrite dans `widget.js` ; elle se cale
+sur le son qui joue, ou sur l'horloge si le son est coupé. L'alerte tient jusqu'à la fin de son morceau.
 
 | Dossier | Comptes StreamElements | Style |
 |---|---|---|
-| `latshow\` | Twitch latshow, YouTube Latshow | carton pétrole `#17474A` ; grands moments : moutarde `#D9A33B` |
-| `linedev\` | YouTube linedev | carton olive `#3C4A2B` ; grands moments : paille `#D3C894` |
+| `latshow\` | Twitch latshow, YouTube Latshow | papier moutarde `#D9A33B`, tomate derrière `#D9583B` |
+| `linedev\` | YouTube linedev | papier paille `#D3C894`, tomate derrière |
 
-`widget.html` et `widget.css` ne se modifient pas à la main : `node habiller.mjs` les écrit (images incluses dans le CSS, un
-widget ne voit pas les fichiers du PC ; sources dans `images\`), puis `node ..\tiktok\generer.mjs`.
-
-`widget.js` est **le même fichier** dans les deux dossiers (vérifier avec `cmp latshow\widget.js linedev\widget.js`) : une
-correction se fait dans l'un puis se recopie dans l'autre.
+`node habiller.mjs` écrit `widget.html`, `widget.css` et le bloc `<ondes>` de `widget.js`, et recopie `widget.js` de `latshow\`
+dans `linedev\` : **le moteur se modifie dans `latshow\widget.js` seulement**. Puis `node ..\tiktok\generer.mjs`. Après un
+nouveau son : `enveloppes.py`, `poser-sons.mjs --ecrire`, `habiller.mjs`.
 
 ## Poser un widget dans StreamElements
 
@@ -28,11 +34,11 @@ correction se fait dans l'un puis se recopie dans l'autre.
 2. **+ (Add widget) → Static / Custom → Custom widget**.
 3. Le widget sélectionné : **Settings → Open editor**. Coller, onglet par onglet, le contenu de :
    `widget.html` → HTML, `widget.css` → CSS, `widget.js` → JS, `fields.json` → FIELDS, `data.json` → DATA. **Done**.
-4. Panneau de gauche, **Position, size & style** : position 0 × 0, taille 1920 × 1080 (le widget gère lui-même sa place).
+4. Panneau de gauche, **Position, size & style** : position 0 × 0, taille 1920 × 1080 (OBS place ensuite la page, voir plus haut).
 5. Panneau de gauche, réglages du widget :
    - **Plateforme de ce compte** : `Twitch` dans l'overlay du compte Twitch latshow, `YouTube` dans celui du compte YouTube
      Latshow (linedev est déjà sur YouTube). « Automatique » lit `channel.provider` s'il est fourni, sinon suppose Twitch.
-   - durée d'une alerte, pause entre deux alertes, distance au bord haut, longueur maximale des messages, minimums
+   - durée minimale d'une alerte, pause entre deux alertes, longueur maximale des messages, minimums
      (dons, bits, raids), son facultatif (vide par défaut), volume, devise (vide = celle du compte).
 6. Bouton **« Tester toutes les alertes »** (en haut des réglages) : joue un exemple de chaque alerte de la plateforme. Le
    menu **Emulate** de l'éditeur marche aussi.
@@ -51,12 +57,12 @@ Gérés :
 | Écouteur | Twitch | YouTube |
 |---|---|---|
 | `follower-latest` | « Pseudo te suit » | — |
-| `subscriber-latest` | « Pseudo s'abonne · 3 mois · niveau 2 » + message ; cadeau groupé « Pseudo offre 5 abonnements » (une seule alerte, les cadeaux individuels `isCommunityGift` sont ignorés) ; cadeau simple « Pseudo offre un abonnement à X » | « Pseudo s'abonne à la chaîne » |
-| `tip-latest` | « Pseudo : 5,00 € » + message (dons StreamElements) | idem |
-| `cheer-latest` | « Pseudo : 500 bits » + message (Cheer500… retirés) | — |
+| `subscriber-latest` | « Pseudo s'abonne, 3 mois, niveau 2 » + message ; cadeau groupé « Pseudo offre 5 abonnements » (une seule alerte, les cadeaux individuels `isCommunityGift` sont ignorés) ; cadeau simple « Pseudo offre un abonnement à X » | « Pseudo s'abonne à la chaîne » |
+| `tip-latest` | « Pseudo t'offre 5 € » + message (dons StreamElements) | idem |
+| `cheer-latest` | « Pseudo t'offre 500 bits » + message (Cheer500… retirés) | — |
 | `raid-latest` | « Pseudo arrive avec 42 personnes » | — |
-| `sponsor-latest` | — | « Pseudo devient membre · 2 mois » ; adhésions offertes (groupées ou à une personne) |
-| `superchat-latest` | — | « Pseudo : 10,00 € » + message |
+| `sponsor-latest` | — | « Pseudo devient membre, 2 mois » ; adhésions offertes (groupées ou à une personne) |
+| `superchat-latest` | — | « Pseudo t'offre 10 € » + message |
 | `event:skip` | « Passer » depuis le fil d'activité StreamElements : l'alerte en cours se ferme, la suivante arrive | idem |
 | `alertService:toggleSound` | coupe / rétablit le son des alertes | idem |
 | `widget-button` / `event:test` | bouton « Tester toutes les alertes » | idem |
@@ -120,7 +126,7 @@ jamais par copier-coller. Fait ainsi le 2026-12-28 :
 1. **Vérifier d'abord que la version en ligne est gardée** : comparer l'empreinte de son HTML, CSS et JS à celles de git.
 2. Sons : `POST /uploads/<canal Twitch>` (champ `file`), une seule médiathèque pour les trois chaînes ; noter les adresses dans
    `sons-alertes.json`, puis `poser-sons.mjs --ecrire`.
-3. Pour chaque overlay : `GET /overlays/<canal>/<overlay>`, remplacer `html`, `css`, `js`, `fields` et les seuls `son_*` de
+3. Pour chaque overlay : `GET /overlays/<canal>/<overlay>`, remplacer `html`, `css`, `js`, `fields` et les seuls réglages changés de
    `fieldData` (la plateforme et le volume restent), `PUT` au même endroit, relire et comparer les empreintes.
 4. Chaque chaîne a son propre accès : changer de chaîne par le menu du compte (en haut à droite), puis passer d'Elements à
    Overlays pour que la page appelle l'API avec le bon. Ne jamais afficher ce jeton. Remettre la chaîne Twitch à la fin.
@@ -129,11 +135,11 @@ jamais par copier-coller. Fait ainsi le 2026-12-28 :
 
 ## Vérifier sans StreamElements
 
-- Mécanique (file, ordre, aucune perte, « passer », cadeaux groupés, textes, devise, bouton Tester, soutiens, bulle qui
-  cite le pseudo) : `node test-widget.mjs` (Node 24, sans dépendance) → « widget.js : 7 scénarios OK ».
+- Mécanique (file, ordre, aucune perte, « passer », cadeaux groupés, textes, devise, bouton Tester, soutiens, onde calée
+  sur le son, pseudo long réduit) : `node test-widget.mjs` (Node 24, sans dépendance) → « widget.js : 7 scénarios OK ».
 - Image par image : `apercu.html?plein=latshow&plateforme=twitch` (ou `linedev&plateforme=youtube`) montre la scène seule
-  en 1920 × 1080 ; dans la console, `alerte('follower-latest', { name: 'Mika' })` puis `figer(0.62)` arrête toutes les
-  animations à 0,62 s. Le disque est sorti vers 0,6 s.
+  en 1920 × 1080 ; dans la console, `alerte('follower-latest', { name: 'Mika' })` puis `figer(0.62, 'follow')` arrête
+  l'image à 0,62 s.
 - Rendu : depuis ce dossier, `python -m http.server 8765`, puis `http://localhost:8765/apercu.html` (boutons pour
   déclencher chaque alerte, comme en live) ou `apercu.html?planche=latshow` / `?planche=linedev` (toutes les alertes
   figées sur une planche, fond de jeu ou d'éditeur). La page charge les fichiers du widget tels quels et simule

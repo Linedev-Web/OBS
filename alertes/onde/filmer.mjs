@@ -1,5 +1,5 @@
 // Film de demo.html, image par image et en transparence : node alertes/onde/filmer.mjs <dossier> [images: s:t,t…]
-//   sans « images: », les quatre parties entières à 30 images par seconde ; avec, seulement ces instants (contrôle).
+//   sans « images: », les deux parties entières à 30 images par seconde ; avec, seulement ces instants (contrôle).
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { pathToFileURL } from 'node:url';
 const [sortie, ...essais] = process.argv.slice(2); const PAGE = pathToFileURL(path.join(import.meta.dirname, 'demo.html')).href; const FPS = 30, VOIES = 6;
 const port = 9300 + Math.floor(Math.random() * 500), prof = fs.mkdtempSync(path.join(os.tmpdir(), 'onde-'));
@@ -16,7 +16,7 @@ const ouvrir = async (s) => { const { targetId } = await nav('Target.createTarge
 try {
   fs.mkdirSync(sortie, { recursive: true }); const taches = [];
   if (essais.length) for (const e of essais) { const [s, ts] = e.split(':'); taches.push([s, ts.split(',').map((t) => [Number(t), `${s}_${t}.png`])]); }
-  else { const sons = {}; for (const s of ['1', '2', '3', 'pubs']) { const p = await ouvrir(s); sons[s] = { duree: p.duree, sons: p.sons }; await p.fermer(); fs.mkdirSync(path.join(sortie, s), { recursive: true }); const n = Math.round(p.duree * FPS); for (let i = 0; i < n; i += 110) taches.push([s, Array.from({ length: Math.min(110, n - i) }, (_, k) => [(i + k) / FPS, `${s}/${String(i + k).padStart(4, '0')}.png`])]); } fs.writeFileSync(path.join(sortie, 'sons.json'), JSON.stringify(sons)); }
+  else { const sons = {}; for (const s of ['jeu', 'pubs']) { const p = await ouvrir(s); sons[s] = { duree: p.duree, sons: p.sons }; await p.fermer(); fs.mkdirSync(path.join(sortie, s), { recursive: true }); const n = Math.round(p.duree * FPS); for (let i = 0; i < n; i += 110) taches.push([s, Array.from({ length: Math.min(110, n - i) }, (_, k) => [(i + k) / FPS, `${s}/${String(i + k).padStart(4, '0')}.png`])]); } fs.writeFileSync(path.join(sortie, 'sons.json'), JSON.stringify(sons)); }
   await Promise.all(Array.from({ length: Math.min(VOIES, taches.length) }, async () => { for (let x; (x = taches.shift());) { const p = await ouvrir(x[0]); for (const [t, f] of x[1]) await p.photo(t, path.join(sortie, f)); await p.fermer(); } }));
   console.log('filmé');
 } catch (e) { console.log('ERREUR', e.message); process.exitCode = 1; }

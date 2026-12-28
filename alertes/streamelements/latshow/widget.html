@@ -1,21 +1,10 @@
 <div class="scene" data-marque="latshow" aria-live="polite">
   <div class="alerte" id="alerte" hidden>
-    <div class="lot">
-      <div class="disque"><div class="tourne"><svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="arc" d="M26,100 A74,74 0 0 0 174,100"/></defs>
-        <circle cx="100" cy="100" r="99" fill="var(--rond)"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--rond-texte)" stroke-width="1.2"/>
-        <g fill="var(--rond-texte)" text-anchor="middle">
-          <text x="100" y="68" font-family="Caprasimo" font-size="37" letter-spacing="-.8">Latshow</text>
-          <text x="52" y="105" font-family="Libre Franklin" font-weight="700" font-size="13">Face A</text><text x="148" y="105" font-family="Libre Franklin" font-weight="700" font-size="13">33 tours</text>
-          <text font-family="Libre Franklin" font-weight="600" font-size="11.5"><textPath href="#arc" startOffset="50%">Enregistré en direct à la maison</textPath></text>
-        </g><circle cx="100" cy="100" r="5" fill="#0b0a09"/></svg></div></div>
-      <div class="plaque">
-        <p class="titre" id="titre"></p>
-        <div class="qui"><img class="vignette" id="avatar" alt="" hidden><p class="pseudo" id="pseudo"></p></div>
-        <p class="detail" id="detail"></p>
-        <p class="message" id="message"></p>
-      </div>
-      <p class="bulle" id="bulle"></p>
+    <div class="feuille"><div class="papier arriere" id="arriere"></div></div>
+    <div class="feuille"><div class="papier" id="avant"></div></div>
+    <div class="mots" id="mots">
+      <p class="qui"><span class="nom" id="pseudo"></span><span class="fait" id="detail"></span></p>
+      <p class="message" id="message" hidden></p>
     </div>
   </div>
 </div>

@@ -563,6 +563,19 @@
       ]
     }
   },
+  "alertes": {
+    "_note": "Où l’alerte se pose dans chaque scène, selon la caméra (choix du client, 2026-12-28 : « sur ma caméra ») : « dessus » = sur le haut de la carte autour de la caméra ; « largeur » = sur le bas de son image, à gauche, large d’autant ; ou bien [x, largeur, ligne du bas] : petites caméras, où elle déborde dessous pour ne pas cacher son menton, et écrans sans caméra (« sans » sur la bande du chat, « jeu » en bas à droite). Puis node obs/generer.mjs --ecrire --ajouter, OBS fermé.",
+    "coin": "dessus",
+    "vr": "dessus",
+    "fin-jeu": "dessus",
+    "colonne": [1600, 320, 430],
+    "creation": [1312, 396, 432],
+    "cote": { "largeur": 520 },
+    "grande": { "largeur": 520 },
+    "fin": [1240, 480, 688],
+    "sans": [1376, 520, 1080],
+    "jeu": [1498, 396, 1080]
+  },
   "vertical": {
     "_note": "Image verticale TikTok (canevas Aitum Vertical, 1080x1920, en pixels). Chaque scène principale est reliée à une scène verticale (vue) ; Aitum change l’image verticale en même temps. Rectangles [x, y, largeur, hauteur]. TikTok couvre le haut (nom, spectateurs : ~150 px) et le bas (commentaires : à partir de ~1300 px).",
     "canevas": [
@@ -650,6 +663,20 @@
           700
         ]
       }
+    },
+    "alertes": {
+      "_note": "Pareil dans l’image TikTok, par vue. Rien plus bas que 1300 px (commentaires de TikTok) ; en Discussion, au-dessus de sa tête.",
+      "pile": { "largeur": 520 },
+      "pile-vr": { "largeur": 520 },
+      "fin-jeu": { "largeur": 520 },
+      "fin": { "largeur": 640 },
+      "creation": { "largeur": 560 },
+      "plein": [0, 640, 500],
+      "discussion": [0, 640, 470],
+      "demarrage": [0, 640, 960],
+      "pause": [0, 640, 960],
+      "pause-bebe": [0, 640, 1290],
+      "souci": [0, 640, 960]
     },
     "capture_alignee": {
       "latshow": "centre",

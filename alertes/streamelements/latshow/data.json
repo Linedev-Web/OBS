@@ -1,8 +1,7 @@
 {
   "plateforme": "auto",
-  "duree": 6.5,
+  "duree": 4,
   "entre": 0.6,
-  "haut": 40,
   "messageMax": 140,
   "filtrer": true,
   "devise": "",
