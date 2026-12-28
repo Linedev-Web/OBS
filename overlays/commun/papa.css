@@ -108,4 +108,15 @@ b{font-weight:700}
 .bloc,.signe,.pied,.note{opacity:0;transition:opacity .9s ease,translate .9s ease;translate:0 12px}
 .pret .bloc,.pret .signe,.pret .pied,.pret .note{opacity:1;translate:0 0}
 .pret .pied,.pret .note{transition-delay:.25s}
+/* Bannières des projets du client (commun/bannieres.js, 2026-12-28) : même papier que le cadre de la caméra, posée au-dessus
+   de lui, alignée à droite. Elle glisse depuis le bord, reste, repart. */
+[data-bannieres]{position:absolute;right:26px;width:620px;height:168px}
+.banniere{display:flex;width:100%;height:100%;border-radius:16px;overflow:hidden;background:var(--cadre);color:var(--cadre-texte);
+  opacity:0;translate:60px 0;transition:opacity .8s ease,translate .8s ease}
+.banniere.vue{opacity:1;translate:0 0}
+.banniere img{width:220px;height:100%;object-fit:cover;flex:none}
+.banniere div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 26px;white-space:nowrap}
+.banniere-mot{font:400 26px/1.1 'Kalam',cursive}
+.banniere-nom{font:800 50px/1.05 'Bricolage Titre','Bricolage',sans-serif;letter-spacing:-.015em;margin-top:2px}
+.banniere-adresse{font:700 28px/1.1 'Bricolage';margin-top:8px}
 [hidden]{display:none!important}
