@@ -56,8 +56,10 @@ La palette vient de la séance (`data-seance`, posé par `overlays/commun/scene.
 
 - **Jetons et composants** : `overlays/vinyle/vinyle.css` et `vinyle.js`. `overlays/latshow/banniere-jeu.css` garde les couleurs
   propres à chaque jeu.
-- **Polices** : locales et OFL, dans `overlays/vinyle/polices/` (celles d'avant restent dans `overlays/commun/polices/`, pour la
-  story Instagram du cockpit, pas encore passée au vinyle).
+- **Polices** : locales et OFL, dans `overlays/vinyle/polices/` (celles d'avant restent dans `overlays/commun/polices/`).
+- **Story Instagram du live** (2026-12-28) : dessinée par le cockpit (`Pilotage/src/lib/image-annonce.tsx`) avec les fichiers que
+  fabrique `overlays/vinyle/medias/story.py` : la platine de l'écran Démarrage, la bande de papier de chaque séance, Libre
+  Franklin en graisses fixes. Une couleur ou l'image de Démarrage change : relancer ce programme.
 - **Cadres** : la caméra et les captures sont posées par OBS au-dessus de la page, aux positions de `obs/seances.json`
   (`cadres`), inchangées. La page dessine la pochette autour.
 
