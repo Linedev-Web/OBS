@@ -695,7 +695,7 @@
         "height": 1120,
         "fps": 30,
         "fps_custom": true,
-        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow, gaming et montage (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « papa »\n   (2026-11-08) : Bricolage Grotesque, pseudo ambre, texte crème, sur le panneau brun que dessine la page de la scène ;\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre. */\n@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14,400;14,700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#F4A33A!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n"
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives gaming et montage, sur l’obi moutarde (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « vinyle »\n   (2026-12-28) : Libre Franklin, encre foncée, pseudo en couleur ; petit logo de la plateforme ; ni bande, ni contour, ni\n   menu. La source a la taille exacte de son cadre ; c'est la page de la scène qui dessine le papier dessous. */\n@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:500 14px/1.4 'Libre Franklin',sans-serif!important;color:#1B1510!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Libre Franklin',sans-serif!important;color:#8A2A12!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:500 14px/1.4 'Libre Franklin',sans-serif!important;color:#1B1510!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n"
       },
       "mixers": 0,
       "sync": 0,
@@ -872,7 +872,7 @@
         "height": 960,
         "fps": 30,
         "fps_custom": true,
-        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives Latshow, gaming et montage (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « papa »\n   (2026-11-08) : Bricolage Grotesque, pseudo ambre, texte crème, sur le panneau brun que dessine la page de la scène ;\n   petit logo de la plateforme ; ni bande, ni contour, ni menu. La source a la taille exacte de son cadre. */\n@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14,400;14,700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#F4A33A!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:400 14px/1.4 'Bricolage Grotesque',sans-serif!important;color:#FFF3E3!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n"
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} /* Chat des lives gaming et montage, sur l’obi moutarde (page dock.html de Social Stream Ninja, CSS posé dans la source OBS par\n   obs/generer.mjs). Demande du client, 2026-10-09 : « un chat clean avec la bonne typo », 14 px. Habillage « vinyle »\n   (2026-12-28) : Libre Franklin, encre foncée, pseudo en couleur ; petit logo de la plateforme ; ni bande, ni contour, ni\n   menu. La source a la taille exacte de son cadre ; c'est la page de la scène qui dessine le papier dessous. */\n@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700&display=swap');\n#menu,#context-menu{display:none!important}\nhtml,body,#output{background:transparent!important}\n/* La page décale la liste de 32 px vers la gauche (ascenseur caché) : rognait les logos et les lignes. */\n#output{left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;padding:0 14px 12px!important}\n.highlight-chat{background:transparent!important;border:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important}\n.hl-message{display:block!important;font:500 14px/1.4 'Libre Franklin',sans-serif!important;color:#1B1510!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;text-indent:0!important;padding:0!important;margin:0!important;overflow:visible!important}\n.hl-source-type{width:12px!important;height:12px!important;vertical-align:-2px!important;margin:0 6px 0 0!important;opacity:.85}\n.hl-name{display:inline!important;font:700 14px/1.4 'Libre Franklin',sans-serif!important;color:#8A2A12!important;margin-right:6px!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n.hl-content{display:inline!important;font:500 14px/1.4 'Libre Franklin',sans-serif!important;color:#1B1510!important;text-shadow:none!important;-webkit-text-stroke:0!important}\n"
       },
       "mixers": 0,
       "sync": 0,
@@ -1611,6 +1611,222 @@
     },
     {
       "prev_ver": 553648128,
+      "name": "Casque VR",
+      "uuid": "9f6ad47d-b674-4a51-9a3e-319e85c073bf",
+      "id": "openvr_capture",
+      "versioned_id": "openvr_capture",
+      "settings": {
+        "righteye": true,
+        "aspect_ratio": -1,
+        "scale_factor": 1,
+        "x_offset": 0,
+        "y_offset": 0
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 553648128,
+      "name": "Son du jeu VR",
+      "uuid": "6b3acee5-a447-4ab0-989a-0ebcbb878fd3",
+      "id": "wasapi_process_output_capture",
+      "versioned_id": "wasapi_process_output_capture",
+      "settings": {
+        "priority": 2,
+        "window": "ROB RUN:UnityWndClass:ROB RUN.exe"
+      },
+      "mixers": 37,
+      "sync": 0,
+      "flags": 0,
+      "volume": 0.3199999928474426,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.unmute": [],
+        "libobs.monitor-on": [],
+        "libobs.monitor-off": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "private_settings": {},
+      "filters": [
+        {
+          "prev_ver": 553648128,
+          "name": "Baisse quand tu parles",
+          "uuid": "c3b25a48-8485-4a4e-ba6c-102bb4abf04c",
+          "id": "compressor_filter",
+          "versioned_id": "compressor_filter",
+          "settings": {
+            "ratio": 4,
+            "threshold": -32,
+            "attack_time": 10,
+            "release_time": 400,
+            "output_gain": 0,
+            "sidechain_source": "Micro"
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Limiteur",
+          "uuid": "f8b411da-6096-4e34-95ba-577ee83c83ea",
+          "id": "limiter_filter",
+          "versioned_id": "limiter_filter",
+          "settings": {
+            "threshold": -6,
+            "release_time": 60
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        }
+      ]
+    },
+    {
+      "prev_ver": 553648128,
+      "name": "Habillage — Jeu VR",
+      "uuid": "6f8fc4f6-f571-4e12-b6f6-fb232ec1c7a3",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "D:/Stream/OBS/overlays/latshow/jeu-vr.html",
+        "width": 2560,
+        "height": 1440,
+        "fps": 30,
+        "fps_custom": true,
+        "shutdown": true,
+        "restart_when_active": false,
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} :root{--seance:gaming}",
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.unmute": [],
+        "libobs.monitor-on": [],
+        "libobs.monitor-off": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "ObsBrowser.Refresh": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 553648128,
+      "name": "Habillage TikTok — Jeu VR",
+      "uuid": "36f7f220-cff0-4404-b737-14caf1eda110",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "is_local_file": true,
+        "local_file": "D:/Stream/OBS/overlays/latshow/vertical.html",
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "fps_custom": true,
+        "shutdown": true,
+        "restart_when_active": false,
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} :root{--seance:gaming;--vue:pile}",
+        "reroute_audio": false
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "libobs.mute": [],
+        "libobs.unmute": [],
+        "libobs.monitor-on": [],
+        "libobs.monitor-off": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "ObsBrowser.Refresh": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 553648128,
       "name": "Démarrage",
       "uuid": "f79ae62a-f299-4757-954d-0f6468ef2701",
       "id": "scene",
@@ -1717,61 +1933,6 @@
             "bounds_rel": {
               "x": 0.8148148059844971,
               "y": 1.5555555820465088
-            },
-            "scale_filter": "disable",
-            "blend_method": "default",
-            "blend_type": "normal",
-            "show_transition": {
-              "duration": 0
-            },
-            "hide_transition": {
-              "duration": 0
-            },
-            "private_settings": {}
-          },
-          {
-            "name": "Micro",
-            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
-            "visible": true,
-            "locked": true,
-            "rot": 0,
-            "scale_ref": {
-              "x": 2560,
-              "y": 1440
-            },
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds_crop": false,
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0,
-            "id": 3,
-            "group_item_backup": false,
-            "pos": {
-              "x": 0,
-              "y": 0
-            },
-            "pos_rel": {
-              "x": -1.7777777910232544,
-              "y": -1
-            },
-            "scale": {
-              "x": 0.75,
-              "y": 0.75
-            },
-            "scale_rel": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds": {
-              "x": 0,
-              "y": 0
-            },
-            "bounds_rel": {
-              "x": 0,
-              "y": 0
             },
             "scale_filter": "disable",
             "blend_method": "default",
@@ -1981,8 +2142,6 @@
         "libobs.hide_scene_item.1": [],
         "libobs.show_scene_item.2": [],
         "libobs.hide_scene_item.2": [],
-        "libobs.show_scene_item.3": [],
-        "libobs.hide_scene_item.3": [],
         "libobs.show_scene_item.4": [],
         "libobs.hide_scene_item.4": [],
         "libobs.show_scene_item.5": [],
@@ -4658,6 +4817,598 @@
     },
     {
       "prev_ver": 553648128,
+      "name": "Vue du casque",
+      "uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Casque VR",
+            "source_uuid": "9f6ad47d-b674-4a51-9a3e-319e85c073bf",
+            "visible": false,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "pos": {
+              "x": -96,
+              "y": -54
+            },
+            "pos_rel": {
+              "x": -1.9555555582046509,
+              "y": -1.100000023841858
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 2112,
+              "y": 1188
+            },
+            "bounds_rel": {
+              "x": 3.9111111164093018,
+              "y": 2.200000047683716
+            },
+            "scale_filter": "area",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.show_scene_item.1": [],
+        "libobs.hide_scene_item.1": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 553648128,
+      "name": "Jeu VR",
+      "uuid": "87b93ad9-0fd2-45b7-bf9b-657fa82cb608",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 8,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Vue du casque",
+            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_rel": {
+              "x": 3.555555582046509,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Habillage — Jeu VR",
+            "source_uuid": "6f8fc4f6-f571-4e12-b6f6-fb232ec1c7a3",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Caméra",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 3,
+            "group_item_backup": false,
+            "pos": {
+              "x": 1376,
+              "y": 764
+            },
+            "pos_rel": {
+              "x": 0.770370364189148,
+              "y": 0.4148148000240326
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 512,
+              "y": 288
+            },
+            "bounds_rel": {
+              "x": 0.9481481313705444,
+              "y": 0.5333333611488342
+            },
+            "scale_filter": "area",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Micro",
+            "source_uuid": "8bee0a05-dfcd-416c-a711-93edb7b5cd1b",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 4,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Discord",
+            "source_uuid": "dd68d09b-0cf9-4fa2-b2af-ba9dc709e41d",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 5,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Son du jeu VR",
+            "source_uuid": "6b3acee5-a447-4ab0-989a-0ebcbb878fd3",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 6,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Alertes",
+            "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 7,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_rel": {
+              "x": 3.555555582046509,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Alertes YouTube",
+            "source_uuid": "71d3fd69-7c14-49da-9e3b-e9ba307d1f15",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 2560,
+              "y": 1440
+            },
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 8,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1920,
+              "y": 1080
+            },
+            "bounds_rel": {
+              "x": 3.555555582046509,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          }
+        ],
+        "canvas": [
+          {
+            "width": 1080,
+            "height": 1920,
+            "scene": "TikTok — Jeu VR"
+          }
+        ]
+      },
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [
+          {
+            "control": true,
+            "alt": true,
+            "key": "OBS_KEY_F11"
+          }
+        ],
+        "libobs.show_scene_item.1": [],
+        "libobs.hide_scene_item.1": [],
+        "libobs.show_scene_item.2": [],
+        "libobs.hide_scene_item.2": [],
+        "libobs.show_scene_item.3": [],
+        "libobs.hide_scene_item.3": [],
+        "libobs.show_scene_item.4": [],
+        "libobs.hide_scene_item.4": [],
+        "libobs.show_scene_item.5": [],
+        "libobs.hide_scene_item.5": [],
+        "libobs.show_scene_item.6": [],
+        "libobs.hide_scene_item.6": [],
+        "libobs.show_scene_item.7": [],
+        "libobs.hide_scene_item.7": [],
+        "libobs.show_scene_item.8": [],
+        "libobs.hide_scene_item.8": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
+      "private_settings": {}
+    },
+    {
+      "prev_ver": 553648128,
       "name": "TikTok — Démarrage",
       "uuid": "c0895428-200c-4aa9-97ff-a8d80f607a03",
       "id": "scene",
@@ -4778,7 +5529,7 @@
           }
         ],
         "order": 0,
-        "canvas_active": false
+        "canvas_active": true
       },
       "mixers": 0,
       "sync": 0,
@@ -5147,7 +5898,7 @@
           }
         ],
         "order": 1,
-        "canvas_active": true
+        "canvas_active": false
       },
       "mixers": 0,
       "sync": 0,
@@ -6547,17 +7298,293 @@
       ]
     },
     {
-      "prev_ver": 537001986,
-      "name": "Casque VR",
-      "uuid": "9f6ad47d-b674-4a51-9a3e-319e85c073bf",
-      "id": "openvr_capture",
-      "versioned_id": "openvr_capture",
+      "prev_ver": 553648128,
+      "name": "TikTok — Jeu VR",
+      "uuid": "a2354fd0-e585-4848-9c13-cb93aa178480",
+      "id": "scene",
+      "versioned_id": "scene",
       "settings": {
-        "righteye": true,
-        "aspect_ratio": -1,
-        "scale_factor": 1,
-        "x_offset": 0,
-        "y_offset": 0
+        "id_counter": 5,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Habillage TikTok — Jeu VR",
+            "source_uuid": "36f7f220-cff0-4404-b737-14caf1eda110",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 1920
+            },
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 1,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1080,
+              "y": 1920
+            },
+            "bounds_rel": {
+              "x": 1.125,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "TikTok — Reflet du jeu VR",
+            "source_uuid": "65ec57e4-d379-4eda-9d63-86c5641840ca",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 1920
+            },
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 2,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 1410
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": 0.46875
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1080,
+              "y": 510
+            },
+            "bounds_rel": {
+              "x": 1.125,
+              "y": 0.53125
+            },
+            "scale_filter": "bicubic",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Caméra",
+            "source_uuid": "51ecc083-81c4-4bf1-bbe0-4aa3a176164e",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 1920
+            },
+            "align": 5,
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 3,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1080,
+              "y": 540
+            },
+            "bounds_rel": {
+              "x": 1.125,
+              "y": 0.5625
+            },
+            "scale_filter": "area",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Vue du casque",
+            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 1920
+            },
+            "align": 5,
+            "bounds_type": 3,
+            "bounds_align": 0,
+            "bounds_crop": true,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 4,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 672
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -0.30000001192092896
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1080,
+              "y": 738
+            },
+            "bounds_rel": {
+              "x": 1.125,
+              "y": 0.768750011920929
+            },
+            "scale_filter": "area",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Alertes TikTok",
+            "source_uuid": "92bc27a2-b4c4-4994-9561-a09971f59a97",
+            "visible": true,
+            "locked": true,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 1920
+            },
+            "align": 5,
+            "bounds_type": 1,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 5,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "bounds": {
+              "x": 1080,
+              "y": 1920
+            },
+            "bounds_rel": {
+              "x": 1.125,
+              "y": 2
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 0
+            },
+            "hide_transition": {
+              "duration": 0
+            },
+            "private_settings": {}
+          }
+        ],
+        "order": 9,
+        "canvas_active": false
       },
       "mixers": 0,
       "sync": 0,
@@ -6570,28 +7597,48 @@
       "push-to-mute-delay": 0,
       "push-to-talk": false,
       "push-to-talk-delay": 0,
-      "hotkeys": {},
+      "hotkeys": {
+        "libobs.show_scene_item.1": [],
+        "libobs.hide_scene_item.1": [],
+        "libobs.show_scene_item.2": [],
+        "libobs.hide_scene_item.2": [],
+        "libobs.show_scene_item.3": [],
+        "libobs.hide_scene_item.3": [],
+        "libobs.show_scene_item.4": [],
+        "libobs.hide_scene_item.4": [],
+        "libobs.show_scene_item.5": [],
+        "libobs.hide_scene_item.5": [],
+        "OBSBasic.SelectScene": []
+      },
       "deinterlace_mode": 0,
       "deinterlace_field_order": 0,
       "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "canvas_uuid": "6bad365f-88c2-4cb4-9dde-e2f19ee74325",
       "private_settings": {}
     },
     {
-      "prev_ver": 537001986,
-      "name": "Vue du casque",
-      "uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+      "prev_ver": 553648128,
+      "name": "TikTok — Reflet du jeu VR",
+      "uuid": "65ec57e4-d379-4eda-9d63-86c5641840ca",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
         "id_counter": 1,
-        "custom_size": false,
+        "custom_size": true,
+        "cx": 1080,
+        "cy": 510,
         "items": [
           {
-            "name": "Casque VR",
-            "source_uuid": "9f6ad47d-b674-4a51-9a3e-319e85c073bf",
-            "visible": false,
+            "name": "Vue du casque",
+            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+            "visible": true,
             "locked": true,
             "rot": 0,
+            "scale_ref": {
+              "x": 1080,
+              "y": 510
+            },
             "align": 5,
             "bounds_type": 3,
             "bounds_align": 0,
@@ -6603,18 +7650,30 @@
             "id": 1,
             "group_item_backup": false,
             "pos": {
-              "x": -128,
-              "y": -72
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -2.117647171020508,
+              "y": -1
             },
             "scale": {
               "x": 1,
               "y": 1
             },
-            "bounds": {
-              "x": 2816,
-              "y": 1584
+            "scale_rel": {
+              "x": 1,
+              "y": 1
             },
-            "scale_filter": "area",
+            "bounds": {
+              "x": 1080,
+              "y": 510
+            },
+            "bounds_rel": {
+              "x": 4.235294342041016,
+              "y": 2
+            },
+            "scale_filter": "disable",
             "blend_method": "default",
             "blend_type": "normal",
             "show_transition": {
@@ -6623,25 +7682,11 @@
             "hide_transition": {
               "duration": 0
             },
-            "private_settings": {},
-            "scale_ref": {
-              "x": 2560,
-              "y": 1440
-            },
-            "pos_rel": {
-              "x": -1.9555555555555555,
-              "y": -1.1
-            },
-            "scale_rel": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds_rel": {
-              "x": 3.911111111111111,
-              "y": 2.2
-            }
+            "private_settings": {}
           }
-        ]
+        ],
+        "order": 10,
+        "canvas_active": false
       },
       "mixers": 0,
       "sync": 0,
@@ -6655,61 +7700,27 @@
       "push-to-talk": false,
       "push-to-talk-delay": 0,
       "hotkeys": {
-        "OBSBasic.SelectScene": [],
         "libobs.show_scene_item.1": [],
-        "libobs.hide_scene_item.1": []
+        "libobs.hide_scene_item.1": [],
+        "OBSBasic.SelectScene": []
       },
       "deinterlace_mode": 0,
       "deinterlace_field_order": 0,
       "monitoring_type": 0,
-      "private_settings": {},
-      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e"
-    },
-    {
-      "prev_ver": 537001986,
-      "name": "Son du jeu VR",
-      "uuid": "6b3acee5-a447-4ab0-989a-0ebcbb878fd3",
-      "id": "wasapi_process_output_capture",
-      "versioned_id": "wasapi_process_output_capture",
-      "settings": {
-        "window": "",
-        "priority": 2
-      },
-      "mixers": 37,
-      "sync": 0,
-      "flags": 0,
-      "volume": 0.32,
-      "balance": 0.5,
-      "enabled": true,
-      "muted": false,
-      "push-to-mute": false,
-      "push-to-mute-delay": 0,
-      "push-to-talk": false,
-      "push-to-talk-delay": 0,
-      "hotkeys": {
-        "libobs.mute": [],
-        "libobs.unmute": [],
-        "libobs.push-to-mute": [],
-        "libobs.push-to-talk": []
-      },
-      "deinterlace_mode": 0,
-      "deinterlace_field_order": 0,
-      "monitoring_type": 0,
+      "monitoring_enabled": false,
+      "canvas_uuid": "6bad365f-88c2-4cb4-9dde-e2f19ee74325",
       "private_settings": {},
       "filters": [
         {
-          "prev_ver": 537001986,
-          "name": "Baisse quand tu parles",
-          "uuid": "c3b25a48-8485-4a4e-ba6c-102bb4abf04c",
-          "id": "compressor_filter",
-          "versioned_id": "compressor_filter",
+          "prev_ver": 553648128,
+          "name": "Flou 1",
+          "uuid": "6ff00cc1-da84-4f2e-8fcd-5e88ea71fa23",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
           "settings": {
-            "ratio": 4,
-            "threshold": -32,
-            "attack_time": 10,
-            "release_time": 400,
-            "output_gain": 0,
-            "sidechain_source": "Micro"
+            "sampling": "area",
+            "resolution": "270x128",
+            "undistort": false
           },
           "mixers": 0,
           "sync": 0,
@@ -6726,17 +7737,19 @@
           "deinterlace_mode": 0,
           "deinterlace_field_order": 0,
           "monitoring_type": 0,
+          "monitoring_enabled": false,
           "private_settings": {}
         },
         {
-          "prev_ver": 537001986,
-          "name": "Limiteur",
-          "uuid": "f8b411da-6096-4e34-95ba-577ee83c83ea",
-          "id": "limiter_filter",
-          "versioned_id": "limiter_filter",
+          "prev_ver": 553648128,
+          "name": "Flou 2",
+          "uuid": "b24e9458-fe57-4ca9-b053-77a763731572",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
           "settings": {
-            "threshold": -6,
-            "release_time": 60
+            "sampling": "area",
+            "resolution": "68x32",
+            "undistort": false
           },
           "mixers": 0,
           "sync": 0,
@@ -6753,19 +7766,165 @@
           "deinterlace_mode": 0,
           "deinterlace_field_order": 0,
           "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Flou 3",
+          "uuid": "4083bc67-9af2-45d7-a7d8-11a4e53b5155",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
+          "settings": {
+            "sampling": "area",
+            "resolution": "34x16",
+            "undistort": false
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Flou 4",
+          "uuid": "0de49b74-68f7-48d8-afe1-f49154df9bd9",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
+          "settings": {
+            "sampling": "bilinear",
+            "resolution": "68x32",
+            "undistort": false
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Flou 5",
+          "uuid": "096d6538-ef7e-469a-bd2f-706b8f05a548",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
+          "settings": {
+            "sampling": "bilinear",
+            "resolution": "136x64",
+            "undistort": false
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Flou 6",
+          "uuid": "6e8e40e6-b82b-431f-875c-999c8b87edc4",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
+          "settings": {
+            "sampling": "bilinear",
+            "resolution": "272x128",
+            "undistort": false
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
+          "private_settings": {}
+        },
+        {
+          "prev_ver": 553648128,
+          "name": "Flou 7",
+          "uuid": "dda3f3ab-49d3-47af-89d9-b76d112de45b",
+          "id": "scale_filter",
+          "versioned_id": "scale_filter",
+          "settings": {
+            "sampling": "bilinear",
+            "resolution": "540x255",
+            "undistort": false
+          },
+          "mixers": 0,
+          "sync": 0,
+          "flags": 0,
+          "volume": 1,
+          "balance": 0.5,
+          "enabled": true,
+          "muted": false,
+          "push-to-mute": false,
+          "push-to-mute-delay": 0,
+          "push-to-talk": false,
+          "push-to-talk-delay": 0,
+          "hotkeys": {},
+          "deinterlace_mode": 0,
+          "deinterlace_field_order": 0,
+          "monitoring_type": 0,
+          "monitoring_enabled": false,
           "private_settings": {}
         }
       ]
     },
     {
       "prev_ver": 537001986,
-      "name": "Habillage — Jeu VR",
-      "uuid": "6f8fc4f6-f571-4e12-b6f6-fb232ec1c7a3",
+      "name": "Habillage — Fin en jeu",
+      "uuid": "266ceeb2-f9a1-4469-92f8-0f6eff143cef",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
         "is_local_file": true,
-        "local_file": "D:/Stream/OBS/overlays/latshow/jeu-vr.html",
+        "local_file": "D:/Stream/OBS/overlays/latshow/fin-jeu.html",
         "width": 2560,
         "height": 1440,
         "fps_custom": true,
@@ -6800,8 +7959,8 @@
     },
     {
       "prev_ver": 537001986,
-      "name": "Habillage TikTok — Jeu VR",
-      "uuid": "36f7f220-cff0-4404-b737-14caf1eda110",
+      "name": "Habillage TikTok — Fin en jeu",
+      "uuid": "a7630514-be55-4005-b281-0ed608a78f42",
       "id": "browser_source",
       "versioned_id": "browser_source",
       "settings": {
@@ -6814,7 +7973,7 @@
         "restart_when_active": false,
         "shutdown": true,
         "reroute_audio": false,
-        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} :root{--seance:gaming;--vue:pile}"
+        "css": "body{background-color:rgba(0,0,0,0);margin:0;overflow:hidden} :root{--seance:gaming;--vue:fin-jeu}"
       },
       "mixers": 0,
       "sync": 0,
@@ -6841,8 +8000,8 @@
     },
     {
       "prev_ver": 537001986,
-      "name": "Jeu VR",
-      "uuid": "87b93ad9-0fd2-45b7-bf9b-657fa82cb608",
+      "name": "Fin en jeu",
+      "uuid": "a15dbd3b-62ec-4332-94f5-bd22dac0d139",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -6850,8 +8009,8 @@
         "custom_size": false,
         "items": [
           {
-            "name": "Vue du casque",
-            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+            "name": "Capture du jeu",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -6905,8 +8064,63 @@
             }
           },
           {
-            "name": "Habillage — Jeu VR",
-            "source_uuid": "6f8fc4f6-f571-4e12-b6f6-fb232ec1c7a3",
+            "name": "Capture de fenêtre",
+            "source_uuid": "b4e71208-a803-4ba3-9ba1-f239913339b8",
+            "visible": true,
+            "locked": false,
+            "rot": 0,
+            "scale_ref": {
+              "x": 1920,
+              "y": 1080
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "id": 8,
+            "group_item_backup": false,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -1.7777777910232544,
+              "y": -1
+            },
+            "scale": {
+              "x": 0.7515624761581421,
+              "y": 0.7514367699623108
+            },
+            "scale_rel": {
+              "x": 0.7515624761581421,
+              "y": 0.7514367699623108
+            },
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "show_transition": {
+              "duration": 300
+            },
+            "hide_transition": {
+              "duration": 300
+            },
+            "private_settings": {}
+          },
+          {
+            "name": "Habillage — Fin en jeu",
+            "source_uuid": "266ceeb2-f9a1-4469-92f8-0f6eff143cef",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -7125,61 +8339,6 @@
             }
           },
           {
-            "name": "Son du jeu VR",
-            "source_uuid": "6b3acee5-a447-4ab0-989a-0ebcbb878fd3",
-            "visible": true,
-            "locked": true,
-            "rot": 0,
-            "align": 5,
-            "bounds_type": 0,
-            "bounds_align": 0,
-            "bounds_crop": false,
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0,
-            "id": 6,
-            "group_item_backup": false,
-            "pos": {
-              "x": 0,
-              "y": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds": {
-              "x": 0,
-              "y": 0
-            },
-            "scale_filter": "disable",
-            "blend_method": "default",
-            "blend_type": "normal",
-            "show_transition": {
-              "duration": 0
-            },
-            "hide_transition": {
-              "duration": 0
-            },
-            "private_settings": {},
-            "scale_ref": {
-              "x": 2560,
-              "y": 1440
-            },
-            "pos_rel": {
-              "x": -1.7777777777777777,
-              "y": -1
-            },
-            "scale_rel": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds_rel": {
-              "x": 0,
-              "y": 0
-            }
-          },
-          {
             "name": "Alertes",
             "source_uuid": "bc1a4aed-a6bd-401e-810e-e4c4dced4a12",
             "visible": true,
@@ -7193,7 +8352,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 7,
+            "id": 6,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -7248,7 +8407,7 @@
             "crop_top": 0,
             "crop_right": 0,
             "crop_bottom": 0,
-            "id": 8,
+            "id": 7,
             "group_item_backup": false,
             "pos": {
               "x": 0,
@@ -7294,7 +8453,7 @@
           {
             "width": 1080,
             "height": 1920,
-            "scene": "TikTok — Jeu VR"
+            "scene": "TikTok — Fin en jeu"
           }
         ]
       },
@@ -7316,7 +8475,7 @@
             "alt": true,
             "shift": false,
             "command": false,
-            "key": "OBS_KEY_F11"
+            "key": "OBS_KEY_F12"
           }
         ],
         "libobs.show_scene_item.1": [],
@@ -7344,8 +8503,8 @@
     },
     {
       "prev_ver": 537001986,
-      "name": "TikTok — Jeu VR",
-      "uuid": "a2354fd0-e585-4848-9c13-cb93aa178480",
+      "name": "TikTok — Fin en jeu",
+      "uuid": "04706db6-321b-4f2e-b682-2acc322c66de",
       "id": "scene",
       "versioned_id": "scene",
       "settings": {
@@ -7353,8 +8512,8 @@
         "custom_size": false,
         "items": [
           {
-            "name": "Habillage TikTok — Jeu VR",
-            "source_uuid": "36f7f220-cff0-4404-b737-14caf1eda110",
+            "name": "Habillage TikTok — Fin en jeu",
+            "source_uuid": "a7630514-be55-4005-b281-0ed608a78f42",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -7408,8 +8567,8 @@
             }
           },
           {
-            "name": "TikTok — Reflet du jeu VR",
-            "source_uuid": "65ec57e4-d379-4eda-9d63-86c5641840ca",
+            "name": "TikTok — Reflet du jeu",
+            "source_uuid": "2361219a-2189-4765-96ea-38b102625d2d",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -7518,8 +8677,8 @@
             }
           },
           {
-            "name": "Vue du casque",
-            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
+            "name": "Capture du jeu",
+            "source_uuid": "db2c034a-b249-4ca5-a47f-2d3c1498675c",
             "visible": true,
             "locked": true,
             "rot": 0,
@@ -7628,7 +8787,7 @@
             }
           }
         ],
-        "order": 9,
+        "order": 11,
         "canvas_active": true
       },
       "mixers": 0,
@@ -7660,297 +8819,6 @@
       "monitoring_type": 0,
       "private_settings": {},
       "filters": [],
-      "canvas_uuid": "6bad365f-88c2-4cb4-9dde-e2f19ee74325"
-    },
-    {
-      "prev_ver": 537001986,
-      "name": "TikTok — Reflet du jeu VR",
-      "uuid": "65ec57e4-d379-4eda-9d63-86c5641840ca",
-      "id": "scene",
-      "versioned_id": "scene",
-      "settings": {
-        "id_counter": 1,
-        "custom_size": true,
-        "cx": 1080,
-        "cy": 510,
-        "items": [
-          {
-            "name": "Vue du casque",
-            "source_uuid": "de03c9eb-db8a-4d60-830f-b59f8d549940",
-            "visible": true,
-            "locked": true,
-            "rot": 0,
-            "align": 5,
-            "bounds_type": 3,
-            "bounds_align": 0,
-            "bounds_crop": true,
-            "crop_left": 0,
-            "crop_top": 0,
-            "crop_right": 0,
-            "crop_bottom": 0,
-            "id": 1,
-            "group_item_backup": false,
-            "pos": {
-              "x": 0,
-              "y": 0
-            },
-            "scale": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds": {
-              "x": 1080,
-              "y": 510
-            },
-            "scale_filter": "disable",
-            "blend_method": "default",
-            "blend_type": "normal",
-            "show_transition": {
-              "duration": 0
-            },
-            "hide_transition": {
-              "duration": 0
-            },
-            "private_settings": {},
-            "scale_ref": {
-              "x": 1080,
-              "y": 510
-            },
-            "pos_rel": {
-              "x": -2.1176470588235294,
-              "y": -1
-            },
-            "scale_rel": {
-              "x": 1,
-              "y": 1
-            },
-            "bounds_rel": {
-              "x": 4.235294117647059,
-              "y": 2
-            }
-          }
-        ],
-        "order": 10,
-        "canvas_active": true
-      },
-      "mixers": 0,
-      "sync": 0,
-      "flags": 0,
-      "volume": 1,
-      "balance": 0.5,
-      "enabled": true,
-      "muted": false,
-      "push-to-mute": false,
-      "push-to-mute-delay": 0,
-      "push-to-talk": false,
-      "push-to-talk-delay": 0,
-      "hotkeys": {
-        "OBSBasic.SelectScene": [],
-        "libobs.show_scene_item.1": [],
-        "libobs.hide_scene_item.1": []
-      },
-      "deinterlace_mode": 0,
-      "deinterlace_field_order": 0,
-      "monitoring_type": 0,
-      "private_settings": {},
-      "filters": [
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 1",
-          "uuid": "6ff00cc1-da84-4f2e-8fcd-5e88ea71fa23",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "270x128",
-            "sampling": "area",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 2",
-          "uuid": "b24e9458-fe57-4ca9-b053-77a763731572",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "68x32",
-            "sampling": "area",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 3",
-          "uuid": "4083bc67-9af2-45d7-a7d8-11a4e53b5155",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "34x16",
-            "sampling": "area",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 4",
-          "uuid": "0de49b74-68f7-48d8-afe1-f49154df9bd9",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "68x32",
-            "sampling": "bilinear",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 5",
-          "uuid": "096d6538-ef7e-469a-bd2f-706b8f05a548",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "136x64",
-            "sampling": "bilinear",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 6",
-          "uuid": "6e8e40e6-b82b-431f-875c-999c8b87edc4",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "272x128",
-            "sampling": "bilinear",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        },
-        {
-          "prev_ver": 537001986,
-          "name": "Flou 7",
-          "uuid": "dda3f3ab-49d3-47af-89d9-b76d112de45b",
-          "id": "scale_filter",
-          "versioned_id": "scale_filter",
-          "settings": {
-            "resolution": "540x255",
-            "sampling": "bilinear",
-            "undistort": false
-          },
-          "mixers": 0,
-          "sync": 0,
-          "flags": 0,
-          "volume": 1,
-          "balance": 0.5,
-          "enabled": true,
-          "muted": false,
-          "push-to-mute": false,
-          "push-to-mute-delay": 0,
-          "push-to-talk": false,
-          "push-to-talk-delay": 0,
-          "hotkeys": {},
-          "deinterlace_mode": 0,
-          "deinterlace_field_order": 0,
-          "monitoring_type": 0,
-          "private_settings": {}
-        }
-      ],
       "canvas_uuid": "6bad365f-88c2-4cb4-9dde-e2f19ee74325"
     }
   ],
@@ -7984,11 +8852,14 @@
       "name": "Fin"
     },
     {
+      "name": "Fin en jeu"
+    },
+    {
       "name": "Vue du casque"
     }
   ],
-  "current_scene": "Jeu",
-  "current_program_scene": "Jeu",
+  "current_scene": "Démarrage",
+  "current_program_scene": "Démarrage",
   "canvases": [
     {
       "info": {
@@ -7999,20 +8870,20 @@
       }
     }
   ],
-  "current_transition": "Coup de moustache",
+  "current_transition": "Le disque",
   "transition_duration": 300,
   "transitions": [
     {
-      "name": "Coup de moustache",
+      "name": "Le disque",
       "id": "obs_stinger_transition",
       "settings": {
-        "path": "D:/Stream/OBS/transitions/transition_gaming_papa.webm",
+        "path": "D:/Stream/OBS/transitions/transition_gaming_vinyle.webm",
         "tp_type": 0,
         "transition_point": 620,
         "audio_monitoring": 2,
         "audio_fade_style": 1,
-        "preload": false,
-        "hw_decode": false
+        "hw_decode": false,
+        "preload": false
       }
     }
   ],

@@ -1,5 +1,5 @@
-// Pose les sons « papa » dans les widgets StreamElements (fields.json : valeur par défaut, data.json : valeur réglée), une
-// fois les fichiers déposés sur le CDN de StreamElements et leurs adresses notées dans ../sons/sons-papa.json (« cdn » :
+// Pose les sons des alertes dans les widgets StreamElements (fields.json : valeur par défaut, data.json : valeur réglée), une
+// fois les fichiers déposés sur le CDN de StreamElements et leurs adresses notées dans ../sons/sons-alertes.json (« cdn » :
 // { "<son>": "https://cdn.streamelements.com/uploads/<id>.mp3" }). Table type d'alerte → son : bloc « streamelements ».
 //
 //   node alertes/streamelements/poser-sons.mjs            simulation : ce qui changerait, ce qui manque encore
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
-const TABLE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'sons', 'sons-papa.json'), 'utf8'));
+const TABLE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'sons', 'sons-alertes.json'), 'utf8'));
 const ECRIRE = process.argv.includes('--ecrire');
 const ADRESSE_CDN = /^https:\/\/cdn\.streamelements\.com\/uploads\/[\w-]+\.mp3$/;
 
@@ -38,7 +38,7 @@ for (const [marque, table] of Object.entries(TABLE.streamelements)) {
 if (changements.length) console.log(changements.join('\n'));
 else if (!manquants.size) console.log('Rien à changer.');
 if (manquants.size) {
-  console.log(`\nAdresse CDN manquante (sons-papa.json, « cdn ») pour : ${[...manquants].join(', ')}`);
+  console.log(`\nAdresse CDN manquante (sons-alertes.json, « cdn ») pour : ${[...manquants].join(', ')}`);
   console.log('Rien n\'est écrit tant qu\'il en manque une.');
   process.exit(ECRIRE ? 1 : 0);
 }

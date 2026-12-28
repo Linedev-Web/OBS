@@ -1,4 +1,4 @@
-/* Habillage « vinyle » des lives (proposition du 2026-12-28). Le client, sur l'ancien : « ça fait trop IA, soit les typo,
+/* Habillage « vinyle » des lives (validé par le client le 2026-12-28 : « Oui vasi »). Le client, sur l'ancien : « ça fait trop IA, soit les typo,
    les couleurs », il veut « un style vinyle, ancien, en mode détente, relax, ASMR ».
    Chaque écran est une pochette : une vraie image filmée plein cadre (sans voile), un titre en grosses lettres rondes des
    pochettes des années 70 (Caprasimo), le reste en Franklin comme les crédits au dos. Le chat est écrit sur l'« obi », la
@@ -68,6 +68,23 @@ b{font-weight:700}
 .credit ul{display:grid;grid-template-columns:auto 1fr;column-gap:18px}
 .credit li{display:contents}
 .credit [data-soutiens]{height:134px;font:600 25px/1.3 'Franklin'}
+
+/* L'obi couché : une bande de papier en travers, encre foncée (soutiens de Création de jeu et du Face à face, Fin en jeu). */
+.obi-couche{--clair:#8A2A12;--papier:#1B1510;color:var(--obi-encre);background:url('medias/carton.png') center/960px,var(--obi);background-blend-mode:overlay,normal}
+.generique{position:absolute;left:0;right:0;box-shadow:0 0 34px rgba(0,0,0,.5);opacity:0;translate:0 110%;transition:opacity .5s ease .5s,translate 1.5s cubic-bezier(.2,.8,.2,1) .5s}
+.pret .generique{opacity:1;translate:0 0}
+.generique .gt{position:absolute;font:400 88px/.96 'Caprasimo',serif;letter-spacing:-.02em;white-space:nowrap}
+.generique .credit h3{font-size:32px}
+
+/* Le cours (lives dev) : le sujet, l'étape, une barre d'avancée continue. */
+.cours{font:400 60px/1.12 'Caprasimo',serif;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etape{font:600 26px/1.3 'Franklin';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etape.deux{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.prog{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(243,233,215,.22);margin-top:12px}
+.prog i{flex:1}
+.prog i.fait,.prog i.actif{background:var(--clair)}
+.conseil{transition:opacity .6s ease}
+.conseil.cache{opacity:0}
 
 /* Bannières des projets (commun/bannieres.js) : une pochette, son disque qui sort à moitié. */
 [data-bannieres]{position:absolute;right:26px;width:660px;height:176px}

@@ -3,30 +3,34 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Alertes TikTok — linedev</title>
 <link rel="stylesheet" href="../streamelements/linedev/widget.css">
 <style>
-  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 400; font-display: block; src: url('../../overlays/commun/polices/bricolage-texte-400.ttf') format('truetype'); }
-  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 500; font-display: block; src: url('../../overlays/commun/polices/bricolage-texte-500.ttf') format('truetype'); }
-  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-display: block; src: url('../../overlays/commun/polices/bricolage-texte-700.ttf') format('truetype'); }
-  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: block; src: url('../../overlays/commun/polices/bricolage-titre-800.ttf') format('truetype'); }
-  @font-face { font-family: 'Kalam'; font-weight: 400; font-display: block; src: url('../../overlays/commun/polices/kalam-400.ttf') format('truetype'); }
-  @font-face { font-family: 'Kalam'; font-weight: 700; font-display: block; src: url('../../overlays/commun/polices/kalam-700.ttf') format('truetype'); }
+  @font-face { font-family: 'Caprasimo'; font-weight: 400; font-display: block; src: url('../../overlays/vinyle/polices/caprasimo.ttf') format('truetype'); }
+  @font-face { font-family: 'Libre Franklin'; font-weight: 100 900; font-display: block; src: url('../../overlays/vinyle/polices/libre-franklin.ttf') format('truetype'); }
   html, body { width: 1080px; height: 1920px; }
-  .alerte { scale: 0.84; }
+  :root { --echelle: 0.84; }
 </style>
 </head><body>
 <div class="scene" data-marque="linedev" aria-live="polite">
   <div class="alerte" id="alerte" hidden>
-    <div class="zone-plaque">
+    <div class="lot">
+      <div class="disque"><div class="tourne"><svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="arc" d="M26,100 A74,74 0 0 0 174,100"/></defs>
+        <circle cx="100" cy="100" r="99" fill="var(--rond)"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--rond-texte)" stroke-width="1.2"/>
+        <g fill="var(--rond-texte)" text-anchor="middle">
+          <text x="100" y="68" font-family="Caprasimo" font-size="32" letter-spacing="-.8">linedev.fr</text>
+          <text x="52" y="105" font-family="Libre Franklin" font-weight="700" font-size="13">Face A</text><text x="148" y="105" font-family="Libre Franklin" font-weight="700" font-size="13">33 tours</text>
+          <text font-family="Libre Franklin" font-weight="600" font-size="11.5"><textPath href="#arc" startOffset="50%">Enregistré en direct à la maison</textPath></text>
+        </g><circle cx="100" cy="100" r="5" fill="#0b0a09"/></svg></div></div>
       <div class="plaque">
         <p class="titre" id="titre"></p>
         <div class="qui"><img class="vignette" id="avatar" alt="" hidden><p class="pseudo" id="pseudo"></p></div>
         <p class="detail" id="detail"></p>
         <p class="message" id="message"></p>
       </div>
+      <p class="bulle" id="bulle"></p>
     </div>
-    <p class="bulle" id="bulle"></p>
   </div>
 </div>
-<script>window.REGLAGES_TIKTOK = {"widgetName":"linedev — Alertes","widgetAuthor":"linedev","widgetDuration":9,"tester":"tester","plateforme":"youtube","duree":6.5,"entre":0.6,"haut":110,"messageMax":140,"filtrer":false,"devise":"","afficherFollow":true,"afficherSub":true,"afficherBits":true,"bitsMin":1,"afficherRaid":true,"raidMin":1,"afficherAbonneYoutube":true,"afficherMembre":true,"afficherSuperchat":true,"afficherDon":true,"donMin":0,"volume":70,"son_follow":"../sons/_propositions_papa/linedev-abonne.mp3","son_sub":"../sons/_propositions_papa/linedev-membre.mp3","son_resub":"../sons/_propositions_papa/linedev-membre.mp3","son_tip":"../sons/_propositions_papa/linedev-tip.mp3","son_raid":"../sons/_propositions_papa/linedev-superchat.mp3","son_cheer":"../sons/_propositions_papa/bits.mp3"};</script>
+<script>window.REGLAGES_TIKTOK = {"widgetName":"linedev — Alertes","widgetAuthor":"linedev","widgetDuration":9,"tester":"tester","plateforme":"youtube","duree":6.5,"entre":0.6,"haut":110,"messageMax":140,"filtrer":false,"devise":"","afficherFollow":true,"afficherSub":true,"afficherBits":true,"bitsMin":1,"afficherRaid":true,"raidMin":1,"afficherAbonneYoutube":true,"afficherMembre":true,"afficherSuperchat":true,"afficherDon":true,"donMin":0,"volume":70,"son_follow":"../sons/lofi/linedev-abonne.mp3","son_sub":"../sons/lofi/linedev-membre.mp3","son_resub":"../sons/lofi/linedev-membre.mp3","son_tip":"../sons/lofi/linedev-tip.mp3","son_raid":"../sons/lofi/linedev-superchat.mp3","son_cheer":"../sons/lofi/bits.mp3"};</script>
 <script src="../streamelements/latshow/widget.js"></script>
 <script src="tiktok.js"></script>
 </body></html>

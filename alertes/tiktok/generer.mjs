@@ -15,14 +15,12 @@ const SE = path.join(ICI, '..', 'streamelements');
 // en haut du jeu. linedev : sur la caméra, pour ne jamais cacher le code (essai du 2026-10-08 : sur le code, la plaque
 // sombre se confondait avec l'éditeur).
 const VERTICAL = { latshow: { haut: 600, echelle: 0.84 }, linedev: { haut: 110, echelle: 0.84 } };
-// Sons « papa » (2026-11-08) par type d'alerte du moteur : table de ../sons/sons-papa.json (bloc « tiktok »).
-const TABLE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'sons', 'sons-papa.json'), 'utf8'));
+// Sons lofi (2026-12-28) par type d'alerte du moteur : table de ../sons/sons-alertes.json (bloc « tiktok »).
+const TABLE = JSON.parse(fs.readFileSync(path.join(ICI, '..', 'sons', 'sons-alertes.json'), 'utf8'));
 // Polices en local (charte : un live ne dépend pas d'un CDN). Déclarées après widget.css, elles passent avant celles de
 // Google Fonts qu'il importe pour StreamElements : la page ne télécharge alors aucune police.
-const POLICES = [['Bricolage Grotesque', 400, 'bricolage-texte-400'], ['Bricolage Grotesque', 500, 'bricolage-texte-500'],
-  ['Bricolage Grotesque', 700, 'bricolage-texte-700'], ['Bricolage Grotesque', 800, 'bricolage-titre-800'],
-  ['Kalam', 400, 'kalam-400'], ['Kalam', 700, 'kalam-700']];
-const faces = POLICES.map(([famille, graisse, fichier]) => `  @font-face { font-family: '${famille}'; font-weight: ${graisse}; font-display: block; src: url('../../overlays/commun/polices/${fichier}.ttf') format('truetype'); }`).join('\n');
+const faces = [['Caprasimo', '400', 'caprasimo'], ['Libre Franklin', '100 900', 'libre-franklin']]
+  .map(([famille, graisse, fichier]) => `  @font-face { font-family: '${famille}'; font-weight: ${graisse}; font-display: block; src: url('../../overlays/vinyle/polices/${fichier}.ttf') format('truetype'); }`).join('\n');
 
 for (const marque of ['latshow', 'linedev']) {
   const champs = JSON.parse(fs.readFileSync(path.join(SE, marque, 'fields.json'), 'utf8'));
@@ -30,7 +28,7 @@ for (const marque of ['latshow', 'linedev']) {
   Object.assign(reglages, { haut: VERTICAL[marque].haut, filtrer: false });
   for (const [cle, son] of Object.entries(TABLE.tiktok[marque])) {
     const fichier = path.join(ICI, '..', 'sons', TABLE.dossier, `${son}.mp3`);
-    if (!fs.existsSync(fichier)) throw new Error(`son introuvable : ${fichier} (alertes/sons/composer_sons_papa.py ${son})`);
+    if (!fs.existsSync(fichier)) throw new Error(`son introuvable : ${fichier} (alertes/sons/composer_sons_lofi.py ${son})`);
     reglages[`son_${cle}`] = `../sons/${TABLE.dossier}/${son}.mp3`;
   }
 
@@ -42,7 +40,7 @@ for (const marque of ['latshow', 'linedev']) {
 <style>
 ${faces}
   html, body { width: 1080px; height: 1920px; }
-  .alerte { scale: ${VERTICAL[marque].echelle}; }
+  :root { --echelle: ${VERTICAL[marque].echelle}; }
 </style>
 </head><body>
 ${balisage}

@@ -1,0 +1,86 @@
+{
+  "follow": {
+    "morceau": "53_lofi_poolside-radio",
+    "debut_s": 98.3,
+    "tempo": 94,
+    "duree_s": 3.8
+  },
+  "yt-abonne": {
+    "morceau": "54_lofi_benji",
+    "debut_s": 31.32,
+    "tempo": 94,
+    "duree_s": 3.8
+  },
+  "abonnement": {
+    "morceau": "47_lofi_bodega-cat",
+    "debut_s": 78.08,
+    "tempo": 92,
+    "duree_s": 5.1
+  },
+  "resub": {
+    "morceau": "58_lofi_puppy-love",
+    "debut_s": 145.67,
+    "tempo": 89,
+    "duree_s": 5.23
+  },
+  "gift": {
+    "morceau": "46_lofi_floating-on-fire",
+    "debut_s": 12.59,
+    "tempo": 94,
+    "duree_s": 6.32
+  },
+  "yt-membre": {
+    "morceau": "61_lofi_lawrence",
+    "debut_s": 108.0,
+    "tempo": 80,
+    "duree_s": 5.68
+  },
+  "don": {
+    "morceau": "49_lofi_kicking-it",
+    "debut_s": 66.82,
+    "tempo": 88,
+    "duree_s": 5.3
+  },
+  "superchat": {
+    "morceau": "60_lofi_top-ten",
+    "debut_s": 117.33,
+    "tempo": 90,
+    "duree_s": 6.53
+  },
+  "bits": {
+    "morceau": "52_lofi_368",
+    "debut_s": 45.99,
+    "tempo": 95,
+    "duree_s": 3.8
+  },
+  "raid": {
+    "morceau": "73_lofi_nilly-willy",
+    "debut_s": 106.73,
+    "tempo": 91,
+    "duree_s": 6.49
+  },
+  "linedev-abonne": {
+    "morceau": "55_lofi_patience",
+    "debut_s": 113.51,
+    "tempo": 91,
+    "duree_s": 3.85
+  },
+  "linedev-membre": {
+    "morceau": "72_lofi_papov",
+    "debut_s": 21.46,
+    "tempo": 89,
+    "duree_s": 5.23
+  },
+  "linedev-tip": {
+    "morceau": "56_lofi_manhattan",
+    "debut_s": 11.79,
+    "tempo": 82,
+    "duree_s": 5.62
+  },
+  "linedev-superchat": {
+    "morceau": "50_lofi_not-my-first-rodeo",
+    "debut_s": 11.09,
+    "tempo": 92,
+    "duree_s": 6.41
+  }
+}

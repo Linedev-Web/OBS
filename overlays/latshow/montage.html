@@ -1,12 +1,9 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Montage</title>
-<link rel="stylesheet" href="latshow.css"><script src="../commun/scene.js"></script><script src="../commun/papa.js"></script>
-<style>.bande-bas{position:absolute;left:0;top:900px;width:1600px;height:180px;padding:0 56px;display:flex;align-items:center;justify-content:space-between;gap:56px}
-.bande-bas .projet{font:800 46px/1.1 'Bricolage Titre';margin-top:8px;max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style></head><body><div id="scene">
-<!-- Capture (0,0,1600,900), caméra (1600,0,320,400) et chat (1600,400,320,680) posés par OBS. Habillage « papa » (2026-11-08). -->
-<div class="fond"></div>
-<div class="zone" style="left:0;top:0;width:1600px;height:900px"></div>
-<div class="zone" style="left:1600px;top:0;width:320px;height:400px"></div>
-<div class="chat-zone" style="left:1600px;top:400px;width:320px;height:680px;border-radius:0"></div>
-<div class="chat-titre" style="left:1624px;top:424px">Le chat</div>
-<div class="bande-bas"><div><div class="mot" style="font-size:32px">En montage, en direct</div><div class="projet" data-live="titre" data-defaut="Montage en direct"></div></div></div>
+<link rel="stylesheet" href="../vinyle/vinyle.css"><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/papa.js"></script><script src="../commun/bannieres.js"></script><script src="../vinyle/vinyle.js"></script></head><body><div id="scene">
+<!-- Capture (0,0,1600,900), caméra (1600,0,320,400) et chat (1600,400,320,680) posés par OBS. -->
+<div class="fond carton"></div>
+<div class="glissiere" style="left:0;top:900px;width:1600px;height:180px"><div class="disque" style="--d:760px;left:830px;top:26px"></div></div>
+<div class="zone" style="left:0;top:0;width:1600px;height:900px;box-shadow:none"></div><div class="zone" style="left:1600px;top:0;width:320px;height:400px;box-shadow:none"></div>
+<div class="obi" style="left:1600px;top:400px;width:320px;box-shadow:none"></div>
+<div class="bas pose" style="left:36px;top:930px;width:900px"><div class="texte">En montage, en direct</div><div class="sous" style="margin-top:8px;white-space:nowrap;font-size:66px" data-live="titre" data-defaut="On monte un épisode"></div></div>
 </div></body></html>

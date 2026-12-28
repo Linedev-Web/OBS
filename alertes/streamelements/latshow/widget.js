@@ -36,7 +36,7 @@ const TITRES_DEV = { tip: 'Pour le café !' };
 const NOM_BULLE_MAX = 14;      // au-delà, la bulle ne cite pas le pseudo (elle tiendrait sur trois lignes)
 const ANONYME = 'Quelqu’un';
 // Polices chargées dès l'ouverture : sinon la première alerte attend Google Fonts, texte invisible (display=block).
-const POLICES = ['800 84px "Bricolage Grotesque"', '500 34px "Bricolage Grotesque"', '400 26px "Bricolage Grotesque"', '700 32px "Kalam"'];
+const POLICES = ['400 84px "Caprasimo"', '500 26px "Libre Franklin"', '600 32px "Libre Franklin"', '700 13px "Libre Franklin"', '800 25px "Libre Franklin"'];
 const PSEUDO_MAX = 25;          // caractères ; au-delà, coupé avec « … »
 const FILTRE_DELAI_MS = 800;    // le filtre de grossièretés de StreamElements ne doit jamais bloquer la file
 const CHEERMOTES = /(^|\s)(cheer|biblethump|cheerwhal|corgo|uni|showlove|party|seemsgood|pride|kappa|frankerz|heyguys|dansgame|elegiggle|trihard|kreygasm|4head|swiftrage|notlikethis|failfish|vohiyo|pjsalt|mrdestructoid|bday|ripcheer|shamrock|streamlabs|muxy|doodlecheer|anon)\d+(?=\s|$)/gi;
@@ -358,8 +358,8 @@ function choisirBulle(alerte) {
   return typo(choix[Math.floor(Math.random() * choix.length)]).replace('{nom}', nom);
 }
 
-// Espace fine insécable avant « ! ? ; : » (le « ! » ne part jamais seul à la ligne). Nos textes seulement, pas ceux des spectateurs.
-function typo(texte) { return String(texte).replace(/ ([!?;:])/g, ' $1'); }
+// Espace fine insécable avant « ! ? ; : » (le « ! » ne part jamais seul à la ligne) ; « installe-toi » ne se coupe pas au tiret. Nos textes seulement, pas ceux des spectateurs.
+function typo(texte) { return String(texte).replace(/ ([!?;:])/g, ' $1').replace(/-(?=\p{L})/gu, '-\u2060'); }
 
 // « : 5,00 € » (dons, Super Chat, bits) se lit sous le pseudo : « t’offre 5,00 € ».
 function texteDetail(detail) {

@@ -116,12 +116,22 @@ function pageSeance(seance) {
   const [aCote, enDessous] = sc.vr ? [scene(m, sc.vr), scene(m, sc.secondaire)] : [scene(m, sc.secondaire), charger(m, seance)];
   return {
     '0,0': retour(m), '1,0': scene(m, sc.demarrage), '2,0': scene(m, sc.principal), '3,0': aCote, '4,0': scene(m, sc.discussion),
-    '0,1': enDessous, '1,1': scene(m, sc.pause), '2,1': scene(m, sc['pause-bebe']), '3,1': scene(m, sc.souci), '4,1': scene(m, sc.fin),
+    '0,1': enDessous, '1,1': scene(m, sc.pause), '2,1': scene(m, sc['pause-bebe']), '3,1': scene(m, sc.souci),
+    '4,1': sc['fin-jeu'] ? dossier(m, `dossier-fins-${m}`, 'Fin', PAGES.fins, '2 choix') : scene(m, sc.fin),
     '0,2': muet(m, 'micro', 'Micro', 'Micro', 'Micro\ncoupé'), '1,2': muet(m, seance.id === 'gaming' ? 'son-jeu' : 'son', son[0], son[1], son[2]), // une image chacun : le gaming affichait « Son du PC »
     '2,2': action('com.elgato.obsstudio.replaybuffer.save', 'Replay Buffer Save', OBS, { isInMultiAction: false }, [icone(`garder-${m}`, { m, t: 'Garder\n60 s', f: 'losange', p: 'moment fort', c: 'direct' })]),
     '3,2': enregistrer(m),
     '4,2': direct(m),
   };
+}
+
+// Dossier « Fin » du gaming (2026-12-28, demande du client : « une fin en jeu », en plus de l'autre) : les quinze touches
+// de la page étaient prises. Le micro, le son du jeu, l'enregistrement et le live y sont à la même place que sur la page.
+function pageFins(seance) {
+  const m = seance.marque;
+  const page = pageSeance(seance);
+  const sc = Object.fromEntries(seance.scenes.map((s) => [s.id, s]));
+  return { '0,0': retour(m), '1,0': scene(m, sc.fin), '2,0': scene(m, sc['fin-jeu']), '0,2': page['0,2'], '1,2': page['1,2'], '3,2': page['3,2'], '4,2': page['4,2'] };
 }
 
 // Page « Roblox » (2026-11-03) : Création de jeu (2026-11-05) et ses deux écrans en haut, puis le jeu, la page web, les
@@ -151,7 +161,7 @@ function pagePlateau(plateau) {
   };
 }
 
-const PAGES = { racine: uuidDe('racine'), gaming: uuidDe('gaming'), montage: uuidDe('montage'), dev: uuidDe('dev'), roblox: uuidDe('roblox'), plateau: uuidDe('plateau'), enfant: uuidDe('enfant'), sites: uuidDe('sites') };
+const PAGES = { racine: uuidDe('racine'), gaming: uuidDe('gaming'), montage: uuidDe('montage'), dev: uuidDe('dev'), roblox: uuidDe('roblox'), plateau: uuidDe('plateau'), enfant: uuidDe('enfant'), fins: uuidDe('fins'), sites: uuidDe('sites') };
 // Dossier « Jeu » (score et bannière du jeu) : posé hors de ce script le 2026-10-30, sa page n'est pas réécrite ici.
 const PAGE_SCORE = 'D639557F-51F6-4AC8-BE52-3ADBF658F194';
 function construire() {
@@ -182,6 +192,8 @@ function construire() {
   };
   pages[PAGES.enfant] = pageEnfant();
   for (const s of conf.seances) pages[PAGES[s.id]] = s.ecrans ? pageRoblox(s) : pageSeance(s);
+  const avecFins = conf.seances.find((s) => s.scenes.some((x) => x.id === 'fin-jeu'));
+  if (avecFins) pages[PAGES.fins] = pageFins(avecFins);
   if (conf.plateau) pages[PAGES.plateau] = pagePlateau(conf.plateau);
   return pages;
 }

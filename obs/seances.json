@@ -38,7 +38,8 @@
           "overlay": "latshow/demarrage.html",
           "musique": "latshow/demarrage",
           "chat": true,
-          "role": "Écran d'attente avec compte à rebours (5 min, repart à chaque affichage)."
+          "micro_coupe": true,
+          "role": "Écran d'attente avec compte à rebours (5 min, repart à chaque affichage). Micro coupé : seulement la musique."
         },
         {
           "id": "principal",
@@ -112,6 +113,16 @@
           "musique": "latshow/fin",
           "camera": "fin",
           "role": "Merci, prochain live, raid."
+        },
+        {
+          "id": "fin-jeu",
+          "nom": "Fin en jeu",
+          "touche": "Ctrl+Alt+F12",
+          "overlay": "latshow/fin-jeu.html",
+          "capture": "jeu",
+          "camera": "fin-jeu",
+          "vue": "fin-jeu",
+          "role": "Le jeu continue derrière, avec ta caméra et la voix de tes potes ; le générique passe en bas."
         }
       ]
     },
@@ -132,6 +143,7 @@
           "overlay": "latshow/demarrage.html",
           "musique": "latshow/demarrage",
           "chat": true,
+          "micro_coupe": true,
           "role": "Écran d'attente avec compte à rebours."
         },
         {
@@ -218,6 +230,7 @@
           "overlay": "linedev/demarrage.html",
           "musique": "linedev/demarrage",
           "chat": true,
+          "micro_coupe": true,
           "role": "Écran d'attente : sujet du cours et compte à rebours."
         },
         {
@@ -312,6 +325,7 @@
           "overlay": "latshow/demarrage.html",
           "musique": "roblox/demarrage",
           "chat": true,
+          "micro_coupe": true,
           "role": "Écran d'attente avec compte à rebours."
         },
         {
@@ -448,6 +462,7 @@
         216
       ],
       "camera.vr": [1376, 764, 512, 288],
+      "camera.fin-jeu": [1376, 764, 512, 288],
       "camera.grande": [
         64,
         152,

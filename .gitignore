@@ -28,6 +28,7 @@ __pycache__/
 !sauvegarde/**
 !overlays/commun/polices/*
 !overlays/vinyle/polices/*
+!alertes/streamelements/images/*.webp
 !transitions/medias/*.woff2
 !transitions/medias/*.ttf
 
@@ -52,3 +53,6 @@ obs/soutiens.log*
 # Anciennes transitions et aperçus de l'habillage vinyle (2026-12-28)
 transitions/_archives/
 overlays/vinyle/_apercu/
+# Musiques fabriquées avant d'être posées, vidéo d'écoute des alertes (2026-12-28)
+musique/_lofi/
+alertes/_apercu/

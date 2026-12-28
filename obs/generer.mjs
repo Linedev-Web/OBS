@@ -4,8 +4,9 @@
 //   node obs/generer.mjs --ecrire   écrit Live_Gaming.json, Live_Montage.json, Live_Dev.json, Live_Roblox.json et Plateau.json (tournage)
 //                                   dans %APPDATA%\obs-studio\basic\scenes\ (ancienne version sauvegardée à côté)
 //   … --ecrire --seulement roblox   seulement ces collections (identifiants séparés par des virgules)
-//   … --ecrire --ajouter            n'ajoute que les scènes et sources absentes : tout ce que le client a réglé ou ajouté
-//                                   lui-même dans OBS reste tel quel (2026-12-28, scène « Jeu VR »)
+//   … --ecrire --ajouter            n'ajoute que les scènes et sources absentes, et remet au goût du jour l'habillage
+//                                   (transition, style du chat, micro absent des scènes « micro_coupe ») : tout ce que le
+//                                   client a réglé ou ajouté lui-même dans OBS reste tel quel (2026-12-28)
 //
 // Les réglages des périphériques (caméra MX Brio et sa correction couleur, micro FIFINE, jeu, fenêtre, Discord, chat)
 // sont repris de la collection de référence (Plateau, celle où la caméra a été réglée) : on ne les réinvente pas.
@@ -63,11 +64,12 @@ const PISTES = {
 // Périphériques choisis dans la régie (obs/peripheriques.json, écrit par obs/regie.mjs) : ils priment sur la référence.
 const PERIPHERIQUES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ICI, 'peripheriques.json'), 'utf8')); } catch { return {}; } })();
 
-// Transition de scène « Coup de moustache » (habillage « papa », 2026-11-08 ; avant : « Tuiles 3D ») : vidéo transparente
-// rendue par transitions/rendre.mjs, une par univers. OBS change de scène à 620 ms, quand la moustache couvre tout l'écran
-// (opaque de 533 à 867 ms). Son du whoosh dans le live et dans le casque (2) ; décodage logiciel (le décodage matériel du
-// VP9 perd la transparence).
-const TRANSITION = 'Coup de moustache';
+// Transition de scène « Le disque » (habillage « vinyle », 2026-12-28) : vidéo transparente rendue par
+// transitions/rendre_disque.mjs, une par univers. OBS change de scène à 620 ms, quand le disque couvre tout l'écran (opaque
+// de 400 à 930 ms). Son du diamant dans le live et dans le casque (2) ; décodage logiciel (le décodage matériel du VP9 perd
+// la transparence).
+const TRANSITION = 'Le disque';
+const ANCIENNES_TRANSITIONS = ['Coup de moustache', 'Tuiles 3D'];
 // L'univers d'une séance (ambiance des écrans, transition, chat) : le montage est un live Latshow, comme le gaming.
 const UNIVERS = { gaming: 'gaming', montage: 'gaming', dev: 'dev', roblox: 'roblox' };
 const universDe = (seance) => {
@@ -77,7 +79,7 @@ const universDe = (seance) => {
 };
 const transition = (seance) => ({
   name: TRANSITION, id: 'obs_stinger_transition',
-  settings: { path: `${TRANSITIONS}/transition_${universDe(seance)}_papa.webm`, tp_type: 0, transition_point: 620,
+  settings: { path: `${TRANSITIONS}/transition_${universDe(seance)}_vinyle.webm`, tp_type: 0, transition_point: 620,
     audio_monitoring: 2, audio_fade_style: 1, hw_decode: false, preload: false },
 });
 
@@ -362,6 +364,7 @@ function construireVertical(seance, com, canevas) {
     // « pile-vr » : la même disposition que « pile », avec la vue du casque à la place de la capture du jeu.
     const enVr = vue === 'pile-vr';
     const disposition = enVr ? 'pile' : vue;
+    const enPile = disposition === 'pile' || vue === 'fin-jeu'; // Fin en jeu : mêmes places, le générique à la place du bandeau
     const capture = enVr ? com['ecran:vr'] : com.capture;
     const reflet = enVr ? refletVr : refletJeu;
     const ov = overlayVertical(seance, disposition, sc.nom);
@@ -373,7 +376,7 @@ function construireVertical(seance, com, canevas) {
     if (vue === 'discussion') { ajouter(com.camera, cadres['camera.discussion'], 'exterieur'); ajouter(ov, plein, 'etirer'); }
     else {
       ajouter(ov, plein, 'etirer');
-      if (disposition === 'pile') {
+      if (enPile) {
         // Le reflet est agrandi en bicubique (sans filtre, le flou garde des marches d'escalier).
         if (reflet) items.push({ ...element(reflet, ++n, VERT.reflet.cadre, 'etirer', { k: 1, canevas: [VW, VH] }), scale_filter: 'bicubic' });
         ajouter(com.camera, cadres['camera.pile'], 'exterieur');
@@ -420,7 +423,7 @@ function construire(seance, canevasVertical) {
     const ajouter = (src, rect, aj) => items.push(element(src, ++n, rect, aj));
     const ov = sc.overlay ? overlay(seance, sc) : null;
     if (ov) sources.push(ov);
-    const pleinEcran = sc.capture && (!sc.camera || sc.camera === 'coin' || sc.camera === 'vr');
+    const pleinEcran = sc.capture && (!sc.camera || ['coin', 'vr', 'fin-jeu'].includes(sc.camera));
     const capture = com[`ecran:${sc.capture}`] ?? com.capture; // un écran précis (live Roblox, casque VR), sinon la capture de la séance
     // Ordre de bas en haut : capture plein écran puis habillage par-dessus ; sinon habillage en fond puis la capture cadrée.
     if (pleinEcran) { ajouter(capture, rectCapture(cadres, sc), 'interieur'); if (ov) ajouter(ov); }
@@ -431,7 +434,8 @@ function construire(seance, canevasVertical) {
     // Son : le micro n'est présent que là où l'on parle (Pause, Pause bébé, Souci technique le coupent d'office).
     if (!sc.micro_coupe) ajouter(com.micro);
     // Discord là où l'on joue, répond ou dit au revoir (Fin : demande du client, 2026-11-07).
-    if (com.discord && (sc.capture || sc.ecrans || ['discussion', 'fin'].includes(sc.id))) ajouter(com.discord);
+    // Pas dans une scène au micro coupé : on n'y entend que la musique (Démarrage, pauses, souci ; 2026-12-28).
+    if (com.discord && !sc.micro_coupe && (sc.capture || sc.ecrans || ['discussion', 'fin'].includes(sc.id))) ajouter(com.discord);
     if (sc.capture === 'vr') ajouter(com.sonVr);
     if (sc.musique) {
       if (!musiques.has(sc.musique)) { const m = musique(sc.musique); musiques.set(sc.musique, m); sources.push(m); }
@@ -524,9 +528,40 @@ function construirePlateau(plateau) {
   };
 }
 
+// L'habillage d'une collection gardée : la transition, le style et la police du chat, et le micro retiré des scènes où il est
+// coupé. Rien d'autre ne bouge ; une collection déjà à jour ne donne rien à faire.
+function rhabiller(actuelle, neuve, seance) {
+  const faits = [];
+  const reglages = {};
+  const [voulue] = neuve.transitions;
+  const la = (actuelle.transitions ?? []).find((t) => t.name === TRANSITION);
+  if (voulue && la?.settings.path !== voulue.settings.path) {
+    const vieilles = [TRANSITION, ...ANCIENNES_TRANSITIONS];
+    reglages.transitions = [voulue, ...(actuelle.transitions ?? []).filter((t) => !vieilles.includes(t.name))];
+    if (vieilles.includes(actuelle.current_transition)) reglages.current_transition = TRANSITION;
+    faits.push(`transition « ${TRANSITION} »`);
+  }
+  for (const s of actuelle.sources.filter((x) => Object.values(NOMS_CHAT).includes(x.name))) {
+    const n = neuve.sources.find((x) => x.name === s.name);
+    if (!n || n.settings.css === s.settings.css) continue;
+    s.settings.css = n.settings.css;
+    s.settings.url = adresseChat(s.settings.url, seance.marque);
+    faits.push(`style de « ${s.name} »`);
+  }
+  for (const sc of (seance.scenes ?? []).filter((x) => x.micro_coupe)) {
+    const scene = actuelle.sources.find((s) => s.id === 'scene' && s.name === sc.nom);
+    const micro = scene?.settings.items.find((it) => it.name === 'Micro');
+    if (!micro) continue;
+    scene.settings.items = scene.settings.items.filter((it) => it !== micro);
+    delete scene.hotkeys?.[`libobs.show_scene_item.${micro.id}`]; delete scene.hotkeys?.[`libobs.hide_scene_item.${micro.id}`];
+    faits.push(`micro retiré de « ${sc.nom} »`);
+  }
+  return { faits, reglages };
+}
+
 // --ajouter : la collection du disque, plus les scènes, sources et scripts que le générateur y ajouterait. Une source est
 // reconnue à son nom ; les nouvelles scènes pointent vers les sources déjà là (leurs identifiants remplacent les neufs).
-function greffer(actuelle, neuve) {
+function greffer(actuelle, neuve, seance) {
   const presentes = new Map(actuelle.sources.map((s) => [s.name, s]));
   const ajouts = neuve.sources.filter((s) => !presentes.has(s.name));
   const uuid = new Map(neuve.sources.map((s) => [s.uuid, presentes.get(s.name)?.uuid ?? s.uuid]));
@@ -542,9 +577,22 @@ function greffer(actuelle, neuve) {
     const avant = neuve.scene_order.slice(0, i).map((s) => s.name).findLast((n) => ordre.includes(n));
     ordre.splice(avant ? ordre.indexOf(avant) + 1 : 0, 0, name);
   });
+  const habillage = rhabiller(actuelle, neuve, seance);
+  // Fin en jeu : une capture que le client a ajoutée lui-même dans « Jeu » (une fenêtre, un second écran…) y est reprise.
+  const finJeu = ajouts.find((s) => s.name === seance.scenes?.find((x) => x.id === 'fin-jeu')?.nom);
+  if (finJeu) {
+    const connues = new Set(neuve.sources.map((s) => s.name));
+    const siennes = presentes.get(seance.scenes.find((x) => x.id === 'principal').nom).settings.items.filter((it) => !connues.has(it.name));
+    for (const it of siennes) {
+      const id = ++finJeu.settings.id_counter;
+      finJeu.settings.items.splice(1, 0, { ...structuredClone(it), id });
+      finJeu.hotkeys[`libobs.show_scene_item.${id}`] = []; finJeu.hotkeys[`libobs.hide_scene_item.${id}`] = [];
+      habillage.faits.push(`« ${it.name} » reprise dans ${finJeu.name}`);
+    }
+  }
   const scripts = actuelle.modules?.['scripts-tool'] ?? [];
-  const scriptsNeufs = neuve.modules['scripts-tool'].filter((s) => !scripts.some((a) => a.path === s.path));
-  return { ajouts: ajouts.map((s) => s.name), collection: { ...actuelle, scene_order: ordre.map((name) => ({ name })), sources: [...actuelle.sources, ...ajouts],
+  const scriptsNeufs = (neuve.modules['scripts-tool'] ?? []).filter((s) => !scripts.some((a) => a.path === s.path));
+  return { ajouts: [...ajouts.map((s) => s.name), ...habillage.faits], collection: { ...actuelle, ...habillage.reglages, scene_order: ordre.map((name) => ({ name })), sources: [...actuelle.sources, ...ajouts],
     modules: { ...actuelle.modules, 'scripts-tool': [...scripts, ...scriptsNeufs] } } };
 }
 
@@ -575,8 +623,8 @@ for (const { seance, fabriquer } of collections) {
   const fichier = path.join(SCENES_OBS, FICHIERS[seance.id]);
   let col = fabriquer(fichier);
   if (AJOUTER && fs.existsSync(fichier)) {
-    const g = greffer(JSON.parse(fs.readFileSync(fichier, 'utf8')), col);
-    console.log(`${FICHIERS[seance.id]} : ${g.ajouts.length ? `à ajouter : ${g.ajouts.join(' | ')}` : 'rien à ajouter'}`);
+    const g = greffer(JSON.parse(fs.readFileSync(fichier, 'utf8')), col, seance);
+    console.log(`${FICHIERS[seance.id]} : ${g.ajouts.length ? `à faire : ${g.ajouts.join(' | ')}` : 'rien à ajouter'}`);
     if (!g.ajouts.length) continue;
     col = g.collection;
   }

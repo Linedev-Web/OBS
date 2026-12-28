@@ -39,6 +39,7 @@
       'enfant-texte': 'Je reviens vite. Garde-moi ma place au chaud.',
       'fin-mot': 'Merci d’être passé.',
       'fin-titre': { soir: 'Bonne nuit\ntout le monde', jour: 'Merci,\nà très vite' },
+      'fin-jeu-titre': { soir: 'Bonne nuit tout le monde', jour: 'Merci, à très vite' },
       'fin-texte': { soir: 'Moi, je file me coucher : demain, réveil à 7 h.', jour: 'Je retourne à ma journée de papa.' },
       'fin-prochain': 'Prochain live',
       'pied': 'Un follow, ça me fait vraiment plaisir',

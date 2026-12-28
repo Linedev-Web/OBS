@@ -1,0 +1,65 @@
+{
+  "_note": "Sons lofi des alertes (2026-12-28, le client : « des musiques d'alerte cool, genre lofi, en mode chill ») : quel son joue pour chaque type d'alerte du moteur (widget.js, champ son_<type>). Fichiers dans lofi\\ (fabriqués par composer_sons_lofi.py, morceaux et coupes dans son catalogue.json). Lu par alertes\\tiktok\\generer.mjs (pages TikTok locales) et alertes\\streamelements\\poser-sons.mjs (widgets StreamElements : adresses du CDN dans « cdn »).",
+  "dossier": "lofi",
+  "streamelements": {
+    "latshow": {
+      "follow": "follow",
+      "abonne": "yt-abonne",
+      "sub": "abonnement",
+      "resub": "resub",
+      "gift": "gift",
+      "membre": "yt-membre",
+      "tip": "don",
+      "superchat": "superchat",
+      "cheer": "bits",
+      "raid": "raid"
+    },
+    "linedev": {
+      "follow": "",
+      "abonne": "linedev-abonne",
+      "sub": "",
+      "resub": "",
+      "gift": "linedev-membre",
+      "membre": "linedev-membre",
+      "tip": "linedev-tip",
+      "superchat": "linedev-superchat",
+      "cheer": "",
+      "raid": ""
+    }
+  },
+  "tiktok": {
+    "latshow": {
+      "follow": "follow",
+      "sub": "abonnement",
+      "resub": "resub",
+      "tip": "don",
+      "raid": "superchat",
+      "cheer": "bits"
+    },
+    "linedev": {
+      "follow": "linedev-abonne",
+      "sub": "linedev-membre",
+      "resub": "linedev-membre",
+      "tip": "linedev-tip",
+      "raid": "linedev-superchat",
+      "cheer": "bits"
+    }
+  },
+  "_note_tiktok": "TikTok n'a pas de raid : le moteur y prend le type « raid » pour un gros cadeau (1 000 diamants et plus), d'où le son du Super Chat ; « cheer » y sert aux paliers de likes.",
+  "cdn": {
+    "follow": "https://cdn.streamelements.com/uploads/01mayn0j1wf35qe0xqas2yfty4.mp3",
+    "yt-abonne": "https://cdn.streamelements.com/uploads/01mayn0vpvjazsqg2xqdrh1gbm.mp3",
+    "bits": "https://cdn.streamelements.com/uploads/01mayn0vqh0es8qm7yeazdanz6.mp3",
+    "abonnement": "https://cdn.streamelements.com/uploads/01mayn0vqpbrpeskenz2rbgpn7.mp3",
+    "resub": "https://cdn.streamelements.com/uploads/01mayn0vrmpa25qxpxc4c5dgc5.mp3",
+    "linedev-abonne": "https://cdn.streamelements.com/uploads/01mayn0vrgy7ftya2pk87k26bv.mp3",
+    "linedev-membre": "https://cdn.streamelements.com/uploads/01mayn0vrx8j0wc05cb9ymxhmv.mp3",
+    "don": "https://cdn.streamelements.com/uploads/01mayn0vs99aahwev2cxhnqgg1.mp3",
+    "linedev-superchat": "https://cdn.streamelements.com/uploads/01mayn0vs4a073j05tnrzsb0wk.mp3",
+    "linedev-tip": "https://cdn.streamelements.com/uploads/01mayn0vsww6tm0pwb4rna7mmz.mp3",
+    "gift": "https://cdn.streamelements.com/uploads/01mayn0vtb8mkrx7bnfptv1n83.mp3",
+    "yt-membre": "https://cdn.streamelements.com/uploads/01mayn0vte0s8wq4hw378yjce7.mp3",
+    "superchat": "https://cdn.streamelements.com/uploads/01mayn0vtqze1a7gy1q087ta6w.mp3",
+    "raid": "https://cdn.streamelements.com/uploads/01mayn0vv190x78fydym2ybwna.mp3"
+  }
+}

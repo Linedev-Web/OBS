@@ -1,103 +1,45 @@
 <!doctype html><html lang="fr" data-format="vertical"><head><meta charset="utf-8"><title>Vertical</title>
-<!-- Image verticale TikTok (1080 × 1920), Latshow (gaming, montage, Roblox) : une page, une vue par scène (--vue posée par
-     obs/generer.mjs). TikTok affiche le nom et les spectateurs en haut (~150 px), les commentaires en bas (dès ~1300 px) :
-     le texte important reste entre les deux. Habillage « papa » (2026-11-08) : photo tirée au hasard sous un voile sombre
-     (les commentaires de TikTok sont écrits en blanc), les textes de commun/papa.js. -->
-<link rel="stylesheet" href="latshow.css"><link rel="stylesheet" href="banniere-jeu.css"><script src="../fonds.js"></script><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/jeu.js"></script><script src="../commun/papa.js"></script>
-<style>
-.v-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--voile),.6) 0%,rgba(var(--voile),.86) 26%,rgba(var(--voile),.9) 64%,rgba(var(--voile),.97) 100%)}
-.v-centre{position:absolute;left:80px;right:80px;top:520px;text-align:center}
-.v-centre .titre{font-size:96px}
-.v-centre .texte{font-size:38px;margin:30px auto 0;max-width:900px}
-.v-centre .ligne-compte{flex-direction:column;gap:28px;margin-top:44px}
-.v-centre .compte{font-size:170px}
-.v-centre .depuis{margin-top:36px;font-size:28px}
-.v-centre .conseil{margin:52px auto 0}
-.v-centre .petit{font-size:28px}
-.v-centre + .note{left:180px;top:910px;width:720px}
-.v-depuis{position:absolute;left:0;right:0;top:1190px;text-align:center;font-size:28px}
-/* Bandeau des soutiens entre la caméra et le jeu : écrit à la main, sur la couleur du cadre. */
-.bandeau{position:absolute;left:0;right:0;height:60px;display:flex;align-items:center;gap:16px;padding:0 40px;background:var(--cadre);color:var(--cadre-texte);font-family:'Kalam',cursive}
-.bandeau .soutiens-titre{font:700 26px/1 'Kalam';color:var(--cadre-texte)}
-.bandeau [data-soutiens]{flex:1;min-width:0;height:100%;font:400 28px/1 'Kalam';color:var(--cadre-texte)}
-.bandeau:has(.soutiens-vide) .soutiens-titre{display:none}
-.v-marque{position:absolute;left:0;right:0;text-align:center;font:800 54px/1 'Bricolage Titre'}
-.etiquette-vue{position:absolute;right:32px;top:170px;padding:14px 20px;border-radius:12px;background:var(--panneau);font:700 26px/1 'Bricolage'}
-.v-fin{position:absolute;left:80px;right:80px;top:740px}
-.v-fin .titre{font-size:64px}
-.v-fin .liste-merci{margin-top:30px}
-.v-fin .liste-merci [data-soutiens]{height:110px;font-size:30px}
-.v-fin .prochain{margin-top:30px}
-.v-fin .prochain div{font-size:34px}
-.v-fin .aussi{margin-top:20px;font:400 26px/1.3 'Bricolage';color:var(--texte-2)}
-.v-fin .aussi b{color:var(--texte)}
-</style></head><body><div id="scene">
+<link rel="stylesheet" href="../vinyle/vinyle.css"><link rel="stylesheet" href="banniere-jeu.css"><script src="../commun/jeu.js"></script><style>
+:root{--nuit:#14110E;--cyan:#D9A33B;--j-police:"Caprasimo";--j-graisse:400;--texte:#F3E9D7}
+.titre{left:64px;font-size:148px}.bas.pose{left:70px;width:940px}.gros{font-size:230px}
+.bandeau{position:absolute;left:0;right:0;height:60px;padding:0 40px}.bandeau.sous-banniere [data-soutiens]{font-size:21px}.bandeau.sous-banniere .soutiens-titre{font-size:24px}
+</style><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/papa.js"></script><script src="../commun/bannieres.js"></script><script src="../vinyle/vinyle.js"></script></head><body><div id="scene">
+<!-- Image TikTok (1080 × 1920) : une page, une vue par scène (--vue, obs/generer.mjs). Le nom et les spectateurs occupent le haut
+     (150 px), les commentaires le bas (dès 1300 px) : tout ce qui se lit tient entre les deux. -->
+<section data-vues="demarrage pause pause-bebe souci fin pile pile-vr plein creation fin-jeu"><div class="fond carton"></div></section>
+<section data-vues="demarrage"><div class="boucle" data-boucle="demarrage" data-place="left:-1690px;top:0;width:3413px;height:1920px"></div>
+<div class="titre" style="top:206px" data-texte="demarrage-titre"></div>
+<div class="bas pose" style="top:1010px"><div class="gros" data-compte data-fini="J’arrive" style="margin-left:-6px">05:00</div><div class="texte" style="margin-top:34px" data-si><span data-texte="ce-soir">Ce soir :</span> <b class="teinte" data-live="titre"></b></div><div class="petit" style="margin-top:8px" data-coucher hidden>Jusqu’à <b data-coucher-heure></b><span data-texte="coucher-suite"></span></div></div></section>
 
-<section data-vues="demarrage pause pause-bebe souci fin pile plein creation"><div class="fond"></div></section>
-<section data-vues="demarrage"><div class="photo" data-photo="demarrage"></div></section>
-<section data-vues="pause souci"><div class="photo" data-photo="pause"></div></section>
-<section data-vues="pause-bebe"><div class="photo" data-photo="pause-enfant"></div></section>
-<section data-vues="fin"><div class="photo" data-photo="fin"></div></section>
-<section data-vues="demarrage pause pause-bebe souci fin"><div class="v-voile"></div></section>
+<section data-vues="pause"><div class="boucle" data-boucle="pause" data-place="left:-1230px;top:0;width:3413px;height:1920px;filter:brightness(.54) saturate(1.2)"></div>
+<div class="titre" style="top:1010px">Pause café</div>
+<div class="bas pose" style="top:1180px"><div class="texte">Je reviens dans cinq minutes.</div><div class="petit" style="margin-top:12px">En pause depuis <b data-depuis>00:00</b></div></div></section>
 
-<section data-vues="demarrage"><div class="v-centre">
-  <div class="mot" data-texte="demarrage-mot"></div>
-  <div class="titre" data-texte="demarrage-titre"></div>
-  <div class="texte" data-si><span data-texte="ce-soir">Ce soir :</span> <b data-live="titre"></b></div>
-  <div class="ligne-compte"><div class="compte" data-compte data-fini="J’arrive">05:00</div></div>
-  <div class="petit" data-coucher hidden>Jusqu’à <b data-coucher-heure></b><span data-texte="coucher-suite"> environ. Après, dodo.</span></div>
-</div></section>
+<section data-vues="pause-bebe"><div class="fond" style="background:#020101"></div><div class="boucle" data-boucle="pause-enfant" data-place="left:-330px;top:470px;width:1740px;height:979px"></div>
+<div class="titre" style="top:206px">Pause papa</div><div class="bas pose texte" style="top:388px" data-texte="enfant-texte"></div>
+<div class="bas pose texte" style="top:1330px">À la radio : <b class="teinte" data-statut>mission papa en cours</b></div></section>
 
-<section data-vues="pause"><div class="v-centre">
-  <div class="mot" data-texte="pause-mot"></div>
-  <div class="titre">Pause café</div>
-  <div class="texte" data-texte="pause-texte"></div>
-  <div class="depuis">En pause depuis <b data-depuis>00:00</b></div>
-  <div class="conseil"><small>Le conseil du papa</small><p data-conseil></p></div>
-</div></section>
+<section data-vues="souci"><div class="boucle" data-boucle="souci" data-saute data-place="left:-2060px;top:0;width:3413px;height:1920px;filter:brightness(.72)"></div>
+<div class="titre" style="top:206px;font-size:180px">Le disque<br>saute</div><div class="bas pose texte" style="top:560px">Le PC fait des siennes.<br>Je règle ça, ne bouge pas.</div></section>
 
-<section data-vues="pause-bebe"><div class="v-centre">
-  <div class="mot">Le petit m’appelle.</div>
-  <div class="titre">Pause papa</div>
-  <div class="texte" data-texte="enfant-texte"></div>
-</div><div class="note"><small>En ce moment :</small><b data-statut>mission papa en cours</b></div>
-<div class="depuis v-depuis">En pause depuis <b data-depuis>00:00</b></div></section>
+<!-- Fin : la caméra occupe le haut (0–700 px, posée par OBS). -->
+<section data-vues="fin"><div class="boucle crepuscule" data-boucle="fin" data-place="left:-900px;top:420px;width:2667px;height:1500px"></div>
+<div class="titre" style="top:750px;font-size:120px" data-texte="fin-titre"></div>
+<div class="bas pose credit" style="top:1010px"><h3>Merci à vous</h3><div data-soutiens="liste" data-vide="Un follow : ton pseudo s’écrit ici au prochain live." style="height:104px"></div>
+<div style="margin-top:22px">Aussi en live sur <b>Twitch</b> latshow et <b>YouTube</b> @Latshow-y</div></div></section>
 
-<section data-vues="souci"><div class="v-centre">
-  <div class="mot">Même les papas ont des bugs.</div>
-  <div class="titre">Petit souci</div>
-  <div class="texte">Le PC fait des siennes. Je règle ça, ne bouge pas.</div>
-  <div class="depuis">Depuis <b data-depuis>00:00</b></div>
-</div></section>
-
-<!-- Fin : la caméra occupe le haut (0–700 px, posée par OBS) ; dessous, merci et soutiens du live, avant les commentaires. -->
-<section data-vues="fin"><div class="v-fin">
-  <div class="mot" data-texte="fin-mot"></div>
-  <div class="titre" data-texte="fin-titre"></div>
-  <div class="liste-merci"><span class="etiquette">Merci à vous</span><div data-soutiens="liste" data-vide="Un follow, un abonnement : ton pseudo s’écrit ici au prochain live."></div></div>
-  <div class="prochain"><span class="etiquette" data-texte="fin-prochain">Prochain live</span><div data-live="prochain" data-defaut="Suis la chaîne pour ne pas le rater."></div></div>
-  <div class="aussi">Aussi en live sur <b>Twitch</b> latshow et <b>YouTube</b> @Latshow-y</div>
-</div></section>
-
-<!-- Caméra en haut (0–540), jeu ou fenêtre dessous (672–1410), posés par OBS ; entre les deux, la bannière du jeu
-     (banniere-jeu.css, 2026-10-30) puis les soutiens du live. -->
-<section data-vues="pile"><div class="banniere" data-jeu-entree>
+<!-- Caméra (0–540), bannière du jeu (540–632, banniere-jeu.css), soutiens (632–672), jeu (672–1410). -->
+<section data-vues="pile pile-vr"><div class="disque" style="--d:1240px;left:-80px;top:1010px"></div><div class="banniere" data-jeu-entree>
   <div class="b-pan"><div class="b-symbole"></div></div>
   <div class="b-titre"><span class="b-nom" data-jeu-nom></span><span class="b-nom-image"></span></div>
   <div class="b-score"><span class="b-cote moi"><small>Moi</small><b data-score="moi"></b></span><span class="b-tiret">–</span><span class="b-cote adv"><b data-score="adv"></b><small>Adv.</small></span></div>
-  <div class="b-detail" data-jeu-detail></div>
-</div>
-<div class="bandeau sous-banniere"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div>
-</section>
+  <div class="b-detail" data-jeu-detail></div></div>
+<div class="tranche bandeau sous-banniere carton"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div></section>
 
-<!-- Jeu sans caméra : la marque, les soutiens, puis le jeu entier (16:9, 500–1108 px, posé par OBS). -->
-<section data-vues="plein"><div class="v-marque" style="top:350px">Latshow</div><div class="bandeau" style="top:440px"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div></section>
+<!-- Fin en jeu : mêmes places que « pile » (caméra 0–540, jeu 672–1410) ; le générique entre les deux. -->
+<section data-vues="fin-jeu"><div class="disque" style="--d:1240px;left:-80px;top:1010px"></div><div class="obi-couche pose" style="left:0;top:540px;width:1080px;height:132px;padding:18px 40px;white-space:nowrap"><div class="sous" style="font-size:66px" data-texte="fin-jeu-titre"></div><div class="etape" style="margin-top:4px;font-size:23px">Twitch <b>latshow</b>, YouTube <b>@Latshow-y</b></div></div></section>
 
-<!-- Création de jeu (live Roblox, 2026-11-05) : Roblox Studio en haut (150–758), la caméra au milieu (806–1258), BRYX
-     Forge en bas (1270–1878), posés par OBS ; entre Studio et la caméra, les soutiens du live. -->
-<section data-vues="creation"><div class="bandeau" style="top:758px;height:48px"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div></section>
-
-<!-- Discussion : la caméra en plein écran (posée par OBS) ; juste le mot. -->
-<section data-vues="discussion"><div class="etiquette-vue">On discute</div></section>
-
+<section data-vues="plein"><div class="disque" style="--d:900px;left:90px;top:176px"></div><div class="titre" style="left:0;right:0;text-align:center;top:300px;font-size:104px">Latshow</div><div class="tranche bandeau carton" style="top:440px"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div></section>
+<section data-vues="creation"><div class="tranche bandeau carton" style="top:758px;height:48px"><span class="soutiens-titre">Merci</span><div data-soutiens="defile" data-vide="Un follow, et ton pseudo s’écrit ici"></div></div></section>
+<section data-vues="discussion"><div class="pose sous" style="left:64px;top:190px;font-size:84px;text-shadow:0 3px 16px rgba(0,0,0,.55)">On discute</div></section>
 </div></body></html>

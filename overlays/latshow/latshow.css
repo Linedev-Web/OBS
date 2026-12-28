@@ -1,5 +1,0 @@
-/* Latshow — lives gaming, montage et Roblox, habillage « papa » (validé par le client le 2026-11-08).
-   Tout le style vient de commun/papa.css (ambiance choisie par la séance) ; ici, les anciens noms de couleurs que garde la
-   bannière du jeu de l'image verticale (banniere-jeu.css). Règles : docs/CHARTE_LIVE.md. */
-@import url('../commun/papa.css');
-:root{--nuit:var(--fond);--cyan:var(--accent);--trait:var(--piste)}

@@ -160,61 +160,61 @@
   "son_follow": {
     "type": "sound-input",
     "label": "Jingle — Follow",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2x6t82qwg0hajyf4eaxmn.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0j1wf35qe0xqas2yfty4.mp3",
     "group": "Sons"
   },
   "son_abonne": {
     "type": "sound-input",
     "label": "Jingle — Abonné YouTube",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xhwjskq68e9s2vmy1krz.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vpvjazsqg2xqdrh1gbm.mp3",
     "group": "Sons"
   },
   "son_sub": {
     "type": "sound-input",
     "label": "Jingle — Abonnement",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xgdyjxez3w1ghxzrxdpc.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vqpbrpeskenz2rbgpn7.mp3",
     "group": "Sons"
   },
   "son_resub": {
     "type": "sound-input",
     "label": "Jingle — Réabonnement",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xgnn2wm4zzzqk74ra4tc.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vrmpa25qxpxc4c5dgc5.mp3",
     "group": "Sons"
   },
   "son_gift": {
     "type": "sound-input",
     "label": "Jingle — Cadeau",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xgwxa8zzyeb2957bbrjs.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vtb8mkrx7bnfptv1n83.mp3",
     "group": "Sons"
   },
   "son_membre": {
     "type": "sound-input",
     "label": "Jingle — Membre YouTube",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xj4m2tkyw8vh8jyzzee7.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vte0s8wq4hw378yjce7.mp3",
     "group": "Sons"
   },
   "son_tip": {
     "type": "sound-input",
     "label": "Jingle — Don",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xh4h3ghr0trg59ztq9v2.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vs99aahwev2cxhnqgg1.mp3",
     "group": "Sons"
   },
   "son_superchat": {
     "type": "sound-input",
     "label": "Jingle — Super Chat",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xjc452htt5543fykcjg6.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vtqze1a7gy1q087ta6w.mp3",
     "group": "Sons"
   },
   "son_cheer": {
     "type": "sound-input",
     "label": "Jingle — Bits",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xhcg74w79e2je524bc0d.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vqh0es8qm7yeazdanz6.mp3",
     "group": "Sons"
   },
   "son_raid": {
     "type": "sound-input",
     "label": "Jingle — Raid",
-    "value": "https://cdn.streamelements.com/uploads/01m4b2xhnavf6qa3ym85g251kq.mp3",
+    "value": "https://cdn.streamelements.com/uploads/01mayn0vv190x78fydym2ybwna.mp3",
     "group": "Sons"
   },
   "volume": {

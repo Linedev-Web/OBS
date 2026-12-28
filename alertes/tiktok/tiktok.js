@@ -2,7 +2,7 @@
 // Alertes TikTok (Latshow / linedev) — demande du client, 2026-10-08 : les mêmes alertes que sur Twitch et YouTube,
 // dans l'image verticale envoyée à TikTok. TikFinity (application de bureau) lit le live TikTok et rediffuse chaque
 // événement sur ws://127.0.0.1:21213 ; ce fichier les traduit en alertes et les donne au moteur des alertes
-// StreamElements (../streamelements/latshow/widget.js : même file d'attente, mêmes animations ; sons : ../sons/sons-papa.json).
+// StreamElements (../streamelements/latshow/widget.js : même file d'attente, mêmes animations ; sons : ../sons/sons-alertes.json).
 //
 // Paramètres de la page : ?port=21213 (autre port), ?essai=1 (joue des événements d'exemple, sans TikFinity).
 // Tout texte venu des spectateurs passe par textContent dans le moteur : jamais d'innerHTML.

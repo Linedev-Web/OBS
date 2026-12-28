@@ -1,14 +1,11 @@
 <!doctype html><html lang="fr" data-seance="dev"><head><meta charset="utf-8"><title>Cours</title>
-<link rel="stylesheet" href="linedev.css"><script src="../commun/scene.js"></script><script src="../commun/papa.js"></script></head><body><div id="scene">
-<!-- Capture (0,0,1600,900), caméra (1600,0,320,400) et chat (1600,400,320,500) posés par OBS ; dessous, la bande du
-     cours : le titre, l'étape, l'avancée. Habillage « papa » (2026-11-08). -->
-<div class="fond"></div>
-<div class="zone" style="left:0;top:0;width:1600px;height:900px"></div>
-<div class="zone" style="left:1600px;top:0;width:320px;height:400px"></div>
-<div class="chat-zone" style="left:1600px;top:400px;width:320px;height:500px;border-radius:0"></div>
-<div class="bande">
-  <div style="min-width:0"><div class="mot" style="font-size:30px">Cours en direct</div><div class="cours" data-live="titre" data-defaut="Apprendre le dev, simplement"></div></div>
-  <div style="width:520px;flex:none" data-si><div class="etape">Étape <b data-live="etape_n"></b> : <span data-live="etape_titre"></span></div><div class="prog" data-progression></div></div>
-  <div class="mot-linedev">linedev<span>.fr</span></div>
-</div>
+<link rel="stylesheet" href="../vinyle/vinyle.css"><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/papa.js"></script><script src="../vinyle/vinyle.js"></script></head><body><div id="scene">
+<!-- Capture (0,0,1600,900), caméra (1600,0,320,400) et chat (1600,400,320,500) posés par OBS ; dessous, le sujet du
+     cours et l'avancée. -->
+<div class="fond carton"></div>
+<div class="glissiere" style="left:0;top:900px;width:1920px;height:180px"><div class="disque" style="--d:700px;left:640px;top:34px"></div></div>
+<div class="zone" style="left:0;top:0;width:1600px;height:900px;box-shadow:none"></div><div class="zone" style="left:1600px;top:0;width:320px;height:400px;box-shadow:none"></div>
+<div class="obi" style="left:1600px;top:400px;width:320px;bottom:180px;box-shadow:none"></div>
+<div class="bas pose" style="left:36px;top:924px;width:1230px"><div class="texte" style="font-size:28px">Cours en direct</div><div class="cours" style="margin-top:4px" data-live="titre" data-defaut="Apprendre le dev, simplement"></div></div>
+<div class="bas pose" style="left:1330px;top:930px;width:530px" data-si><div class="etape deux">Étape <b data-live="etape_n"></b> : <span data-live="etape_titre"></span></div><div class="prog" data-progression></div></div>
 </div></body></html>

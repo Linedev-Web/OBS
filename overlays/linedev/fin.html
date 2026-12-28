@@ -1,22 +1,13 @@
 <!doctype html><html lang="fr" data-seance="dev"><head><meta charset="utf-8"><title>Fin</title>
-<link rel="stylesheet" href="linedev.css"><script src="../fonds.js"></script><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/papa.js"></script></head><body><div id="scene">
-<!-- Fin du cours : merci, ce qu'on a vu, prochain cours, soutiens ; la caméra posée par OBS (camera.fin 1240,300,576,324). -->
-<div class="fond"></div><div class="photo" data-photo="fin"></div><div class="voile fin"></div>
-<div class="bloc" style="width:1040px">
-  <div class="mot">Merci d’avoir codé avec moi.</div>
-  <div class="titre">À la prochaine</div>
-  <div class="texte" style="font-size:30px" data-si><span data-texte="ce-soir-vu">Ce soir, on a vu :</span> <b data-live="titre"></b>.</div>
-  <div class="prochain"><span class="etiquette">Prochain cours</span><div data-live="prochain" data-defaut="Abonne-toi pour ne pas le rater."></div></div>
-  <div class="liste-merci"><span class="etiquette">Merci à vous</span><div data-soutiens="liste" data-vide="Abonne-toi : ton pseudo s’écrit ici au prochain cours."></div></div>
-</div>
-<div class="passe" style="left:1234px;top:294px;width:588px;height:336px"></div>
+<link rel="stylesheet" href="../vinyle/vinyle.css"><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/papa.js"></script><script src="../vinyle/vinyle.js"></script></head><body><div id="scene">
+<!-- Caméra posée par OBS (camera.fin 1240,300,576,324). -->
+<div class="fond"></div><div class="boucle crepuscule" data-boucle="fin" data-place="left:0;top:-100px;width:2100px;height:1181px"></div>
+<div class="titre" style="left:70px;top:62px;font-size:160px">À la prochaine</div>
+<div class="bas pose" style="left:78px;top:236px;width:1090px"><div class="texte">Merci d’avoir codé avec moi.</div><div class="texte" style="margin-top:14px" data-si><span data-texte="ce-soir-vu">Ce soir, on a vu :</span><div class="sous teinte" style="margin-top:8px;line-height:1.1" data-live="titre"></div></div></div>
 <div class="zone" style="left:1240px;top:300px;width:576px;height:324px"></div>
-<div class="chaines"><span class="etiquette">Retrouve-moi</span><ul>
-  <li><b>Le site</b><span>linedev.fr</span></li>
-  <li><b>YouTube</b><span>@linedevfr</span></li>
-  <li><b>TikTok</b><span>@linedev_</span></li>
-  <li><b>Instagram</b><span>@linedev_yoan</span></li>
-  <li><b>Le gaming</b><span>Latshow</span></li>
-</ul></div>
-<div class="pied"><span><b class="mot-linedev">linedev<span>.fr</span></b> sur YouTube</span><span>Abonne-toi pour ne rater aucun cours</span></div>
+<div class="bas pose" style="left:78px;top:812px;width:1770px;display:grid;grid-template-columns:480px 1fr 470px;column-gap:70px">
+  <div class="credit"><h3>Prochain cours</h3><div data-live="prochain" data-defaut="Abonne-toi pour ne pas le rater."></div></div>
+  <div class="credit"><h3>Merci à vous</h3><div data-soutiens="liste" data-vide="Abonne-toi : ton pseudo s’écrit ici au prochain cours."></div></div>
+  <div class="credit"><h3>Retrouve-moi</h3><ul><li><b>Le site</b><span>linedev.fr</span></li><li><b>YouTube</b><span>@linedevfr</span></li><li><b>TikTok</b><span>@linedev_</span></li><li><b>Instagram</b><span>@linedev_yoan</span></li><li><b>Le gaming</b><span>Latshow</span></li></ul></div>
+</div>
 </div></body></html>

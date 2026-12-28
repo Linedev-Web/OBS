@@ -15,7 +15,7 @@ const IMAGES = 90;
 const FENETRES = 6; // autant de fenêtres se partagent les images
 const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'disque-'));
 const port = 9900 + Math.floor(Math.random() * 90);
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${port}`,
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--mute-audio', `--remote-debugging-port=${port}`,
   '--allow-file-access-from-files', '--hide-scrollbars', `--user-data-dir=${path.join(dossier, 'profil')}`, 'about:blank'], { stdio: 'ignore' });
 const dodo = (ms) => new Promise((r) => setTimeout(r, ms));
 let infos;

@@ -7,8 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
-// Habillage « papa » (2026-11-08) : Bricolage Grotesque partout, comme les écrans.
-const POLICES = { latshow: 'Bricolage Grotesque', linedev: 'Bricolage Grotesque' };
+// Habillage « vinyle » (2026-12-28) : Libre Franklin partout, comme les écrans.
+const POLICES = { latshow: 'Libre Franklin', linedev: 'Libre Franklin' };
 // rtl : texte écrit de droite à gauche (« :pseudo ? message ») ; scale : la taille vient du CSS ; chroma : fond gris.
 const RETIRES = ['rtl', 'scale', 'chroma'];
 // Pas de « : » après le pseudo, pas de barre de boutons, pas d'ombre ni de contour sur le texte.
