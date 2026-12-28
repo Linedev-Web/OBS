@@ -155,6 +155,9 @@ copierObs();
 copierModules();
 copierStreamDeck();
 const modules = fs.readdirSync(path.join(OBS_PROGRAMME, 'obs-plugins', '64bit')).filter((f) => f.endsWith('.dll')).map((f) => f.slice(0, -4));
+// OBS 33 : les modules installés sans droits administrateur (OpenVR Capture, Audio Monitor, Stream Deck…) vivent ici.
+const PLUGINS_COMMUNS = path.join(process.env.PROGRAMDATA ?? 'C:\\ProgramData', 'obs-studio', 'plugins');
+const modulesCommuns = fs.existsSync(PLUGINS_COMMUNS) ? fs.readdirSync(PLUGINS_COMMUNS) : [];
 const modulesUtilisateur = fs.existsSync(path.join(OBS, 'plugins')) ? fs.readdirSync(path.join(OBS, 'plugins')) : [];
 ecrire('inventaire.json', {
   sauvegarde_le: new Date().toISOString(),
@@ -162,6 +165,7 @@ ecrire('inventaire.json', {
     version: versionDe(path.join(OBS_PROGRAMME, 'bin', '64bit', 'obs64.exe')),
     modules_ajoutes: modules.filter((m) => !MODULES_OBS.has(m)),
     modules_utilisateur: modulesUtilisateur,
+    modules_communs: modulesCommuns,
     profils: PROFILS,
     collections: COLLECTIONS,
   },

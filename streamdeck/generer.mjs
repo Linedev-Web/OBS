@@ -9,6 +9,7 @@
 // d'Elgato (com.elgato.obsstudio), déjà relié à OBS par obs-websocket : la scène affichée s'allume, le micro coupé aussi.
 // Seuls nos dossiers (identifiants fixes ci-dessous) sont réécrits ; les pages du client (météo, TikTok, Voicemod…) restent.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
@@ -35,15 +36,23 @@ function icone(id, params) { aRendre.set(id, params); return id; }
 function rendreIcones() {
   fs.mkdirSync(ICONES, { recursive: true });
   if (ACCUEIL_SEUL) { const utiles = new Set([entree, ...Object.values(outilsAccueil)].flatMap((a) => a._images)); for (const id of aRendre.keys()) if (!utiles.has(id)) aRendre.delete(id); }
-  for (const [id, p] of aRendre) {
-    const sortie = path.join(ICONES, id + '.png');
-    const url = pathToFileURL(path.join(ICI, 'icone.html')).href + '?' + new URLSearchParams(p).toString();
-    execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=1',
-      '--virtual-time-budget=1500', '--window-size=144,144', `--screenshot=${sortie}`, url], { stdio: 'ignore' });
-    const png = fs.readFileSync(sortie);
-    const [l, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
-    if (l !== 144 || h !== 144) { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', sortie, '-vf', 'crop=144:144:0:0', sortie + '.tmp.png']); fs.renameSync(sortie + '.tmp.png', sortie); }
-  }
+  // Toutes les touches sur une seule planche, découpée ensuite (2026-12-28) : un Chrome par touche prenait plus de deux
+  // minutes, Stream Deck fermé pendant ce temps avec --ecrire.
+  const COLONNES = 12;
+  const ids = [...aRendre.keys()];
+  const travail = fs.mkdtempSync(path.join(os.tmpdir(), 'streamdeck-'));
+  const planche = path.join(travail, 'planche.html');
+  const modele = pathToFileURL(path.join(ICI, 'icone.html')).href;
+  fs.writeFileSync(planche, `<!doctype html><meta charset="utf-8"><style>*{margin:0;padding:0}body{width:${COLONNES * 144}px;display:grid;grid-template-columns:repeat(${COLONNES},144px)}iframe{width:144px;height:144px;border:0;display:block}</style>${
+    ids.map((id) => `<iframe src="${modele}?${new URLSearchParams(aRendre.get(id)).toString().replaceAll('&', '&amp;')}"></iframe>`).join('')}`);
+  const image = path.join(travail, 'planche.png');
+  const lignes = Math.ceil(ids.length / COLONNES);
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=1', `--user-data-dir=${path.join(travail, 'chrome')}`,
+    '--virtual-time-budget=8000', `--window-size=${COLONNES * 144},${lignes * 144}`, `--screenshot=${image}`, pathToFileURL(planche).href], { stdio: 'ignore', timeout: 60000 });
+  const png = fs.readFileSync(image);
+  if (png.readUInt32BE(16) !== COLONNES * 144 || png.readUInt32BE(20) < lignes * 144) throw new Error('Planche des touches à la mauvaise taille : rien n’est écrit');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', image, ...ids.flatMap((id, i) => ['-vf', `crop=144:144:${(i % COLONNES) * 144}:${Math.floor(i / COLONNES) * 144}`, '-frames:v', '1', '-update', '1', path.join(ICONES, id + '.png')])]);
+  fs.rmSync(travail, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   console.log(aRendre.size, 'icônes rendues dans', ICONES);
 }
 
@@ -57,9 +66,9 @@ function action(uuid, nom, plugin, settings, images, etat = 0) {
   return { ActionID: crypto.randomUUID(), LinkedTitle: true, Name: nom ?? modeles[uuid]?.Name ?? uuid, Plugin: p, Resources: null, Settings: settings, State: etat,
     States: images.map((img) => ({ Image: 'Images/' + imageDe(img), ShowTitle: false, Title: '' })), UUID: uuid, _images: images };
 }
-const retour = (m) => action('com.elgato.streamdeck.profile.backtoparent', null, null, {}, [icone(`retour-${m}`, { m, t: 'Retour', f: 'rond' })]);
+const retour = (m) => action('com.elgato.streamdeck.profile.backtoparent', null, null, {}, [icone(`retour-${m}`, { m, t: 'Retour', f: 'rond', c: 'aller' })]);
 const dossier = (m, id, texte, cible, p = '') => action('com.elgato.streamdeck.profile.openchild', null, null, { ProfileUUID: cible.toLowerCase() }, [icone(id, { m, t: texte, f: 'triangle', p })]);
-const site = (m, id, texte, url) => action('com.elgato.streamdeck.system.website', null, null, { openInBrowser: true, path: url }, [icone(id, { m, t: texte, f: 'carre' })]);
+const site = (m, id, texte, url) => action('com.elgato.streamdeck.system.website', null, null, { openInBrowser: true, path: url }, [icone(id, { m, t: texte, f: 'carre', c: 'aller' })]);
 // Appel en arrière-plan d'un service local (comme les touches du dossier « Jeu ») : aucun navigateur ne s'ouvre.
 const appel = (m, id, texte, url, p = '') => action('com.elgato.streamdeck.system.website', null, null, { openInBrowser: false, path: url }, [icone(id, { m, t: texte, f: 'carre', p })]);
 // Pause enfant (habillage « papa », 2026-11-08) : le petit mot de l'écran Pause bébé dit où en est le papa (obs/jeu.mjs).
@@ -80,11 +89,13 @@ function pageEnfant() {
 const commande = (m, id, texte, p, script, args = '') => action('com.elgato.streamdeck.system.open', null, null,
   { path: `"${CONHOST}" --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${path.join(ICI, script)}"${args ? ' ' + args : ''}` }, [icone(id, { m, t: texte, f: 'losange', p })]);
 // Raccourci affiché sous le nom (F1…F8 des lives) ; les scènes du Plateau n'en ont pas.
-const scene = (m, sc) => { const p = (sc.touche ?? '').replace('Ctrl+Alt+', ''); return action('com.elgato.obsstudio.scene', 'Scene', OBS, { scene: sc.nom, target: 'program' },
-  [icone(`scene-${m}-${sc.id}-${sc.nom}-on`, { m, t: sc.nom, e: 'actif', p }), icone(`scene-${m}-${sc.id}-${sc.nom}`, { m, t: sc.nom, p })], 1); };
-const enregistrer = (m) => action('com.elgato.obsstudio.record', 'Record', OBS, { isInMultiAction: false }, [icone(`enreg-${m}-on`, { m, t: 'Enreg.\nen cours', e: 'actif', f: 'rond' }), icone(`enreg-${m}`, { m, t: 'Enregis-\ntrer', f: 'rond' })], 1);
+// Une couleur par fonction (streamdeck/icone.html, 2026-12-28) : les écrans qui coupent le micro sont ambre.
+const scene = (m, sc) => { const p = (sc.touche ?? '').replace('Ctrl+Alt+', ''); const c = sc.micro_coupe ? { c: 'pause' } : {}; return action('com.elgato.obsstudio.scene', 'Scene', OBS, { scene: sc.nom, target: 'program' },
+  [icone(`scene-${m}-${sc.id}-${sc.nom}-on`, { m, t: sc.nom, e: 'actif', p, ...c }), icone(`scene-${m}-${sc.id}-${sc.nom}`, { m, t: sc.nom, p, ...c })], 1); };
+const enregistrer = (m) => action('com.elgato.obsstudio.record', 'Record', OBS, { isInMultiAction: false }, [icone(`enreg-${m}-on`, { m, t: 'Enreg.\nen cours', e: 'actif', f: 'rond', c: 'direct' }), icone(`enreg-${m}`, { m, t: 'Enregis-\ntrer', f: 'rond', c: 'direct' })], 1);
+const direct = (m) => action('com.elgato.obsstudio.stream', 'Stream', OBS, { isInMultiAction: false, longpress: true }, [icone(`live-${m}-on`, { m, t: 'En\ndirect', e: 'actif', f: 'triangle', p: 'appui long', c: 'direct' }), icone(`live-${m}`, { m, t: 'Live', f: 'triangle', p: 'appui long', c: 'direct' })], 1);
 const muet = (m, id, source, texte, coupe) => action('com.elgato.obsstudio.mixeraudio', 'Mixer Audio', OBS, { source, type: 'mute', mode: 'toggle', isInMultiAction: false },
-  [icone(`${id}-${m}`, { m, t: texte, f: 'rond' }), icone(`${id}-${m}-coupe`, { m, t: coupe, e: 'actif', f: 'rond' })]);
+  [icone(`${id}-${m}`, { m, t: texte, f: 'rond', c: 'son' }), icone(`${id}-${m}-coupe`, { m, t: coupe, e: 'actif', f: 'rond', c: 'son' })]);
 function charger(m, seance, t = 'Charger\nla séance') {
   const p = { dev: 'linedev', plateau: 'Tournage' }[seance.id] ?? 'Latshow';
   const routine = action('com.elgato.streamdeck.multiactions.routine', null, null, {}, [icone(`charger-${seance.id}`, { m, t, f: 'losange', p })]);
@@ -100,13 +111,16 @@ function pageSeance(seance) {
   const m = seance.marque;
   const sc = Object.fromEntries(seance.scenes.map((s) => [s.id, s]));
   const son = seance.id === 'gaming' ? ['Capture du jeu', 'Son du\njeu', 'Jeu\ncoupé'] : ['Son du PC', 'Son du\nPC', 'Son PC\ncoupé'];
+  // Gaming (2026-12-28, casque VR) : « Jeu VR » à côté de « Jeu », « Jeu sans caméra » dessous ; « Charger la séance » passe
+  // sur la page Live, sous le dossier Gaming. Aucune autre touche ne bouge d'une séance à l'autre.
+  const [aCote, enDessous] = sc.vr ? [scene(m, sc.vr), scene(m, sc.secondaire)] : [scene(m, sc.secondaire), charger(m, seance)];
   return {
-    '0,0': retour(m), '1,0': scene(m, sc.demarrage), '2,0': scene(m, sc.principal), '3,0': scene(m, sc.secondaire), '4,0': scene(m, sc.discussion),
-    '0,1': charger(m, seance), '1,1': scene(m, sc.pause), '2,1': scene(m, sc['pause-bebe']), '3,1': scene(m, sc.souci), '4,1': scene(m, sc.fin),
-    '0,2': muet(m, 'micro', 'Micro', 'Micro', 'Micro\ncoupé'), '1,2': muet(m, 'son', son[0], son[1], son[2]),
-    '2,2': action('com.elgato.obsstudio.replaybuffer.save', 'Replay Buffer Save', OBS, { isInMultiAction: false }, [icone(`garder-${m}`, { m, t: 'Garder\n60 s', f: 'losange', p: 'moment fort' })]),
+    '0,0': retour(m), '1,0': scene(m, sc.demarrage), '2,0': scene(m, sc.principal), '3,0': aCote, '4,0': scene(m, sc.discussion),
+    '0,1': enDessous, '1,1': scene(m, sc.pause), '2,1': scene(m, sc['pause-bebe']), '3,1': scene(m, sc.souci), '4,1': scene(m, sc.fin),
+    '0,2': muet(m, 'micro', 'Micro', 'Micro', 'Micro\ncoupé'), '1,2': muet(m, seance.id === 'gaming' ? 'son-jeu' : 'son', son[0], son[1], son[2]), // une image chacun : le gaming affichait « Son du PC »
+    '2,2': action('com.elgato.obsstudio.replaybuffer.save', 'Replay Buffer Save', OBS, { isInMultiAction: false }, [icone(`garder-${m}`, { m, t: 'Garder\n60 s', f: 'losange', p: 'moment fort', c: 'direct' })]),
     '3,2': enregistrer(m),
-    '4,2': action('com.elgato.obsstudio.stream', 'Stream', OBS, { isInMultiAction: false, longpress: true }, [icone(`live-${m}-on`, { m, t: 'En\ndirect', e: 'actif', f: 'triangle', p: 'appui long' }), icone(`live-${m}`, { m, t: 'Live', f: 'triangle', p: 'appui long' })], 1),
+    '4,2': direct(m),
   };
 }
 
@@ -121,7 +135,7 @@ function pageRoblox(seance) {
     '0,1': scene(m, sc.principal), '1,1': scene(m, sc.web), '2,1': scene(m, sc.secondaire), '3,1': scene(m, sc.discussion), '4,1': scene(m, sc.pause),
     '0,2': muet(m, 'micro', 'Micro', 'Micro', 'Micro\ncoupé'), '1,2': scene(m, sc.fin), '2,2': scene(m, sc['pause-bebe']),
     '3,2': enregistrer(m),
-    '4,2': action('com.elgato.obsstudio.stream', 'Stream', OBS, { isInMultiAction: false, longpress: true }, [icone(`live-${m}-on`, { m, t: 'En\ndirect', e: 'actif', f: 'triangle', p: 'appui long' }), icone(`live-${m}`, { m, t: 'Live', f: 'triangle', p: 'appui long' })], 1),
+    '4,2': direct(m),
   };
 }
 
@@ -137,25 +151,35 @@ function pagePlateau(plateau) {
   };
 }
 
-const PAGES = { racine: uuidDe('racine'), gaming: uuidDe('gaming'), montage: uuidDe('montage'), dev: uuidDe('dev'), roblox: uuidDe('roblox'), plateau: uuidDe('plateau'), enfant: uuidDe('enfant') };
+const PAGES = { racine: uuidDe('racine'), gaming: uuidDe('gaming'), montage: uuidDe('montage'), dev: uuidDe('dev'), roblox: uuidDe('roblox'), plateau: uuidDe('plateau'), enfant: uuidDe('enfant'), sites: uuidDe('sites') };
+// Dossier « Jeu » (score et bannière du jeu) : posé hors de ce script le 2026-10-30, sa page n'est pas réécrite ici.
+const PAGE_SCORE = 'D639557F-51F6-4AC8-BE52-3ADBF658F194';
 function construire() {
+  const seance = (id) => conf.seances.find((s) => s.id === id);
+  // Page Live rangée par moment (2026-12-28, demande du client : « plus facile à utiliser ») : en haut je choisis mon live,
+  // au milieu je prépare (chaque « Charger » sous son dossier), en bas ce qui sert pendant.
   const pages = { [PAGES.racine]: {
     '0,0': retour('latshow'),
-    '1,0': dossier('latshow', 'dossier-gaming', 'Gaming', PAGES.gaming, 'Twitch + YT'),
-    '2,0': dossier('latshow', 'dossier-montage', 'Montage', PAGES.montage, 'Twitch + YT'),
-    '3,0': dossier('linedev', 'dossier-dev', 'Dev', PAGES.dev, 'YouTube'),
-    '4,0': site('latshow', 'site-cockpit', 'Cockpit\nLive', 'http://localhost:3000/live'),
-    '0,1': dossier('linedev', 'dossier-plateau', 'Plateau', PAGES.plateau, 'Tournage'),
-    '1,1': site('latshow', 'site-twitch', 'Twitch\ntableau', 'https://dashboard.twitch.tv/u/latshow/stream-manager'),
-    '2,1': site('latshow', 'site-yt-latshow', 'YouTube\nLatshow', 'https://studio.youtube.com/channel/UCDMQOxCe9IdkQlsuuSQwXhg/livestreaming'),
-    '3,1': site('linedev', 'site-yt-linedev', 'YouTube\nlinedev', 'https://studio.youtube.com/channel/UCxzv_XUVN-bGx9FCZNIxetA/livestreaming'),
-    '4,1': site('latshow', 'site-se', 'Stream\nElements', 'https://streamelements.com/dashboard'),
-    '0,2': commande('latshow', 'ouvrir-applis', 'Ouvrir\nles applis', 'avant le live', 'lancer-applis.ps1'),
-    // 1,2 : dossier « Jeu » (bannière et score du jeu, posé hors de ce script et gardé à la régénération).
-    '2,2': dossier('latshow', 'dossier-roblox', 'Roblox', PAGES.roblox, 'Twitch + YT'),
-    '3,2': charger('latshow', conf.seances.find((s) => s.id === 'roblox'), 'Charger\nRoblox'),
-    '4,2': dossier('latshow', 'dossier-enfant', 'Pause\nenfant', PAGES.enfant, 'le petit mot'),
+    '1,0': dossier('latshow', 'dossier-gaming', 'Gaming', PAGES.gaming, 'jeu et VR'),
+    '2,0': dossier('latshow', 'dossier-roblox', 'Roblox', PAGES.roblox, 'Twitch + YT'),
+    '3,0': dossier('latshow', 'dossier-montage', 'Montage', PAGES.montage, 'Twitch + YT'),
+    '4,0': dossier('linedev', 'dossier-dev', 'Dev', PAGES.dev, 'YouTube'),
+    '0,1': commande('latshow', 'ouvrir-applis', 'Ouvrir\nles applis', 'avant le live', 'lancer-applis.ps1'),
+    '1,1': charger('latshow', seance('gaming'), 'Charger\nGaming'),
+    '2,1': charger('latshow', seance('roblox'), 'Charger\nRoblox'),
+    '3,1': dossier('linedev', 'dossier-plateau', 'Plateau', PAGES.plateau, 'Tournage'),
+    '4,1': site('latshow', 'site-cockpit', 'Cockpit\nLive', 'http://localhost:3000/live'),
+    '0,2': dossier('latshow', 'dossier-score', 'Score\ndu jeu', PAGE_SCORE, 'et bannière'),
+    '1,2': dossier('latshow', 'dossier-enfant', 'Pause\nenfant', PAGES.enfant, 'le petit mot'),
+    '2,2': site('latshow', 'site-twitch', 'Twitch\ntableau', 'https://dashboard.twitch.tv/u/latshow/stream-manager'),
+    '3,2': site('latshow', 'site-yt-latshow', 'YouTube\nLatshow', 'https://studio.youtube.com/channel/UCDMQOxCe9IdkQlsuuSQwXhg/livestreaming'),
+    '4,2': dossier('latshow', 'dossier-sites', 'Autres\nsites', PAGES.sites, 'linedev, dons'),
   } };
+  pages[PAGES.sites] = {
+    '0,0': retour('latshow'),
+    '1,0': site('linedev', 'site-yt-linedev', 'YouTube\nlinedev', 'https://studio.youtube.com/channel/UCxzv_XUVN-bGx9FCZNIxetA/livestreaming'),
+    '2,0': site('latshow', 'site-se', 'Stream\nElements', 'https://streamelements.com/dashboard'),
+  };
   pages[PAGES.enfant] = pageEnfant();
   for (const s of conf.seances) pages[PAGES[s.id]] = s.ecrans ? pageRoblox(s) : pageSeance(s);
   if (conf.plateau) pages[PAGES.plateau] = pagePlateau(conf.plateau);

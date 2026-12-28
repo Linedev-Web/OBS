@@ -4,6 +4,8 @@
 //   node obs/generer.mjs --ecrire   écrit Live_Gaming.json, Live_Montage.json, Live_Dev.json, Live_Roblox.json et Plateau.json (tournage)
 //                                   dans %APPDATA%\obs-studio\basic\scenes\ (ancienne version sauvegardée à côté)
 //   … --ecrire --seulement roblox   seulement ces collections (identifiants séparés par des virgules)
+//   … --ecrire --ajouter            n'ajoute que les scènes et sources absentes : tout ce que le client a réglé ou ajouté
+//                                   lui-même dans OBS reste tel quel (2026-12-28, scène « Jeu VR »)
 //
 // Les réglages des périphériques (caméra MX Brio et sa correction couleur, micro FIFINE, jeu, fenêtre, Discord, chat)
 // sont repris de la collection de référence (Plateau, celle où la caméra a été réglée) : on ne les réinvente pas.
@@ -151,6 +153,16 @@ function sceneEcran(captures) {
   return { ...source(NOM_SCENE_ECRAN, 'scene', { id_counter: items.length, custom_size: false, items }, { mixers: 0, hotkeys: hk }), canvas_uuid: CANEVAS };
 }
 
+// « Vue du casque » (2026-12-28) : une scène qui ne contient que la source « Casque VR » (module OpenVR Capture), pour que
+// Jeu VR, l'image TikTok et son reflet montrent le même cadrage. L'image de l'œil est presque carrée : elle remplit le
+// rectangle « vue » de la séance (plus grand que l'écran = zoom), ce que la scène rogne à ses bords. obs/vr.lua n'affiche la
+// source que si SteamVR tourne : sans lui, elle fait tomber OBS à 50 images par seconde.
+const NOM_SCENE_CASQUE = 'Vue du casque';
+function sceneCasque(casque, vue) {
+  const items = [{ ...element(casque, 1, vue, 'exterieur'), visible: false }];
+  return { ...source(NOM_SCENE_CASQUE, 'scene', { id_counter: 1, custom_size: false, items }, { mixers: 0, hotkeys: { 'OBSBasic.SelectScene': [], 'libobs.show_scene_item.1': [], 'libobs.hide_scene_item.1': [] } }), canvas_uuid: CANEVAS };
+}
+
 // Webcam des lives (2026-12-19, bloc enregistrement_webcam_live) : HEVC qualité constante, 30 i/s. « preset2 » est la clé
 // lue par l'encodeur NVENC d'OBS ; « preset » reste pour l'affichage du module Source Record.
 const WEBCAM_LIVE = conf.enregistrement_webcam_live;
@@ -194,6 +206,13 @@ function sourcesCommunes(seance) {
     s.capture = source('Capture du jeu', 'game_capture', { ...jeuRef, capture_mode: 'any_fullscreen', capture_audio: true, anti_cheat_hook: true }, { volume: 0.32, mixers: PISTES.capture, hotkeys: { ...vide(), hotkey_start: [], hotkey_stop: [] },
       filters: [attenuation(), filtre('Limiteur', 'limiter_filter', 'limiter_filter', { threshold: -6, release_time: 60 })] });
     s.discord = sourceDiscord();
+    if (seance.vr) {
+      s.casque = source('Casque VR', 'openvr_capture', { righteye: seance.vr.oeil !== 'gauche', aspect_ratio: -1, scale_factor: 1, x_offset: 0, y_offset: 0 }, { mixers: 0, hotkeys: {} });
+      s['ecran:vr'] = sceneCasque(s.casque, seance.vr.vue);
+      // Le module ne prend que l'image. Le son vient du programme du jeu (choisi par obs/vr.lua) : il joue dans le casque.
+      s.sonVr = source('Son du jeu VR', 'wasapi_process_output_capture', { window: '', priority: 2 }, { volume: 0.32, mixers: PISTES.capture, hotkeys: vide(),
+        filters: [attenuation(), filtre('Limiteur', 'limiter_filter', 'limiter_filter', { threshold: -6, release_time: 60 })] });
+    }
   } else {
     const fen = refSource('Fenettre');
     // Le son vient de la fenêtre capturée seulement (Premiere, l'éditeur, la page montrée), comme le jeu en gaming :
@@ -310,14 +329,14 @@ const vueVerticale = (sc) => sc.vue ?? (sc.id === 'secondaire' ? (sc.camera ? 'p
 // sans position ni cadre (NaN) et OBS la posait au centre. La scène a désormais la taille de la bande (custom_size). Flou par une chaîne de filtres « Mise à l'échelle » (vertical.reflet.etapes) :
 // réduite par paliers en « area » puis réagrandie par paliers de 2 en bilinéaire. En un seul saut (72 px puis agrandie),
 // le flou sortait en gros carrés (« pixelisé à mort », le client, 2026-11-05). Couleurs du jeu inchangées.
-function sceneReflet(com, canevas, ordre) {
+function sceneReflet(capture, nom, canevas) {
   const R = VERT.reflet;
   const [, , bw, bh] = R.cadre;
-  const item = element(com.capture, 1, [0, 0, bw, bh], 'exterieur', { k: 1, canevas: [bw, bh] });
+  const item = element(capture, 1, [0, 0, bw, bh], 'exterieur', { k: 1, canevas: [bw, bh] });
   const hk = { 'OBSBasic.SelectScene': [], 'libobs.show_scene_item.1': [], 'libobs.hide_scene_item.1': [] };
   const filtres = R.etapes.map(([l, h, sampling], i) => filtre(`Flou ${i + 1}`, 'scale_filter', 'scale_filter', { resolution: `${l}x${h}`, sampling, undistort: false }));
   return {
-    ...source(`TikTok — ${R.nom}`, 'scene', { id_counter: 1, custom_size: true, cx: bw, cy: bh, items: [item], order: ordre, canvas_active: true }, { mixers: 0, hotkeys: hk, filters: filtres }),
+    ...source(`TikTok — ${nom}`, 'scene', { id_counter: 1, custom_size: true, cx: bw, cy: bh, items: [item], order: 0, canvas_active: true }, { mixers: 0, hotkeys: hk, filters: filtres }),
     canvas_uuid: canevas,
   };
 }
@@ -331,14 +350,21 @@ function construireVertical(seance, com, canevas) {
   const sources = [];
   const scenes = [];
   const parVue = new Map();
-  const reflet = VERT.reflet?.seances?.includes(seance.id) ? sceneReflet(com, canevas, 0) : null;
+  const avecReflet = VERT.reflet?.seances?.includes(seance.id);
+  const refletJeu = avecReflet ? sceneReflet(com.capture, VERT.reflet.nom, canevas) : null;
+  const refletVr = avecReflet && seance.vr ? sceneReflet(com['ecran:vr'], `${VERT.reflet.nom} VR`, canevas) : null;
   for (const sc of seance.scenes) {
     const vue = vueVerticale(sc);
     if (!vue) throw new Error(`Pas de vue verticale pour la scène « ${sc.nom} » (${seance.nom}) : voir vertical.vues dans seances.json`);
     if (parVue.has(vue)) continue;
     const nom = `TikTok — ${sc.nom}`;
     parVue.set(vue, nom);
-    const ov = overlayVertical(seance, vue, sc.nom);
+    // « pile-vr » : la même disposition que « pile », avec la vue du casque à la place de la capture du jeu.
+    const enVr = vue === 'pile-vr';
+    const disposition = enVr ? 'pile' : vue;
+    const capture = enVr ? com['ecran:vr'] : com.capture;
+    const reflet = enVr ? refletVr : refletJeu;
+    const ov = overlayVertical(seance, disposition, sc.nom);
     sources.push(ov);
     const items = [];
     let n = 0;
@@ -347,14 +373,14 @@ function construireVertical(seance, com, canevas) {
     if (vue === 'discussion') { ajouter(com.camera, cadres['camera.discussion'], 'exterieur'); ajouter(ov, plein, 'etirer'); }
     else {
       ajouter(ov, plein, 'etirer');
-      if (vue === 'pile') {
+      if (disposition === 'pile') {
         // Le reflet est agrandi en bicubique (sans filtre, le flou garde des marches d'escalier).
         if (reflet) items.push({ ...element(reflet, ++n, VERT.reflet.cadre, 'etirer', { k: 1, canevas: [VW, VH] }), scale_filter: 'bicubic' });
         ajouter(com.camera, cadres['camera.pile'], 'exterieur');
         // Écran entier (montage, dev) : la fenêtre sur toute la largeur, sans rien rogner ; le jeu remplit son cadre.
         const [cx, cy, cw, ch] = cadres['capture.pile'];
-        if (entiere) ajouter(com.capture, [cx, cy, cw, VERT.capture_entiere.hauteur], 'interieur');
-        else ajouter(com.capture, [cx, cy, cw, ch], 'exterieur', { aligner });
+        if (entiere) ajouter(capture, [cx, cy, cw, VERT.capture_entiere.hauteur], 'interieur');
+        else ajouter(capture, [cx, cy, cw, ch], 'exterieur', { aligner });
       }
       if (vue === 'plein') ajouter(com.capture, cadres['capture.plein'], 'interieur');
       if (vue === 'fin') ajouter(com.camera, cadres['camera.fin'], 'exterieur');
@@ -372,7 +398,7 @@ function construireVertical(seance, com, canevas) {
     const retard = VERT.retard_image_ms > 0 ? [filtre('Synchro avec le son', 'gpu_delay', 'gpu_delay', { delay_ms: VERT.retard_image_ms })] : [];
     scenes.push({ ...source(nom, 'scene', { id_counter: n, custom_size: false, items, order: scenes.length, canvas_active: true }, { mixers: 0, hotkeys: hk, filters: retard }), canvas_uuid: canevas });
   }
-  if (reflet) scenes.push({ ...reflet, settings: { ...reflet.settings, order: scenes.length } }); // listée après les vues
+  for (const r of [refletJeu, refletVr]) if (r) scenes.push({ ...r, settings: { ...r.settings, order: scenes.length } }); // listées après les vues
   return { sources, scenes, lien: (sc) => [{ width: VW, height: VH, scene: parVue.get(vueVerticale(sc)) }] };
 }
 
@@ -394,8 +420,8 @@ function construire(seance, canevasVertical) {
     const ajouter = (src, rect, aj) => items.push(element(src, ++n, rect, aj));
     const ov = sc.overlay ? overlay(seance, sc) : null;
     if (ov) sources.push(ov);
-    const pleinEcran = sc.capture && (!sc.camera || sc.camera === 'coin');
-    const capture = com[`ecran:${sc.capture}`] ?? com.capture; // un écran précis (live Roblox), sinon la capture de la séance
+    const pleinEcran = sc.capture && (!sc.camera || sc.camera === 'coin' || sc.camera === 'vr');
+    const capture = com[`ecran:${sc.capture}`] ?? com.capture; // un écran précis (live Roblox, casque VR), sinon la capture de la séance
     // Ordre de bas en haut : capture plein écran puis habillage par-dessus ; sinon habillage en fond puis la capture cadrée.
     if (pleinEcran) { ajouter(capture, rectCapture(cadres, sc), 'interieur'); if (ov) ajouter(ov); }
     else { if (ov) ajouter(ov); if (sc.capture) ajouter(capture, rectCapture(cadres, sc), 'interieur'); }
@@ -406,6 +432,7 @@ function construire(seance, canevasVertical) {
     if (!sc.micro_coupe) ajouter(com.micro);
     // Discord là où l'on joue, répond ou dit au revoir (Fin : demande du client, 2026-11-07).
     if (com.discord && (sc.capture || sc.ecrans || ['discussion', 'fin'].includes(sc.id))) ajouter(com.discord);
+    if (sc.capture === 'vr') ajouter(com.sonVr);
     if (sc.musique) {
       if (!musiques.has(sc.musique)) { const m = musique(sc.musique); musiques.set(sc.musique, m); sources.push(m); }
       ajouter(musiques.get(sc.musique));
@@ -419,8 +446,8 @@ function construire(seance, canevasVertical) {
   return {
     name: seance.nom,
     groups: [],
-    // La scène « Écran du moment » (live Roblox) est listée en dernier : elle ne se montre pas seule.
-    scene_order: [...seance.scenes.map((s) => ({ name: s.nom })), ...(seance.ecrans ? [{ name: NOM_SCENE_ECRAN }] : [])],
+    // « Écran du moment » (live Roblox) et « Vue du casque » (gaming) sont listées en dernier : elles ne se montrent pas seules.
+    scene_order: [...seance.scenes.map((s) => ({ name: s.nom })), ...(seance.ecrans ? [{ name: NOM_SCENE_ECRAN }] : []), ...(seance.vr ? [{ name: NOM_SCENE_CASQUE }] : [])],
     current_scene: seance.scenes[0].nom,
     current_program_scene: seance.scenes[0].nom,
     canvases: [{ info: { name: CANEVAS_VERTICAL, uuid: canevasVertical, private: false, flags: 14 } }],
@@ -431,6 +458,7 @@ function construire(seance, canevasVertical) {
     modules: { 'scripts-tool': [
       { path: `${RACINE.replaceAll('\\', '/')}/obs/soutiens.lua`, settings: {} },
       ...(seance.ecrans ? [{ path: `${RACINE.replaceAll('\\', '/')}/obs/ecran.lua`, settings: {} }] : []),
+      ...(seance.vr ? [{ path: `${RACINE.replaceAll('\\', '/')}/obs/vr.lua`, settings: {} }] : []),
     ] },
     resolution: { x: W, y: H }, version: ref.version ?? 2,
     sources: [...sources, ...vertical.sources, ...scenes, ...vertical.scenes],
@@ -496,6 +524,30 @@ function construirePlateau(plateau) {
   };
 }
 
+// --ajouter : la collection du disque, plus les scènes, sources et scripts que le générateur y ajouterait. Une source est
+// reconnue à son nom ; les nouvelles scènes pointent vers les sources déjà là (leurs identifiants remplacent les neufs).
+function greffer(actuelle, neuve) {
+  const presentes = new Map(actuelle.sources.map((s) => [s.name, s]));
+  const ajouts = neuve.sources.filter((s) => !presentes.has(s.name));
+  const uuid = new Map(neuve.sources.map((s) => [s.uuid, presentes.get(s.name)?.uuid ?? s.uuid]));
+  for (const s of ajouts) for (const it of s.settings.items ?? []) it.source_uuid = uuid.get(it.source_uuid);
+  const canevas = new Map(actuelle.sources.filter((s) => s.canvas_uuid).map((s) => [s.canvas_uuid, true]));
+  for (const s of ajouts) if (s.canvas_uuid && !canevas.has(s.canvas_uuid)) throw new Error(`Canevas inconnu pour « ${s.name} » : régénère la collection au lieu de la compléter`);
+  const verticales = actuelle.sources.filter((s) => s.canvas_uuid && s.canvas_uuid !== CANEVAS).length;
+  ajouts.filter((s) => s.canvas_uuid && s.canvas_uuid !== CANEVAS).forEach((s, i) => { s.settings.order = verticales + i; });
+  // Chaque scène neuve se range après celle qui la précède dans le générateur.
+  const ordre = actuelle.scene_order.map((s) => s.name);
+  neuve.scene_order.forEach(({ name }, i) => {
+    if (ordre.includes(name)) return;
+    const avant = neuve.scene_order.slice(0, i).map((s) => s.name).findLast((n) => ordre.includes(n));
+    ordre.splice(avant ? ordre.indexOf(avant) + 1 : 0, 0, name);
+  });
+  const scripts = actuelle.modules?.['scripts-tool'] ?? [];
+  const scriptsNeufs = neuve.modules['scripts-tool'].filter((s) => !scripts.some((a) => a.path === s.path));
+  return { ajouts: ajouts.map((s) => s.name), collection: { ...actuelle, scene_order: ordre.map((name) => ({ name })), sources: [...actuelle.sources, ...ajouts],
+    modules: { ...actuelle.modules, 'scripts-tool': [...scripts, ...scriptsNeufs] } } };
+}
+
 const FICHIERS = { gaming: 'Live_Gaming.json', montage: 'Live_Montage.json', dev: 'Live_Dev.json', roblox: 'Live_Roblox.json', plateau: 'Plateau.json' };
 // Collection ouverte : demandée à OBS quand il tourne (user.ini n'est réécrit qu'à la fermeture d'OBS : après un
 // changement de collection, il désigne encore l'ancienne — constaté le 2026-10-07), sinon lue dans user.ini.
@@ -515,12 +567,19 @@ const collections = [
 ];
 // --seulement <id>[,<id>…] : n'écrit que ces collections (les autres restent telles qu'OBS les a laissées).
 const iSeulement = process.argv.indexOf('--seulement');
+const AJOUTER = process.argv.includes('--ajouter');
 const SEULEMENT = iSeulement > 0 ? process.argv[iSeulement + 1]?.split(',') : undefined;
 if (SEULEMENT?.some((id) => !FICHIERS[id])) throw new Error(`--seulement : séance inconnue (${SEULEMENT.join(', ')})`);
 for (const { seance, fabriquer } of collections) {
   if (SEULEMENT && !SEULEMENT.includes(seance.id)) continue;
   const fichier = path.join(SCENES_OBS, FICHIERS[seance.id]);
-  const col = fabriquer(fichier);
+  let col = fabriquer(fichier);
+  if (AJOUTER && fs.existsSync(fichier)) {
+    const g = greffer(JSON.parse(fs.readFileSync(fichier, 'utf8')), col);
+    console.log(`${FICHIERS[seance.id]} : ${g.ajouts.length ? `à ajouter : ${g.ajouts.join(' | ')}` : 'rien à ajouter'}`);
+    if (!g.ajouts.length) continue;
+    col = g.collection;
+  }
   const verticales = col.sources.filter((s) => s.canvas_uuid && s.canvas_uuid !== CANEVAS).map((s) => s.name);
   const resume = col.scene_order.map((s) => s.name).join(' | ') + (verticales.length ? ` ; vertical : ${verticales.join(' | ')}` : '');
   if (!ECRIRE) { console.log(`[simulation] ${FICHIERS[seance.id]} — ${seance.nom} : ${resume} (${col.sources.length} sources)`); continue; }
@@ -528,6 +587,7 @@ for (const { seance, fabriquer } of collections) {
   if (fs.existsSync(fichier)) {
     // L'adresse des alertes StreamElements (avec sa clé) n'est posée que dans OBS : on la garde d'une génération à l'autre.
     // Vide dans cette collection (neuve : live Roblox, 2026-11-03) : reprise d'une autre collection de la même marque.
+    // Avec --ajouter, ces sources sont celles du disque : la reprise ci-dessous ne change rien.
     const avant = JSON.parse(fs.readFileSync(fichier, 'utf8')).sources;
     const memeMarque = conf.seances.filter((s) => s.marque === seance.marque && s.id !== seance.id).map((s) => path.join(SCENES_OBS, FICHIERS[s.id]));
     const urlAilleurs = (nom) => {

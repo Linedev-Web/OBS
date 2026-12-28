@@ -1,5 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Icône Stream Deck</title>
-<!-- Une touche 144x144 rendue par Chrome sans interface : ?m=latshow|linedev &t=Texte (\n = ligne) &e=normal|actif &f=losange|carre|rond|triangle &p=petit texte -->
+<!-- Une touche 144x144 rendue par Chrome sans interface : ?m=latshow|linedev &t=Texte (\n = ligne) &e=normal|actif &f=losange|carre|rond|triangle &p=petit texte
+     &c=pause|son|direct|aller : une couleur par fonction (2026-12-28), pour trouver une touche sans la lire. Sans c : une scène. -->
 <link rel="stylesheet" href="../overlays/commun/polices.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -20,6 +21,17 @@ body{display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14
 .linedev .t{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:20px;letter-spacing:-.02em}
 .t.long{font-size:18px}
 .p{margin-top:6px;font-size:13px;opacity:.7;white-space:nowrap}
+/* Une couleur par fonction : ambre = pauses et souci, bleu = son, rouge = enregistrer et direct, gris = aller ailleurs. */
+.latshow.c-pause{background:#3B2708}.latshow.c-son{background:#0B2A4D}.latshow.c-direct{background:#431019}.latshow.c-aller{background:#26262E}
+.linedev.c-pause{background:#F7DFAF}.linedev.c-son{background:#CFE3F8}.linedev.c-direct{background:#F8D0CB}.linedev.c-aller{background:#E4E1D8}
+.latshow.c-pause .forme{background:#F4A33A}.latshow.c-son .forme{background:#5AA9FF}.latshow.c-direct .forme{background:#FF6B6B}.latshow.c-aller .forme{background:#A9A7C0}
+.linedev.c-pause .forme{background:#9A5B00}.linedev.c-son .forme{background:#1F5FA8}.linedev.c-direct .forme{background:#C22F1B}.linedev.c-aller .forme{background:#6B675C}
+.latshow.c-direct .triangle{border-left-color:#FF6B6B}.latshow.c-aller .triangle{border-left-color:#A9A7C0}
+.linedev.c-direct .triangle{border-left-color:#C22F1B}.linedev.c-aller .triangle{border-left-color:#6B675C}
+/* Allumées : une pause en cours reste ambre ; micro coupé, enregistrement et direct en rouge vif. */
+.actif.c-pause{background:#F4A33A;color:#1B1204}.actif.c-pause .forme{background:#1B1204}
+.actif.c-son,.actif.c-direct{background:#C8242F;color:#FFFFFF}.actif.c-son .forme,.actif.c-direct .forme{background:#FFFFFF}
+.actif.c-direct .triangle{border-left-color:#FFFFFF}
 .cadre{position:absolute;inset:0;border:2px solid rgba(233,230,255,.12)}
 .linedev .cadre{border-color:#14130F}
 .actif .cadre{border-color:transparent}
@@ -27,7 +39,7 @@ body{display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14
 <div class="cadre"></div><div class="forme"></div><div class="t"></div><div class="p"></div>
 <script>
 const q = new URLSearchParams(location.search);
-document.body.className = (q.get('m') || 'latshow') + ' ' + (q.get('e') === 'actif' ? 'actif' : '');
+document.body.className = (q.get('m') || 'latshow') + ' ' + (q.get('e') === 'actif' ? 'actif' : '') + (q.get('c') ? ' c-' + q.get('c') : '');
 document.querySelector('.forme').classList.add(q.get('f') || 'losange');
 const t = (q.get('t') || '').replace(/\\n/g, '\n');
 const el = document.querySelector('.t'); el.textContent = t; if (Math.max(...t.split('\n').map(l => l.length)) > 9) el.classList.add('long');

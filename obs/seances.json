@@ -25,6 +25,11 @@
         "YouTube Latshow"
       ],
       "profil": "Live Latshow",
+      "vr": {
+        "_note": "Casque VR (2026-12-28, demande du client : « que les gens voient ce que moi je vois et qu’ils me voient en caméra »). Source « Casque VR » du module OpenVR Capture (jeux SteamVR seulement), posée dans la scène « Vue du casque » que montrent la scène Jeu VR et l’image TikTok ; obs/vr.lua l’éteint quand SteamVR est fermé et branche le son du jeu ouvert. « vue » : rectangle [x, y, largeur, hauteur] en unités de maquette où l’image de l’œil (presque carrée) est posée en remplissant ; plus grand que 1920x1080 = zoom, décalé = recadrage. Le cadrage se règle ici, pas dans le module, dont les décalages en pixels changent avec la résolution de SteamVR.",
+        "oeil": "droit",
+        "vue": [-96, -54, 2112, 1188]
+      },
       "scenes": [
         {
           "id": "demarrage",
@@ -50,6 +55,16 @@
           "touche": "Ctrl+Alt+F3",
           "capture": "jeu",
           "role": "Le jeu seul, pour une cinématique ou un moment à montrer en grand."
+        },
+        {
+          "id": "vr",
+          "nom": "Jeu VR",
+          "touche": "Ctrl+Alt+F11",
+          "overlay": "latshow/jeu-vr.html",
+          "capture": "vr",
+          "camera": "vr",
+          "vue": "pile-vr",
+          "role": "Ce que tu vois dans le casque, en plein écran, et ta caméra en plus grand en bas à droite."
         },
         {
           "id": "discussion",
@@ -432,6 +447,7 @@
         384,
         216
       ],
+      "camera.vr": [1376, 764, 512, 288],
       "camera.grande": [
         64,
         152,

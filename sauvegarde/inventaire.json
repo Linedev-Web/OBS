@@ -1,5 +1,5 @@
 {
-  "sauvegarde_le": "2026-12-23T11:12:00.847Z",
+  "sauvegarde_le": "2026-12-28T10:16:05.544Z",
   "obs": {
     "version": "33.0.0",
     "modules_ajoutes": [
@@ -13,6 +13,13 @@
       "vertical-canvas"
     ],
     "modules_utilisateur": [],
+    "modules_communs": [
+      "aitum-multistream",
+      "audio-monitor",
+      "sl-browser-plugin",
+      "StreamDeckPlugin",
+      "win-openvr"
+    ],
     "profils": [
       "Live_Latshow",
       "Live_linedev"

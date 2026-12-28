@@ -22,7 +22,9 @@ ouverte dans `D:\Stream\OBS` peut faire presque tout ; ce qui demande tes compte
 3. **OBS** : installer la version de `inventaire.json` (`obs.version`, 32.2.2 au 2026-10-08), puis les modules de
    `obs.modules_ajoutes` : Move Transition et Source Record (Exeldro, forum OBS), Background Removal (royshil),
    Advanced Masks, StreamElements SE.Live (site StreamElements), le module Logitech (installé par Logi Options+ / G HUB),
-   celui de Streamlabs si tu t'en sers encore. **VLC 64 bits** pour la musique des écrans d'attente. Le module
+   celui de Streamlabs si tu t'en sers encore. **OpenVR Capture** (casque VR, scène « Jeu VR ») : dézipper
+   `sauvegarde\modules\OpenVR-Capture.v1.9.0pre.zip` et copier ses deux DLL dans
+   `C:\ProgramData\obs-studio\plugins\win-openvr\bin\64bit\`. **VLC 64 bits** pour la musique des écrans d'attente. Le module
    Stream Deck s'installe avec le logiciel Stream Deck.
 4. Ouvrir OBS une fois, le **fermer**, puis copier :
    - `sauvegarde\obs\profiles\*` → `%APPDATA%\obs-studio\basic\profiles\`
