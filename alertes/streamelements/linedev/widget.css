@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Kalam:wght@400;700&display=block');
 
-/* Alertes linedev v3 « papa » (2026-11-08) : le même mouvement que Latshow (moustache qui saute, frise et rebondit, titre
-   qui claque, bulle de BD), aux couleurs du bureau du matin : papier, encre, vermillon. Ni néon, ni halo, ni particule,
+/* Alertes linedev v3 « papa » (2026-11-08) : le même mouvement que Latshow (titre qui claque, bulle de BD), aux couleurs du bureau du matin : papier, encre, vermillon. Ni néon, ni halo, ni particule,
    ni forme décorative à côté d'un texte. Couleurs de la marque : bloc ci-dessous (le reste est le même que Latshow). */
 :root {
   --plaque: #F6F0E4;
@@ -10,17 +9,16 @@
   --texte: #1E1B16;
   --doux: #5E574C;
   --message-fond: #ECE3D2;
-  --moustache: #D9431D;
-  --bord: #FBF8F1;
+ 
   --bulle-fond: #FBF8F1;
   --bulle-texte: #1E1B16;
   --vignette-bord: #FBF8F1;
   --haut: 40px;
 }
-/* Les grands moments (adhésions offertes, Super Chat) : la plaque prend le vermillon, la moustache devient encre. */
+/* Les grands moments (adhésions offertes, Super Chat) : la plaque prend le vermillon. */
 .theme-gift, .theme-superchat, .theme-raid {
   --plaque: #D9431D; --titre: #FBF8F1; --pseudo: #1E1B16; --texte: #FBF8F1; --doux: rgba(251, 248, 241, .88);
-  --message-fond: rgba(30, 27, 22, .16); --moustache: #1E1B16;
+  --message-fond: rgba(30, 27, 22, .16);
 }
 /* ---------- fin du bloc de la marque ---------- */
 
@@ -48,24 +46,13 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: transp
   max-width: 860px; background: var(--message-fond); padding: 12px 22px; border-radius: 16px; }
 .avec-message .message { display: block; }
 
-/* La moustache, en autocollant : bordure épaisse derrière, couleur devant (pas de couture au milieu) */
-.moustache { position: absolute; left: 390px; top: -16px; width: 420px; height: 138px; z-index: 2; opacity: 0;
-  transform-origin: 50% 85%; }
-.moustache svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 7px 0 rgba(0, 0, 0, .3)); }
-.bord path { fill: var(--bord); stroke: var(--bord); stroke-width: 10; stroke-linejoin: round; }
-.poil path { fill: var(--moustache); stroke: var(--moustache); stroke-width: 1.6; stroke-linejoin: round; }   /* le trait bouche la jonction des deux moitiés */
-.moustache .g, .moustache .d { transform-box: view-box; transform-origin: 120px 54px; }
-
-/* Bulle de BD : la moustache parle */
-.bulle { position: absolute; left: 822px; top: -14px; max-width: 400px; z-index: 3; opacity: 0;
+/* Bulle de BD, au coin de la plaque */
+.bulle { position: absolute; left: 800px; top: 30px; max-width: 400px; z-index: 3; opacity: 0;
   font: 700 30px/1.14 'Kalam', cursive; color: var(--bulle-texte); background: var(--bulle-fond);
   padding: 12px 22px 10px; border-radius: 24px; rotate: -3deg; transform-origin: 0 70%; box-shadow: 0 8px 0 rgba(0, 0, 0, .22); }
-.bulle::before { content: ""; position: absolute; left: -22px; top: 50%; margin-top: -6px;
-  border-top: 14px solid transparent; border-bottom: 6px solid transparent; border-right: 26px solid var(--bulle-fond); }
 
 /* ---------- Mouvement ----------
-   0 s la moustache saute · 0,14 s le titre claque · 0,35 s le son (widget.js) · 0,4 s elle atterrit et s'écrase (secousse) · 0,48 s elle frise d'un
-   coup · 1 s la bulle · 1,5 s elle rebondit doucement jusqu'à la sortie. */
+   0,06 s la plaque · 0,14 s le titre claque · 0,35 s le son (widget.js) · 0,42 s la secousse · 1 s la bulle. */
 .entree .plaque { animation: plaque .5s .06s cubic-bezier(.2, 1.4, .4, 1) both; }
 .entree .titre { animation: claque .5s .14s cubic-bezier(.16, 1.3, .3, 1) both; }
 .entree .titre .l { animation: tombe .42s calc(.16s + var(--i) * .028s) cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -73,21 +60,8 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: transp
 .entree .vignette { animation: pop .45s .5s cubic-bezier(.2, 1.8, .4, 1) both; }
 .entree .detail, .entree .message { animation: monte .4s .78s cubic-bezier(.2, 1.2, .4, 1) both; }
 .entree.secoue { animation: secousse .34s .42s linear; }
-.entree .moustache { animation: saute .56s cubic-bezier(.3, .7, .4, 1) both, rebondit 1.7s 1.5s ease-in-out infinite; }
-.entree .moustache path { animation: frise .9s .48s ease-out both; }
-.entree .moustache .g { animation: leve-g .9s .48s ease-out both; }
-.entree .moustache .d { animation: leve-d .9s .48s ease-out both; }
 .entree .bulle { animation: bulle .5s 1s cubic-bezier(.2, 1.8, .4, 1) both; }
 .sortie { animation: sortie .42s cubic-bezier(.6, 0, .9, .4) forwards; }
-
-/* Un petit geste de plus selon l'alerte */
-.theme-sub .moustache path, .theme-resub .moustache path, .theme-gift .moustache path, .theme-membre .moustache path,
-.theme-sub .moustache .g, .theme-resub .moustache .g, .theme-gift .moustache .g, .theme-membre .moustache .g,
-.theme-sub .moustache .d, .theme-resub .moustache .d, .theme-gift .moustache .d, .theme-membre .moustache .d {
-  animation-iteration-count: 2; }                                              /* abonnements : elle frise deux fois */
-.theme-tip.entree .moustache svg, .theme-superchat.entree .moustache svg { animation: piece .56s cubic-bezier(.3, .7, .4, 1) both; }
-.theme-cheer.entree .moustache svg { animation: chatouille .5s .5s linear both; }
-.theme-raid.entree .moustache svg { animation: sonne .36s .95s cubic-bezier(.2, 1.4, .4, 1) both; }
 
 @keyframes plaque { from { opacity: 0; transform: translateY(40px) scale(.82); } to { opacity: 1; transform: none; } }
 @keyframes claque { 0% { opacity: 0; transform: scale(2.3); } 55% { opacity: 1; transform: scale(.93); } 100% { opacity: 1; transform: none; } }
@@ -99,26 +73,5 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: transp
   20% { transform: translate(-8px, 5px); } 40% { transform: translate(7px, -4px); }
   60% { transform: translate(-4px, 2px); } 80% { transform: translate(2px, -1px); }
 }
-@keyframes saute {
-  0% { opacity: 0; transform: translateY(150px) scale(.5) rotate(-14deg); }
-  12% { opacity: 1; }
-  45% { transform: translateY(-46px) scale(.92, 1.1) rotate(6deg); }
-  72% { transform: translateY(0) scale(1.16, .8) rotate(0deg); }
-  86% { transform: translateY(-6px) scale(.96, 1.05); }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes rebondit { 0%, 100% { translate: 0 0; scale: 1 1; } 40% { translate: 0 -10px; scale: .98 1.03; } 80% { translate: 0 0; scale: 1.03 .97; } }
-@keyframes frise {
-  0%, 100% { d: path("M120,54 C108,56 92,56 76,52 C62,48 50,46 38,46 C30,46 24,46 18,43 C9,38 6,28 11,20 C16,12 27,10 33,16 C37,21 34,28 28,28 C26,28 25,27 25.5,26 C29,25 31,21 28,18 C24,14 16,17 15,24 C14,32 20,38 30,40 C44,42 56,38 70,32 C84,26 100,24 112,28 C116,29 118,31 120,33 Z"); }
-  16%, 62% { d: path("M120,54 C108,56 92,56 76,52 C61.7,48.2 49.3,43.9 36.9,38.2 C29.1,32.6 23.5,27.4 19.8,19.5 C13.9,9.6 16.6,-1.8 25.9,-6.7 C35.2,-11.7 43.5,-5.6 44.3,4.7 C45.1,12.2 40.1,17.4 35.6,13.1 C34.2,11.4 34,9.6 34.8,9 C37.7,10.9 40.9,8.3 40.3,3.1 C40,-4 32.4,-6.8 27.6,-0.6 C22.1,6.6 24.6,15.8 31.7,26.6 C44.2,37.4 56.8,37.3 70,32 C84,26 100,24 112,28 C116,29 118,31 120,33 Z"); }
-}
-@keyframes leve-g { 0%, 100% { transform: none; } 16% { transform: rotate(12deg); } 30% { transform: rotate(7deg); } 62% { transform: rotate(9deg); } 82% { transform: rotate(-3deg); } }
-@keyframes leve-d { 0%, 100% { transform: none; } 16% { transform: rotate(-12deg); } 30% { transform: rotate(-7deg); } 62% { transform: rotate(-9deg); } 82% { transform: rotate(3deg); } }
-@keyframes piece { from { transform: rotateY(-360deg); } to { transform: none; } }
-@keyframes chatouille {
-  0%, 100% { transform: none; } 12% { transform: rotate(-5deg); } 25% { transform: rotate(5deg); } 37% { transform: rotate(-5deg); }
-  50% { transform: rotate(4deg); } 62% { transform: rotate(-3deg); } 75% { transform: rotate(2deg); } 87% { transform: rotate(-1deg); }
-}
-@keyframes sonne { 0%, 100% { transform: none; } 40% { transform: translateY(-22px) rotate(-4deg); } }
 @keyframes bulle { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: none; } }
 @keyframes sortie { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-30px) scale(.96); } }

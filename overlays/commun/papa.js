@@ -1,5 +1,4 @@
 /* Habillage « papa » (validé par le client le 2026-11-08) : ce que les écrans ont en commun, en plus de scene.js.
-   - .moustache : la moustache guidon du client (commun/moustache.svg), posée en SVG (couleur : currentColor) ;
    - [data-texte="clé"] : les textes qui changent selon la séance (les pages latshow servent au gaming, au montage et à
      Roblox) ; les pages linedev, propres au dev, écrivent leurs textes en dur ;
    - [data-photo="demarrage|pause|pause-enfant|fin"] : une photo tirée au hasard dans ../fonds.js (obs/fonds.mjs) ;
@@ -9,9 +8,6 @@
    - [data-statut] : où en est la pause enfant, dit par le Stream Deck (obs/jeu.mjs, /papa/enfant) ;
    - [data-coucher] : « Jusqu'à 23 h environ », si la page Live du cockpit a donné une heure (live.coucher). */
 (function () {
-  const SVG = 'http://www.w3.org/2000/svg';
-  const TRACE = 'M120,54 C108,56 92,56 76,52 C62,48 50,46 38,46 C30,46 24,46 18,43 C9,38 6,28 11,20 C16,12 27,10 33,16 C37,21 34,28 28,28 C26,28 25,27 25.5,26 C29,25 31,21 28,18 C24,14 16,17 15,24 C14,32 20,38 30,40 C44,42 56,38 70,32 C84,26 100,24 112,28 C116,29 118,31 120,33 Z';
-
   const UNIVERS = { gaming: 'gaming', montage: 'gaming', dev: 'dev', roblox: 'roblox' };
   const seance = () => document.documentElement.dataset.seance || 'gaming';
   const univers = () => UNIVERS[seance()] || 'gaming';
@@ -105,23 +101,6 @@
   const STATUT_DEFAUT = 'mission papa en cours';
   const STATUT_VALIDE_MS = 3 * 3600 * 1000; // un statut plus vieux date d'une autre soirée
   const SOIREE_DECALAGE_MS = 6 * 3600 * 1000; // un café à 1 h du matin compte encore pour la soirée de la veille
-
-  function moustache() {
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('viewBox', '0 6 240 54');
-    svg.setAttribute('aria-hidden', 'true');
-    for (const miroir of [false, true]) {
-      const p = document.createElementNS(SVG, 'path');
-      p.setAttribute('fill', 'currentColor');
-      p.setAttribute('d', TRACE);
-      if (miroir) p.setAttribute('transform', 'matrix(-1 0 0 1 240 0)');
-      svg.appendChild(p);
-    }
-    return svg;
-  }
-  function poserMoustaches() {
-    document.querySelectorAll('.moustache:not([data-posee])').forEach((el) => { el.replaceChildren(moustache()); el.dataset.posee = ''; });
-  }
 
   /** Écrit un texte : les « \n » deviennent des retours à la ligne, « {cafes} » le compteur de cafés. */
   function ecrire(el, texte) {
@@ -249,7 +228,7 @@
     }
   });
   document.addEventListener('DOMContentLoaded', () => {
-    poserMoustaches(); poserTextes(); afficherStatut(); afficherCafes();
+    poserTextes(); afficherStatut(); afficherCafes();
     // Sans live.js (fichier absent), les textes du gaming restent et la photo est tirée quand même.
     setTimeout(() => { if (photoUnivers === null) { poserPhotos(); poserConseil(); } }, 1500);
   });

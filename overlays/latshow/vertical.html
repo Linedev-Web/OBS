@@ -2,11 +2,10 @@
 <!-- Image verticale TikTok (1080 × 1920), Latshow (gaming, montage, Roblox) : une page, une vue par scène (--vue posée par
      obs/generer.mjs). TikTok affiche le nom et les spectateurs en haut (~150 px), les commentaires en bas (dès ~1300 px) :
      le texte important reste entre les deux. Habillage « papa » (2026-11-08) : photo tirée au hasard sous un voile sombre
-     (les commentaires de TikTok sont écrits en blanc), la moustache, les textes de commun/papa.js. -->
+     (les commentaires de TikTok sont écrits en blanc), les textes de commun/papa.js. -->
 <link rel="stylesheet" href="latshow.css"><link rel="stylesheet" href="banniere-jeu.css"><script src="../fonds.js"></script><script src="../commun/scene.js"></script><script src="../commun/soutiens.js"></script><script src="../commun/jeu.js"></script><script src="../commun/papa.js"></script>
 <style>
 .v-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--voile),.6) 0%,rgba(var(--voile),.86) 26%,rgba(var(--voile),.9) 64%,rgba(var(--voile),.97) 100%)}
-.v-signe{position:absolute;left:400px;top:390px;width:280px;color:var(--texte)}
 .v-centre{position:absolute;left:80px;right:80px;top:520px;text-align:center}
 .v-centre .titre{font-size:96px}
 .v-centre .texte{font-size:38px;margin:30px auto 0;max-width:900px}
@@ -40,13 +39,12 @@
 <section data-vues="pause-bebe"><div class="photo" data-photo="pause-enfant"></div></section>
 <section data-vues="fin"><div class="photo" data-photo="fin"></div></section>
 <section data-vues="demarrage pause pause-bebe souci fin"><div class="v-voile"></div></section>
-<section data-vues="demarrage pause pause-bebe souci"><div class="v-signe moustache"></div></section>
 
 <section data-vues="demarrage"><div class="v-centre">
   <div class="mot" data-texte="demarrage-mot"></div>
   <div class="titre" data-texte="demarrage-titre"></div>
   <div class="texte" data-si><span data-texte="ce-soir">Ce soir :</span> <b data-live="titre"></b></div>
-  <div class="ligne-compte"><div class="compte" data-compte data-fini="J’arrive">05:00</div><div class="chrono"><div class="moustache"></div><div class="plein"><div class="moustache"></div></div></div></div>
+  <div class="ligne-compte"><div class="compte" data-compte data-fini="J’arrive">05:00</div></div>
   <div class="petit" data-coucher hidden>Jusqu’à <b data-coucher-heure></b><span data-texte="coucher-suite"> environ. Après, dodo.</span></div>
 </div></section>
 

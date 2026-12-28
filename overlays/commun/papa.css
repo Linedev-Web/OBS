@@ -1,6 +1,6 @@
 /* Habillage « papa » des lives (validé par le client le 2026-11-08, planche https://claude.ai/artifact/2Ru62tHEhgJFjuATUknyaX).
-   Le client : « je suis plus du style papa qui joue quand il peut et qui aime partager son expérience ». Sa signature : la
-   moustache guidon (commun/moustache.svg, posée en SVG par papa.js dans chaque .moustache). Trois ambiances, choisies par la
+   Le client : « je suis plus du style papa qui joue quand il peut et qui aime partager son expérience ». Sa moustache guidon a été retirée partout le
+   2026-12-28 (sa demande). Trois ambiances, choisies par la
    séance (scene.js écrit data-seance sur <html>) : gaming et montage = le salon du soir, dev = le bureau du matin,
    roblox = l'atelier. Règles : docs/CHARTE_LIVE.md (aucune forme décorative à côté d'un texte). */
 @import url('base.css');
@@ -32,12 +32,6 @@ b{font-weight:700}
 .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--voile),var(--v1)) 0%,rgba(var(--voile),var(--v2)) 38%,rgba(var(--voile),var(--v3)) 70%,rgba(var(--voile),var(--v4)) 100%)}
 .voile.fin{background:linear-gradient(90deg,rgba(var(--voile),var(--v1)) 0%,rgba(var(--voile),.86) 45%,rgba(var(--voile),var(--vf)) 100%)}
 
-/* La moustache : un logo seul, jamais une puce devant un texte. */
-.moustache{display:block}
-.moustache svg{display:block;width:100%;height:auto}
-.signe{position:absolute;left:120px;top:100px;width:150px;color:var(--texte)}
-.autocollant{position:absolute;width:100px;color:var(--accent);transform:rotate(8deg)}
-
 /* Bloc de texte des écrans d'attente. Deux tailles de titre au plus : le titre et le compte à rebours. */
 .bloc{position:absolute;left:120px;top:262px;width:1180px}
 .mot{font:400 42px/1.1 'Kalam',cursive;color:var(--accent)}
@@ -49,15 +43,10 @@ b{font-weight:700}
 .depuis{font:400 26px/1 'Bricolage';color:var(--texte-2);margin-top:30px}
 .depuis b{color:var(--texte);font-variant-numeric:tabular-nums}
 
-/* Compte à rebours : les chiffres, et la moustache qui se remplit (--progression, posée par scene.js). À zéro, elle frise. */
+/* Compte à rebours : les chiffres. */
 .ligne-compte{display:flex;align-items:center;gap:44px;margin-top:40px}
 .compte{font:700 140px/1 'Bricolage';letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .compte-fini .compte{color:var(--accent)}
-.chrono{position:relative;width:300px;height:68px;flex:none;color:var(--piste)}
-.chrono .moustache{width:300px}
-.chrono .plein{position:absolute;left:0;top:0;height:100%;overflow:hidden;width:calc(var(--progression,0) * 300px);color:var(--accent)}
-.compte-fini .chrono{animation:frise 1.4s ease-in-out both}
-@keyframes frise{0%{transform:none}30%{transform:scale(1.14) rotate(-4deg)}60%{transform:scale(1.06) rotate(3deg)}100%{transform:none}}
 
 /* Le conseil du papa : change toutes les 20 s (papa.js). */
 .conseil{margin-top:84px;max-width:900px}
@@ -105,8 +94,8 @@ b{font-weight:700}
 .chaines span{color:var(--texte-2)}
 
 /* Entrée douce, une fois (la page est rechargée à chaque affichage de la scène). */
-.bloc,.signe,.pied,.note{opacity:0;transition:opacity .9s ease,translate .9s ease;translate:0 12px}
-.pret .bloc,.pret .signe,.pret .pied,.pret .note{opacity:1;translate:0 0}
+.bloc,.pied,.note{opacity:0;transition:opacity .9s ease,translate .9s ease;translate:0 12px}
+.pret .bloc,.pret .pied,.pret .note{opacity:1;translate:0 0}
 .pret .pied,.pret .note{transition-delay:.25s}
 /* Bannières des projets du client (commun/bannieres.js, 2026-12-28) : même papier que le cadre de la caméra, posée au-dessus
    de lui, alignée à droite. Elle glisse depuis le bord, reste, repart. */

@@ -5,8 +5,8 @@
 // jamais d'innerHTML, donc aucun HTML ni script injecté ne peut s'exécuter.
 
 const SORTIE_MS = 420;          // durée de l'animation de sortie (widget.css, .sortie)
-const SON_DELAI_MS = 350;       // le son part quand la moustache atterrit : sa note forte tombe quand elle frise (0,48 s)
-// v3 « papa » (2026-11-08) : titre, bulle de BD dans la voix du client, geste de la moustache et son propres à chaque
+const SON_DELAI_MS = 350;       // le son part juste après le titre : sa note forte tombe vers 0,48 s
+// v3 « papa » (2026-11-08) : titre, bulle de BD dans la voix du client et son propres à chaque
 // type d'alerte (v2 du 2026-10-07 : même mécanique, style « gaming »).
 const TITRES = {
   follow: 'Nouveau follow !', abonne: 'Nouvel abonné !', sub: 'Abonnement !', resub: 'Réabonnement !', gift: 'Cadeau !',
@@ -14,23 +14,23 @@ const TITRES = {
 };
 // {nom} : le pseudo, seulement s'il est court (NOM_BULLE_MAX) ; chaque liste garde au moins une bulle sans {nom}.
 const BULLES = {
-  follow: ['Merci {nom}, la moustache te salue !', 'Bienvenue {nom}, fais comme chez toi', 'Installe-toi, y a du café', 'La moustache te salue !'],
-  abonne: ['Merci {nom}, la moustache te salue !', 'Bienvenue à la maison, {nom}', 'Un de plus à table !'],
-  sub: ['{nom}, la moustache frise de joie !', 'Merci {nom}, t’es un amour', 'Ça, c’est du soutien !'],
-  resub: ['{nom}, toujours fidèle au poste !', 'Encore là ? Je t’adore.', 'La moustache se souvient de toi'],
+  follow: ['Merci {nom}, installe-toi !', 'Bienvenue {nom}, fais comme chez toi', 'Installe-toi, y a du café', 'Ravi de te voir ici !'],
+  abonne: ['Merci {nom}, installe-toi !', 'Bienvenue à la maison, {nom}', 'Un de plus à table !'],
+  sub: ['{nom}, tu me touches, merci !', 'Merci {nom}, t’es un amour', 'Ça, c’est du soutien !'],
+  resub: ['{nom}, toujours fidèle au poste !', 'Encore là ? Je t’adore.', 'Je me souviens de toi !'],
   gift: ['{nom} régale toute la tablée !', 'C’est Noël avant l’heure !', 'Merci pour les copains !'],
-  membre: ['Bienvenue au club, {nom} !', 'La moustache t’adoube', 'Merci, vraiment !'],
+  membre: ['Bienvenue au club, {nom} !', 'Ta place est au chaud', 'Merci, vraiment !'],
   tip: ['Merci {nom}, ça paiera les couches !', 'La tirelire te dit merci !', 'Le café de demain, c’est toi'],
-  superchat: ['Merci {nom}, ça paiera les couches !', 'La moustache en tremble !', 'Énorme, merci !'],
-  cheer: ['Merci {nom}, ça chatouille !', 'Pluie de bits, la moustache frise !', 'Ça chatouille, merci !'],
+  superchat: ['Merci {nom}, ça paiera les couches !', 'J’en tremble !', 'Énorme, merci !'],
+  cheer: ['Merci {nom}, ça chatouille !', 'Quelle pluie de bits !', 'Ça chatouille, merci !'],
   raid: ['Entrez, entrez ! Essuyez vos pieds', 'Chut, les petits dorment !', 'Bienvenue {nom} et toute la bande !'],
 };
 const BULLES_DEV = {
-  abonne: ['Merci {nom}, la moustache te salue !', 'Un dev de plus à la maison !', 'Bienvenue dans le cours, {nom}'],
+  abonne: ['Merci {nom}, installe-toi !', 'Un dev de plus à la maison !', 'Bienvenue dans le cours, {nom}'],
   membre: ['Bienvenue au club, {nom} !', 'Ça compile du premier coup !', 'Merci, vraiment !'],
   gift: ['{nom} régale toute la classe !', 'C’est Noël avant l’heure !', 'Merci pour les copains !'],
   tip: ['Merci {nom}, le café est offert !', 'Ça compile du premier coup !', 'La tasse te dit merci !'],
-  superchat: ['Merci {nom}, le café est offert !', 'La moustache en tremble !', 'Énorme, merci !'],
+  superchat: ['Merci {nom}, le café est offert !', 'J’en tremble !', 'Énorme, merci !'],
 };
 const TITRES_DEV = { tip: 'Pour le café !' };
 const NOM_BULLE_MAX = 14;      // au-delà, la bulle ne cite pas le pseudo (elle tiendrait sur trois lignes)

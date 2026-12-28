@@ -8,7 +8,7 @@
      liste            : elles passent à tour de rôle. mot = la phrase écrite à la main, nom = en grand, adresse = à retenir,
                         image = dans bannieres/ (440 × 336, hors git comme toutes les images). */
 window.BANNIERES = {
-  actif: false,
+  actif: true,
   premiere_min: 5,
   toutes_les_min: 12,
   duree_s: 12,

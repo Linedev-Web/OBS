@@ -15,9 +15,9 @@ const TIKTOK = {
 };
 // Bulles « papa » (2026-11-08) : {nom} = le pseudo, seulement s'il est court (voir choisirBulle dans widget.js).
 const BULLES_TIKTOK = {
-  cadeau: ['Merci {nom}, la moustache te salue !', 'Tu régales, {nom} !', 'Ça fait plaisir !'],
-  gros: ['La moustache en tremble !', '{nom}, t’es une légende', 'Je n’en reviens pas !'],
-  likes: ['Ça chauffe !', 'Continuez, ça frise !', 'Merci tout le monde !'],
+  cadeau: ['Merci {nom}, installe-toi !', 'Tu régales, {nom} !', 'Ça fait plaisir !'],
+  gros: ['J’en tremble !', '{nom}, t’es une légende', 'Je n’en reviens pas !'],
+  likes: ['Ça chauffe !', 'Continuez comme ça !', 'Merci tout le monde !'],
 };
 
 // TikFinity donne l'utilisateur à plat (nickname, uniqueId…) ou dans data.user selon la version : on lit les deux.
@@ -68,7 +68,7 @@ function alerteTikTok(evenement, etat) {
       const palier = Math.floor((Number(d.totalLikeCount) || 0) / TIKTOK.palierLikes);
       if (palier < 1 || palier <= etat.palierLikes) return null;
       etat.palierLikes = palier;
-      // type « cheer » : clochettes et moustache chatouillée, comme une pluie de bits
+      // type « cheer » : clochettes, comme une pluie de bits
       return { cle: 'cheer', titre: 'Likes !', bulles: BULLES_TIKTOK.likes, type: 'Likes', nom: `${entier(palier * TIKTOK.palierLikes)} likes`, detail: `merci ${u.nom} et tout le monde !`, image: u.photo };
     }
     default:
