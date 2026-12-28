@@ -1,0 +1,41 @@
+{
+  "note": "Vraies vidéos, licence de contenu Pixabay (usage commercial, sans mention obligatoire). Boucles WebM sans son, 1920 × 1080, 30 i/s.",
+  "polices": "Caprasimo et Libre Franklin, SIL OFL (Google Fonts).",
+  "videos": [
+    {
+      "fichier": "demarrage.webm",
+      "source": "pixabay",
+      "id": "8437",
+      "auteur": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-8437/"
+    },
+    {
+      "fichier": "pause.webm",
+      "source": "pixabay",
+      "id": "65390",
+      "auteur": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-65390/"
+    },
+    {
+      "fichier": "souci.webm",
+      "source": "pixabay",
+      "id": "65387",
+      "auteur": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-65387/"
+    },
+    {
+      "fichier": "fin.webm",
+      "source": "pixabay",
+      "id": "38388",
+      "auteur": "Matthias_Groeneveld",
+      "page": "https://pixabay.com/videos/id-38388/"
+    },
+    {
+      "fichier": "pause-enfant.webm",
+      "source": "pixabay",
+      "id": "171435",
+      "auteur": "Sertmidia",
+      "page": "https://pixabay.com/videos/id-171435/"
+    }
+  ]
+}

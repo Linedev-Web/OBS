@@ -1,5 +1,8 @@
 # Alertes StreamElements — Latshow et linedev
 
+> **2026-12-28 : la moustache a été retirée** des widgets et des alertes TikTok (demande du client). Ce qui en parle ci-dessous décrit la
+> v3 telle qu'elle était le 2026-11-08 ; la version « vinyle » (`overlays/vinyle/alerte.html`) attend son oui.
+
 Deux « Custom widgets » StreamElements, un par marque, selon `docs\CHARTE_LIVE.md` : en haut au centre de l'écran (loin
 de la caméra en bas à droite et du centre du jeu), une alerte à la fois, dans l'ordre d'arrivée, aucune perdue, tout en
 français.

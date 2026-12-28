@@ -3,11 +3,30 @@
 Tout ce qui s'affiche pendant un live suit ces règles : overlays, alertes, transition, chat, bannières, panneaux, story
 Instagram du cockpit.
 
+## Refonte « vinyle » en attente de son oui (2026-12-28)
+
+Le client, sur le style « papa » décrit plus bas : « ça fait trop IA, soit les typo, les couleurs ». Il veut « un style vinyle,
+ancien, en mode détente, relax, ASMR ». **La moustache a été retirée partout le jour même, à sa demande : ne plus la proposer.**
+
+La proposition est complète et tourne déjà en local, sans rien changer à ses lives : `overlays/vinyle/` (mêmes noms de pages que
+`overlays/latshow/`), `transitions/disque.html`, `musique/vinyle/craquement.py`. Aperçus sur le disque : `overlays/vinyle/_apercu/`.
+
+- **Images** : de vraies vidéos de platines et une vieille radio, plein cadre, sans voile. Jamais d'image générée.
+- **Lettres** : Caprasimo (les grosses lettres rondes des pochettes des années 70) pour les titres, Libre Franklin pour le reste.
+- **Encres** : pétrole `#17474A`, moutarde `#D9A33B`, tomate `#D9583B`, papier `#F3E9D7`. Aubergine et rose pour Roblox, olive pour le dev.
+- **Objets** : le chat est écrit sur l'obi (la bande de papier des disques japonais), la caméra est une pochette dont le disque
+  dépasse, les soutiens sont écrits sur sa tranche, une alerte est une pochette d'où sort le disque.
+- **Mouvement** : le disque tourne à 33 tours. Rien ne rebondit.
+
+À faire dès son oui, OBS fermé : copier les pages dans `overlays/latshow/`, décliner `overlays/linedev/`, passer le chat en encre
+foncée (`obs/chat-*.css`, il devient illisible sinon : l'obi est clair), porter `alerte.html` dans les widgets, poser la transition
+et mélanger le craquement aux musiques d'attente. Prévenir Montage : le cadre de la caméra est gravé dans les rushs.
+
 ## D'où vient le style « papa » (2026-11-08)
 
 Le client trouvait l'habillage du 2026-10-07 « réellement thème gaming dark » : nuit, néon cyan, Russo One. Il disait que
 ça ne lui ressemblait pas : « je suis plus du style papa qui joue quand il peut et qui aime partager son expérience de jeu
-ou de développement ». Sa signature est **sa moustache guidon**.
+ou de développement ». Sa signature était sa moustache guidon, retirée le 2026-12-28.
 
 La refonte a été proposée sur la planche https://claude.ai/artifact/2Ru62tHEhgJFjuATUknyaX, et le client l'a validée
 « à 100 % ». Le ménage du 2026-10-07 reste en vigueur : « propre, épuré », « je ne veux pas que ça se voie que c'est fait
@@ -21,12 +40,10 @@ par une IA ».
   - un dégradé partout (le voile qui rend le texte lisible sur une photo est le seul permis).
 - **Langue** : des textes génériques en anglais (« Starting soon », « BRB »). Tout est en français, dans la voix du client, au tutoiement.
 - **Animations** : celles qui rebondissent ou tournent. Le mouvement est rare, lent et utile (fondu, glissement court).
-  Trois exceptions :
+  Deux exceptions :
   - **les alertes** (2026-10-07 : « je veux du fun, comme une animation After Effects ») : titre qui claque en zoom,
-    secousse, sticker qui saute, bulle de BD drôle, jingle à chaque alerte. Depuis la v3 « papa » (2026-11-08), la
-    moustache du client est le sticker : elle saute, frise d'un coup, rebondit. Plus de gerbe de losanges ;
-  - **la transition de scène** « Coup de moustache » (2026-11-08, à la place des « Tuiles 3D » du 2026-10-07) ;
-  - la moustache du compte à rebours, qui frise une fois à zéro.
+    secousse, sticker qui saute, bulle de BD drôle, jingle à chaque alerte. Ni gerbe de losanges, ni moustache ;
+  - **la transition de scène** (un fondu depuis le 2026-12-28, « Le disque » si le client valide le vinyle).
 - **Hiérarchie** : plus de deux tailles de titre par écran, ou plus d'une couleur d'accent par écran.
 - **Formes à côté du texte** : aucune forme décorative à côté, devant, après ou sous un texte. Ni trait (2026-10-07 : « ça
   fait IA, les traits, tout le monde en a »), ni point, ni losange, ni pastille de couleur (2026-10-09 : « on vire tout
@@ -40,16 +57,6 @@ par une IA ».
   - étiquettes numérotées en petites capitales ;
   - barre de progression segmentée ;
   - code posé dans des cartes.
-
-## La moustache, sa signature
-
-- Le dessin est `overlays/commun/moustache.svg` : une demi-moustache gauche, symétrisée, en `currentColor`. Les écrans la
-  posent avec `.moustache` (`overlays/commun/papa.js`).
-- C'est **un logo seul**, jamais une puce collée à un texte. Elle apparaît :
-  - en haut à gauche des écrans d'attente ;
-  - dans le compte à rebours, où elle se remplit puis frise à zéro ;
-  - en autocollant sur un coin du cadre de la caméra, couleur d'accent ;
-  - dans les alertes et dans la transition.
 
 ## Trois ambiances, une famille
 

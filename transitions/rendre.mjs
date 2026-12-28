@@ -1,8 +1,8 @@
 // Refait les vidéos des transitions de scène des lives.
 //
 //   node transitions/rendre.mjs [latshow|linedev]        « Tuiles 3D » (index.html), une par marque
-//   node transitions/rendre.mjs gaming|dev|roblox|papa   « Coup de moustache » (moustache.html), une par univers ;
-//                                                        `papa` rend les trois
+// « Le disque » (habillage vinyle, 2026-12-28) a son propre outil : rendre_disque.mjs. « Coup de moustache » a été retirée ce
+// jour-là à la demande du client (transitions/_archives, hors git).
 //
 // Sans argument : les deux « Tuiles 3D », comme avant.
 //
@@ -13,10 +13,9 @@
 //
 // Sorties (VP9 avec transparence, son Opus, 60 i/s, 1,5 s), lues par la transition Stinger d'OBS (obs/generer.mjs) :
 // - transition_latshow.webm et transition_linedev.webm (Tuiles 3D) ;
-// - transition_gaming_papa.webm, transition_dev_papa.webm et transition_roblox_papa.webm (Coup de moustache, refonte
-//   « papa » du 2026-11-08).
+// - transition_<gaming|dev|roblox>_papa.webm : lues par les collections, un simple fondu depuis le 2026-12-28.
 // Polices et bruitages : transitions/medias/ (copiés de overlays/commun/polices et de D:\Stream\Dev\Assets\Sons, licence
-// Pixabay ; frisottis.mp3 fait maison, commande dans l'en-tête de moustache.html ; seules les polices sont versionnées).
+// Pixabay ; seules les polices sont versionnées).
 // Après un nouveau rendu, OBS relit le fichier au prochain changement de collection (ou au redémarrage).
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -26,18 +25,13 @@ const ICI = path.dirname(fileURLToPath(import.meta.url));
 const HYPERFRAMES = 'hyperframes@0.8.121'; // même version que le cockpit
 
 const MARQUES = ['latshow', 'linedev'];
-const UNIVERS = ['gaming', 'dev', 'roblox'];
 const tuiles = (marque) => ({ sortie: `transition_${marque}.webm`, options: [], variables: { marque } });
-const moustache = (univers) => ({ sortie: `transition_${univers}_papa.webm`, options: ['-c', 'moustache.html', '--strict-variables'],
-  variables: { univers } });
 
 const demande = process.argv[2];
 let rendus;
 if (!demande) rendus = MARQUES.map(tuiles);
 else if (MARQUES.includes(demande)) rendus = [tuiles(demande)];
-else if (UNIVERS.includes(demande)) rendus = [moustache(demande)];
-else if (demande === 'papa') rendus = UNIVERS.map(moustache);
-else { console.error(`inconnu : ${demande} (latshow, linedev, gaming, dev, roblox ou papa)`); process.exit(1); }
+else { console.error(`inconnu : ${demande} (latshow ou linedev)`); process.exit(1); }
 
 let echecs = 0;
 for (const { sortie, options, variables } of rendus) {

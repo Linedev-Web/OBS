@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Transition de scène « Le disque » (proposition vinyle du 2026-12-28) : un 33 tours arrive du centre et couvre l'écran, puis
+     son trou central s'ouvre sur la nouvelle scène. 1,5 s, opaque de 0,53 à 0,87 s (OBS change de scène à 620 ms).
+     Rendue image par image par rendre_disque.mjs, qui appelle window.poser(secondes). ?univers=gaming|dev|roblox. -->
+<html lang="fr"><head><meta charset="utf-8"><title>Le disque</title><link rel="stylesheet" href="../overlays/vinyle/vinyle.css"><script src="../overlays/vinyle/vinyle.js"></script><style>
+html,body{width:1920px;height:1080px;background:transparent}#scene{width:1920px;height:1080px}
+#d{--d:2500px;left:-290px;top:-710px;box-shadow:none}#d .tourne{animation:none}</style></head><body><div id="scene"><div class="disque" id="d" data-face="Face A"></div></div><script>
+document.documentElement.dataset.seance=new URLSearchParams(location.search).get('univers')||'gaming';
+const doux=(x)=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(6*x-15)+10)};
+window.poser=(t)=>{const d=document.getElementById('d'),tour=d.querySelector('.tourne');
+  const e=doux((t-.02)/.5);d.style.opacity=t<.02?0:1;d.style.transform=`scale(${.02+e*.98+.10*Math.max(0,t-.5)})`;
+  tour.style.transform=`rotate(${-75+t*118}deg)`;
+  const r=doux((t-.87)/.56)*1300;d.style.maskImage=d.style.webkitMaskImage=t<=.87?'none':`radial-gradient(circle at 50% 50%,transparent ${r}px,#000 ${r+2}px)`;
+  if(t>=1.45)d.style.opacity=0};
+poser(0);</script></body></html>

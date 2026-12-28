@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Alerte « vinyle » : la pochette se pose, le disque en sort, l'autocollant dit le petit mot. Même moteur que les autres
+     alertes (widget.js, tiktok.js) ; ?essai=1 joue des exemples. Proposition du 2026-12-28. -->
+<html lang="fr"><head><meta charset="utf-8"><title>Alertes vinyle</title><link rel="stylesheet" href="vinyle.css"><style>
+html,body{width:1920px;height:1080px}
+[data-format=vertical],[data-format=vertical] body{width:1080px;height:1920px}
+.alerte{position:absolute;left:0;right:0;top:var(--haut,60px);display:flex;justify-content:center}
+.alerte[hidden]{display:none}
+.lot{position:relative;margin-right:170px;scale:var(--echelle,1);transform-origin:50% 0}
+.lot .disque{--d:380px;right:-176px;top:50%;margin-top:-190px}
+.plaque{position:relative;min-width:600px;min-height:392px;padding:44px 52px 40px;display:flex;flex-direction:column;justify-content:center;border-radius:3px;color:var(--papier);
+  background:url('medias/carton.png') center/960px,var(--carton);background-blend-mode:overlay,normal;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.titre,.plaque .titre{position:static;opacity:1;translate:none;font-size:84px;line-height:1;color:var(--papier)}
+.qui{display:flex;align-items:center;gap:20px;margin-top:20px}
+.vignette{width:84px;height:84px;border-radius:50%;object-fit:cover}.vignette[hidden]{display:none}
+.pseudo{font:400 58px/1.1 'Caprasimo',serif;color:var(--clair);white-space:nowrap}
+.detail{font:600 32px/1.3 'Franklin';margin-top:8px}
+.message{display:none;font:500 26px/1.4 'Franklin';margin-top:14px;max-width:760px}.avec-message .message{display:block}
+.l{display:inline-block;white-space:pre}
+.bulle{position:absolute;left:-46px;top:-34px;z-index:3;max-width:330px;padding:16px 24px;rotate:-5deg;background:var(--rond);color:#1B1410;font:800 25px/1.2 'Franklin';box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.theme-gift,.theme-superchat,.theme-raid{--carton:#D9A33B;--papier:#1B1510;--clair:#8A2A12;--rond:#1F5B5C}.theme-gift .bulle,.theme-superchat .bulle,.theme-raid .bulle{color:#F3E9D7}
+.entree .plaque{animation:pose .7s cubic-bezier(.2,.9,.2,1) both}
+.entree .disque{animation:sortie-disque 1.1s .45s cubic-bezier(.25,.8,.2,1) both}
+.entree .bulle{animation:colle .3s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.sortie{animation:range .42s ease-in forwards}
+@keyframes pose{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes sortie-disque{from{opacity:0;transform:translateX(-190px)}20%{opacity:1}to{opacity:1;transform:none}}
+@keyframes colle{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+@keyframes range{to{opacity:0;transform:translateY(-24px)}}
+</style><script>if(innerHeight>innerWidth||/vertical/.test(location.search)){document.documentElement.dataset.format='vertical'}</script><script src="vinyle.js"></script></head><body>
+<div class="scene" data-marque="latshow" aria-live="polite"><div class="alerte" id="alerte" hidden><div class="lot">
+<div class="disque"></div><div class="plaque"><p class="titre" id="titre"></p><div class="qui"><img class="vignette" id="avatar" alt="" hidden><p class="pseudo" id="pseudo"></p></div><p class="detail" id="detail"></p><p class="message" id="message"></p></div>
+<p class="bulle" id="bulle"></p></div></div></div>
+<script>window.REGLAGES_TIKTOK={"haut":document.documentElement.dataset.format?600:70,"filtrer":false,"duree":7};if(document.documentElement.dataset.format)document.documentElement.style.setProperty('--echelle','.84')</script>
+<script src="../../alertes/streamelements/latshow/widget.js"></script><script src="../../alertes/tiktok/tiktok.js"></script></body></html>

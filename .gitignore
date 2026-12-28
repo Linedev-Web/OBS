@@ -27,6 +27,7 @@ __pycache__/
 # Polices sous licence SIL OFL (Inter, Russo One, Archivo Black, JetBrains Mono) : redistribution permise.
 !sauvegarde/**
 !overlays/commun/polices/*
+!overlays/vinyle/polices/*
 !transitions/medias/*.woff2
 !transitions/medias/*.ttf
 
@@ -48,3 +49,6 @@ overlays/jeu.js
 # Journaux des deux services (2026-11-09)
 obs/jeu.log*
 obs/soutiens.log*
+# Anciennes transitions et aperçus de l'habillage vinyle (2026-12-28)
+transitions/_archives/
+overlays/vinyle/_apercu/
